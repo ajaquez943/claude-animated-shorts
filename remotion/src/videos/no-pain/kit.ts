@@ -48,7 +48,7 @@ export class Card {
     // move the anchor design point to the origin
     geo.translate(widthM * (0.5 - o.ax / o.dw), hM * (o.ay / o.dh - 0.5), 0);
     this.mat = new THREE.MeshBasicMaterial({
-      map: this.tex, transparent: true, alphaTest: o.soft ? 0 : 0.04, depthWrite: !o.soft,
+      map: this.tex, transparent: true, alphaTest: o.soft ? 0 : 0.004, depthWrite: !o.soft,
       blending: o.additive ? THREE.AdditiveBlending : THREE.NormalBlending, side: THREE.DoubleSide,
     });
     this.mesh = new THREE.Mesh(geo, this.mat);

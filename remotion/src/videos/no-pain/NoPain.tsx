@@ -3,7 +3,7 @@
 // Captions are drawn last on a 2D canvas over the picture.
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, getInputProps, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -15,8 +15,8 @@ import { CAPTIONS, FPS, SHOTS, Shot, shotAt } from "./story";
 import { captionAt, drawCaption } from "./captions";
 import { POWER } from "./mascot";
 
-type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number };
+const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -41,7 +41,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
     grade: new GradeEffect(GRADES.day, 1),
   }), [camera, scene]);
   const post = useMemo(() => (
-    <EffectComposer multisampling={4}>
+    <EffectComposer multisampling={on.msaa}>
       {on.ink ? <primitive object={fx.ink} dispose={null} /> : <></>}
       {on.lens ? <primitive object={fx.lens.pre} dispose={null} /> : <></>}
       {on.lens ? <primitive object={fx.lens.main} dispose={null} /> : <></>}
@@ -93,11 +93,14 @@ export const NoPain: React.FC = () => {
   const on = toggles();
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      <Audio src={staticFile("no-pain/sound.wav")} />
       {shot && (
         <ThreeCanvas key={shot.id} width={1080} height={1920} gl={{ antialias: false, stencil: false, toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 400 }}>
           <Inner shot={shot} />
         </ThreeCanvas>
       )}
+      {/* the ending: slow fade to black on "without feeling a thing." (captions stay on top) */}
+      <AbsoluteFill style={{ background: "#000", opacity: Math.min(1, Math.max(0, (f / FPS - 55.0) / 2.2)) }} />
       {on.captions && <CaptionLayer />}
     </AbsoluteFill>
   );

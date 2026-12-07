@@ -55,6 +55,17 @@ export type Aura = {
 
 const hash = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 const mkCanvas = (w: number, h: number): HTMLCanvasElement => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+/** scratch canvases reused between frames (cleared and reset on every use) */
+const scratch = new Map<string, HTMLCanvasElement>();
+const tmp = (name: string, w: number, h: number) => {
+  const key = `${name}:${w}x${h}`;
+  let c = scratch.get(key);
+  if (!c) { c = mkCanvas(w, h); scratch.set(key, c); }
+  const x = c.getContext("2d")!;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.filter = "none";
+  x.clearRect(0, 0, w, h);
+  return c;
+};
 const rgba = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
@@ -67,15 +78,16 @@ const AURA_PATH: [number, number][] = [
   [368, 740], [362, 860], [355, 975],
 ];
 
-export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontOpts, aura: Aura) => {
+export const drawYouAura = (ctx: CanvasRenderingContext2D, o: Outfit, opts: FrontOpts, aura: Aura) => {
+  let g = ctx;
   const k = Math.max(0, Math.min(1, aura.k));
   const W = g.canvas.width, H = g.canvas.height, m = g.getTransform(), sc = Math.hypot(m.a, m.b);
   // the body on its own layer (needed for glow + rim)
-  const body = mkCanvas(W, H), bg = body.getContext("2d")!;
+  const body = tmp("body", W, H), bg = body.getContext("2d")!;
   bg.setTransform(m);
   drawYou(new Pen(bg), o, opts);
   if (k <= 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(body, 0, 0); g.restore(); return; }
-  const sil = mkCanvas(W, H), sg = sil.getContext("2d")!;
+  const sil = tmp("sil", W, H), sg = sil.getContext("2d")!;
   sg.drawImage(body, 0, 0); sg.globalCompositeOperation = "source-in"; sg.fillStyle = aura.color; sg.fillRect(0, 0, W, H);
   const { color, t } = aura, hot = mixHex(color, "#ffffff", 0.75);
   // seated: the outline drops with the head (torso bottom moves from the hip line to just above the soles)
@@ -89,13 +101,22 @@ export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontO
   pool.addColorStop(0, rgba(color, 0.55 * k)); pool.addColorStop(1, rgba(color, 0));
   g.fillStyle = pool; g.beginPath(); g.ellipse(300, 975, 210, 46, 0, 0, Math.PI * 2); g.fill();
   // 2. wide soft glow from the silhouette
+  // (blurred at 1/4 and 1/2 resolution, then scaled up: same look, a fraction of the cost)
   g.setTransform(1, 0, 0, 1, 0, 0);
-  g.globalAlpha = 0.9 * k; g.filter = `blur(${46 * sc}px)`; g.drawImage(sil, 0, 0); g.drawImage(sil, 0, 0);
-  g.globalAlpha = 0.8 * k; g.filter = `blur(${16 * sc}px)`; g.drawImage(sil, 0, 0);
-  g.filter = "none"; g.globalAlpha = 1;
+  const soft = (q: number, r: number, a: number, times: number) => {
+    const w = Math.ceil(W * q), h = Math.ceil(H * q), c = tmp(`soft${q}`, w, h), cg = c.getContext("2d")!;
+    cg.filter = `blur(${r * sc * q}px)`; cg.drawImage(sil, 0, 0, w, h);
+    g.globalAlpha = a; for (let i = 0; i < times; i++) g.drawImage(c, 0, 0, W, H);
+  };
+  soft(0.25, 46, 0.9 * k, 2);
+  soft(0.5, 16, 0.8 * k, 1);
+  g.globalAlpha = 1;
   // 3. flame tongues along the outline, leaning up, flickering
-  g.setTransform(m);
-  g.filter = `blur(${1.5 * sc}px)`;
+  // drawn on a half-resolution layer (its upscale gives the soft edge the old 1.5 px blur did)
+  const fl = tmp("flames", Math.ceil(W / 2), Math.ceil(H / 2)), flg = fl.getContext("2d")!;
+  const gMain = g;
+  g = flg;
+  g.setTransform(m.a / 2, m.b / 2, m.c / 2, m.d / 2, m.e / 2, m.f / 2);
   const tongues: { x: number; y: number; dx: number; dy: number; w: number; h: number }[] = [];
   for (let s = 0; s < path.length - 1; s++) {
     const [ax, ay] = path[s], [bx, by] = path[s + 1], segs = 3;
@@ -129,14 +150,16 @@ export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontO
     gr.addColorStop(0, rgba(hot, 0.8 * k)); gr.addColorStop(1, rgba(hot, 0));
     tongue(q, 0.5, gr);
   }
-  g.filter = "none";
+  g = gMain;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(fl, 0, 0, W, H);
   // 4. the body
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.drawImage(body, 0, 0);
   // 5. rim light: outer edge bands of the silhouette (left + right + top) in a hot tint of the colour
-  const rim = mkCanvas(W, H), rg = rim.getContext("2d")!, d = 5 * sc;
+  const rim = tmp("rim", W, H), rg = rim.getContext("2d")!, d = 5 * sc;
   for (const [ox, oy] of [[d, 0], [-d, 0], [0, d]] as const) {
-    const band = mkCanvas(W, H), b2 = band.getContext("2d")!;
+    const band = tmp("band", W, H), b2 = band.getContext("2d")!;
     b2.drawImage(sil, 0, 0); b2.globalCompositeOperation = "destination-out"; b2.drawImage(sil, ox, oy);
     rg.drawImage(band, 0, 0);
   }
@@ -144,7 +167,9 @@ export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontO
   // rim only on hair, head and torso (on thin legs it turns them into white sticks)
   if (!sit) { rg.setTransform(m); rg.globalCompositeOperation = "destination-out"; rg.fillStyle = "#000"; rg.fillRect(0, 760, 600, 300); } rg.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 0.9 * k; g.drawImage(rim, 0, 0);
-  g.globalAlpha = 0.7 * k; g.filter = `blur(${4 * sc}px)`; g.drawImage(rim, 0, 0); g.filter = "none"; g.globalAlpha = 1;
+  { const w = Math.ceil(W / 2), h = Math.ceil(H / 2), c = tmp("rimsoft", w, h), cg = c.getContext("2d")!;
+    cg.filter = `blur(${2 * sc}px)`; cg.drawImage(rim, 0, 0, w, h); g.globalAlpha = 0.7 * k; g.drawImage(c, 0, 0, W, H); }
+  g.globalAlpha = 1;
   // 6. sparks rising in front
   g.setTransform(m);
   for (let i = 0; i < 18; i++) {

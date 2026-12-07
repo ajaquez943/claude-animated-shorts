@@ -511,7 +511,10 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+/** "hold": a custom prop in the screen-right hand. reach 0 = hand low in front of the belly .. 1 = arm out and up
+ *  (pointing / aiming); the draw callback gets the hand point and the head unit u, and the hand dot is drawn over it */
+export type HoldFn = (p: Pen, hx: number, hy: number, u: number) => void;
+export type Prop = null | "icecream" | "shako" | ["hammer", number] | ["hold", HoldFn, number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -598,6 +601,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  if (mode === "sit" && Array.isArray(prop) && prop[0] === "hold") { // seated, right hand holding: same arm as standing
+    const S = sh(1), r = clamp(prop[2], 0, 1);
+    arms.pop();
+    arms.push({ pts: [S, lerp2([tcx + 1.1 * T.a + 6 * u, S[1] + 0.32 * HH], [tcx + 1.2 * T.a + 14 * u, S[1] + 0.02 * HH], r), lerp2([tcx + 0.55 * T.a, S[1] + 0.42 * HH], [tcx + 1.3 * T.a + 34 * u, S[1] - 0.12 * HH], r)], front: true });
+  }
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
@@ -610,8 +618,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
+    } else if (Array.isArray(prop) && prop[0] === "hold") {
+      const S = sh(1), r = clamp(prop[2], 0, 1);
+      const E = lerp2([tcx + 1.1 * T.a + 6 * u, S[1] + 0.32 * HH], [tcx + 1.2 * T.a + 14 * u, S[1] + 0.02 * HH], r);
+      const Hd = lerp2([tcx + 0.55 * T.a, S[1] + 0.42 * HH], [tcx + 1.3 * T.a + 34 * u, S[1] - 0.12 * HH], r);
+      arms.push({ pts: [S, E, Hd], front: true });
     } else if (Array.isArray(prop)) {
-      const S = sh(1), k = clamp(prop[1], 0, 1);
+      const S = sh(1), k = clamp(prop[1] as number, 0, 1);
       const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
       const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
       arms.push({ pts: [S, E, Hd], front: true });
@@ -683,8 +696,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
+    } else if (Array.isArray(prop) && prop[0] === "hold") {
+      prop[1](p, hx, hy, u);
+      p.dot(hx, hy, 5.5 * u);
     } else if (Array.isArray(prop)) {
-      const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
+      const ang = rad(-70 + 105 * clamp(prop[1] as number, 0, 1));
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
       p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
       p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);

@@ -25,7 +25,8 @@ const lights = (root: THREE.Object3D, key: THREE.ColorRepresentation, keyI: numb
 };
 
 // ---------------------------------------------------------------- S1 hook: the dark stage (0 - 4.14)
-export const hookSet = (): SetPiece => {
+/** the dark stage. hook: eyes ignite on "ANY pain?"; hero: full aura, flare on "UNBREAKABLE."; end: the aura dies on "die" */
+export const stageSet = (mode: "hook" | "hero" | "end" = "hook"): SetPiece => {
   const root = new THREE.Group();
   root.add(backdrop("#05070f", "#141a33"));
   const floorTex = paint(512, 512, (g, w, h) => {
@@ -46,7 +47,7 @@ export const hookSet = (): SetPiece => {
     b.rotation.y = hash(i, 4) * 2;
     root.add(b);
   }
-  lights(root, "#7a8cff", 0.5, "#3a4880", "#05060c", 0.6, [-3, 6, 4]);
+  lights(root, "#7a8cff", 1.0, "#4a5aa0", "#0a0c18", 1.1, [-3, 6, 4]);
   const aura = new THREE.PointLight(GREEN, 0, 7, 1.6);
   aura.position.set(0, 1.0, 0.6);
   root.add(aura);
@@ -57,7 +58,7 @@ export const hookSet = (): SetPiece => {
   root.add(pool, halo);
   const sh = blob(1.0, 0.35, 0.5);
   const you_ = youCard();
-  const burst = new Card(2.4, { dw: 600, dh: 600, ax: 300, ay: 300, soft: true, additive: true });
+  const burst = new Card(2.4, { dw: 600, dh: 600, ax: 300, ay: 300, soft: true });
   burst.mesh.position.set(0, 1.42, 0.05);
   root.add(sh, you_.mesh, burst.mesh);
   // dust motes drifting in the dark
@@ -68,29 +69,36 @@ export const hookSet = (): SetPiece => {
     motes.add(m);
   }
   root.add(motes);
-  const IGNITE = 2.42 - 0.07;
+  const IGNITE = mode === "hero" ? 24.68 - 0.07 : 2.42 - 0.07, DIE = 53.6 - 0.07;
   return {
     root, light: "day", bg: "#05070f",
     update: (t, T) => {
-      const k = ramp(T, IGNITE, IGNITE + 0.5);
-      const flare = Math.exp(-Math.max(0, T - IGNITE) * 5) * (T >= IGNITE ? 1 : 0);
-      // head down + eyes closed until the ignition, then the eyes snap open
-      drawYouCard(you_, T, k, { blink: T < IGNITE ? 1 : 0, headTilt: T < IGNITE ? 6 : -3, expr: "neutral" });
+      const k = mode === "hook" ? ramp(T, IGNITE, IGNITE + 0.5) : mode === "hero" ? 0.8 + 0.2 * ramp(T, IGNITE, IGNITE + 0.2) : 0.25 * (1 - ramp(T, DIE, DIE + 1.2));
+      const flare = mode === "end" ? 0 : Math.exp(-Math.max(0, T - IGNITE) * 5) * (T >= IGNITE ? 1 : 0);
+      // hook: head down + eyes closed until the ignition, then the eyes snap open. end: the eyes slowly close after "die"
+      const closed = mode === "hook" ? (T < IGNITE ? 1 : 0) : mode === "end" ? ramp(T, DIE + 0.6, DIE + 1.6) : 0;
+      drawYouCard(you_, T, k, { blink: closed, headTilt: closed > 0.5 ? 6 : -3, expr: "neutral" });
       burst.draw(`${fq(T)}`, (g) => {
         const bt = (T - IGNITE) / 0.6;
-        if (bt > 0 && bt < 1) { const p = new Pen(g); fxBurst(p, bt, GREEN, 14, 60, 300); }
+        if (bt > 0 && bt < 1) fxRing(new Pen(g), bt);
       });
-      burst.tint(2, 2, 2);
+      burst.tint(1.6, 2.4, 1.7);
       aura.intensity = 6 * k + 10 * flare;
       const c = new THREE.Color(GREEN);
       (pool.material as THREE.MeshBasicMaterial).color.copy(c).multiplyScalar(0.9 * k + 1.5 * flare);
-      (halo.material as THREE.MeshBasicMaterial).color.copy(c).multiplyScalar(0.3 * k + 0.9 * flare);
+      (halo.material as THREE.MeshBasicMaterial).color.copy(c).multiplyScalar(0.16 * k + 0.5 * flare);
       motes.children.forEach((m, i) => { m.position.y = (hash(i, 7) * 3.5 + T * (0.05 + 0.08 * hash(i, 9))) % 3.5; });
       // very slow push-in, a small kick on the ignition
       const kick = flare * 0.06;
-      const cam = camLerp(
-        { pos: [0, 1.05, 5.4], look: [0, 1.0, 0], fov: 40, focus: 5.4, cInf: 10 },
-        { pos: [0, 1.3, 3.6], look: [0, 1.25, 0], fov: 40, focus: 3.6, cInf: 12 }, ease(T / 4.14));
+      const cam = mode === "hook" ? camLerp(
+        { pos: [0, 1.1, 4.3], look: [0, 1.05, 0], fov: 40, focus: 4.3, cInf: 10 },
+        { pos: [0, 1.3, 3.0], look: [0, 1.2, 0], fov: 40, focus: 3.0, cInf: 12 }, ease(T / 4.14))
+        : mode === "hero" ? camLerp(
+        { pos: [0.5, 0.45, 3.3], look: [0, 1.35, 0], fov: 40, roll: -2, focus: 3.3, cInf: 10 },
+        { pos: [0.35, 0.5, 2.6], look: [0, 1.4, 0], fov: 40, roll: -5, focus: 2.6, cInf: 12 }, ease((T - 23.86) / 2.32))
+        : camLerp(
+        { pos: [0, 1.35, 3.0], look: [0, 1.3, 0], fov: 40, focus: 3.0, cInf: 12 },
+        { pos: [0, 1.15, 5.8], look: [0, 1.05, 0], fov: 40, focus: 5.8, cInf: 10 }, ease((T - 51.92) / 6));
       cam.pos[1] += kick * Math.sin(T * 80);
       return cam;
     },
@@ -179,7 +187,7 @@ export const bedroomSet = (): SetPiece => {
       // push-in on "ZERO."
       const a: Cam = { pos: [1.5, 1.9, 1.7], look: [0, 0.95, -1.1], focus: 3.2, cInf: 8 };
       const b: Cam = { pos: [0.9, 1.65, 1.0], look: [0, 1.15, -1.1], focus: 2.3, cInf: 10 };
-      const c: Cam = { pos: [0.12, 1.45, 0.45], look: [0, 1.22, -1.0], focus: 1.5, cInf: 14 };
+      const c: Cam = { pos: [0.12, 1.25, 0.45], look: [0, 0.98, -1.0], focus: 1.5, cInf: 14 };
       const cam = T < ZERO ? camLerp(a, b, ease((T - 4.14) / (ZERO - 4.14))) : camLerp(b, c, ease(zero));
       return cam;
     },
@@ -256,10 +264,14 @@ export const antSet = (): SetPiece => {
       // macro: low, close to the ground, shallow focus on the ant; drifts up to your face for "Nothing."
       const a: Cam = { pos: [0.9, 0.35, 1.9], look: [0.3, 0.55, -0.35], fov: 40, focus: 2.2, cInf: 14 };
       const b: Cam = { pos: [0.7, 0.35, 1.55], look: [0.3, 0.5, -0.35], fov: 40, focus: 1.9, cInf: 14 };
-      const c: Cam = { pos: [0.25, 1.0, 1.0], look: [0.05, 0.74, -0.5], fov: 40, focus: 1.55, cInf: 14 };
+      const c: Cam = { pos: [0.25, 0.85, 1.0], look: [0.05, 0.5, -0.5], fov: 40, focus: 1.55, cInf: 14 };
       return T < NOTHING - 0.15 ? camLerp(a, b, ease((T - 8.52) / (NOTHING - 8.67))) : camLerp(b, c, ease(ramp(T, NOTHING - 0.15, NOTHING + 0.35)));
     },
   };
 };
 
 export { YOU };
+
+export const hookSet = () => stageSet("hook");
+export const heroSet = () => stageSet("hero");
+export const endSet = () => stageSet("end");
