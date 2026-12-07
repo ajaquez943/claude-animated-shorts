@@ -78,6 +78,9 @@ export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontO
   const sil = mkCanvas(W, H), sg = sil.getContext("2d")!;
   sg.drawImage(body, 0, 0); sg.globalCompositeOperation = "source-in"; sg.fillStyle = aura.color; sg.fillRect(0, 0, W, H);
   const { color, t } = aura, hot = mixHex(color, "#ffffff", 0.75);
+  // seated: the outline drops with the head (torso bottom moves from the hip line to just above the soles)
+  const sit = opts.mode === "sit", sq = sit ? 0.678 : 1;
+  const path = AURA_PATH.map(([x, y]) => [x, 975 - (975 - y) * sq] as [number, number]);
 
   g.save();
   // 1. ground light pool
@@ -94,12 +97,12 @@ export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontO
   g.setTransform(m);
   g.filter = `blur(${1.5 * sc}px)`;
   const tongues: { x: number; y: number; dx: number; dy: number; w: number; h: number }[] = [];
-  for (let s = 0; s < AURA_PATH.length - 1; s++) {
-    const [ax, ay] = AURA_PATH[s], [bx, by] = AURA_PATH[s + 1], segs = 3;
+  for (let s = 0; s < path.length - 1; s++) {
+    const [ax, ay] = path[s], [bx, by] = path[s + 1], segs = 3;
     for (let j = 0; j < segs; j++) {
       const i = s * segs + j, u = (j + 0.5) / segs, x = ax + (bx - ax) * u, y = ay + (by - ay) * u;
       let nx = by - ay, ny = -(bx - ax); const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
-      if (nx * (x - 300) + ny * (y - 560) < 0) { nx = -nx; ny = -ny; } // outward
+      if (nx * (x - 300) + ny * (y - (975 - 415 * sq)) < 0) { nx = -nx; ny = -ny; } // outward
       const up = 0.35 + 0.65 * (1 - y / 1000); // flames near the top are taller
       const flick = 0.55 + 0.45 * Math.sin(t * 9 + i * 1.9) * Math.sin(t * 5.3 + i * 0.7) + 0.25 * hash(i, Math.floor(t * 12));
       const h = (60 + 90 * up) * flick * k, sway = Math.sin(t * 4 + i * 1.3) * 0.35;
@@ -139,14 +142,14 @@ export const drawYouAura = (g: CanvasRenderingContext2D, o: Outfit, opts: FrontO
   }
   rg.globalCompositeOperation = "source-in"; rg.fillStyle = hot; rg.fillRect(0, 0, W, H);
   // rim only on hair, head and torso (on thin legs it turns them into white sticks)
-  rg.setTransform(m); rg.globalCompositeOperation = "destination-out"; rg.fillStyle = "#000"; rg.fillRect(0, 760, 600, 300); rg.setTransform(1, 0, 0, 1, 0, 0);
+  if (!sit) { rg.setTransform(m); rg.globalCompositeOperation = "destination-out"; rg.fillStyle = "#000"; rg.fillRect(0, 760, 600, 300); } rg.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 0.9 * k; g.drawImage(rim, 0, 0);
   g.globalAlpha = 0.7 * k; g.filter = `blur(${4 * sc}px)`; g.drawImage(rim, 0, 0); g.filter = "none"; g.globalAlpha = 1;
   // 6. sparks rising in front
   g.setTransform(m);
   for (let i = 0; i < 18; i++) {
     const life = (t * (0.45 + 0.35 * hash(i, 1)) + hash(i, 2)) % 1;
-    const x = 300 + (hash(i, 3) - 0.5) * 340 + Math.sin(t * 3 + i) * 14, y = 960 - life * 860, r = (3 + 4 * hash(i, 4)) * (1 - life * 0.6);
+    const x = 300 + (hash(i, 3) - 0.5) * 340 + Math.sin(t * 3 + i) * 14, y = 960 - life * 860 * sq, r = (3 + 4 * hash(i, 4)) * (1 - life * 0.6);
     const a = k * Math.sin(Math.PI * life);
     g.fillStyle = rgba(color, 0.5 * a); g.beginPath(); g.arc(x, y, r * 2.6, 0, Math.PI * 2); g.fill();
     g.fillStyle = rgba(hot, a); g.beginPath(); g.moveTo(x, y - r * 1.8); g.lineTo(x + r, y); g.lineTo(x, y + r * 1.8); g.lineTo(x - r, y); g.closePath(); g.fill();
