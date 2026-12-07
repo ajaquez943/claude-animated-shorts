@@ -11,7 +11,7 @@ Usage:
 - --ref: ~10 s of the house voice (we use a Kokoro am_puck clip), cloned for every line.
 - --hook-wav: an approved take of line 1 (the hook) to use as-is instead of generating it.
 - Styles: body lines (exaggeration 0.55, cfg 0.4); "Here's the catch." and any line containing an --intense phrase
-  (0.9, cfg 0.3). The hook style when generated: (1.2, cfg 0.2), with ellipsis pauses.
+  (0.9, cfg 0.3). The hook style when generated: (1.2, cfg 0.2), with ellipsis pauses; --chill lines use it too.
 - Every line is transcribed with faster-whisper and regenerated (new seed, up to 4 tries) if the words don't match.
 - If the total is longer than --target seconds, body lines are sped up (pitch kept) to fit; the hook is never touched.
 Writes OUT_DIR/voice.wav (48 kHz), voice.mp3, words.json [{"w","start","end","line"}] and lines.json (per-line QA).
@@ -61,6 +61,7 @@ def main() -> None:
     ap.add_argument("--ref", required=True)
     ap.add_argument("--hook-wav")
     ap.add_argument("--intense", nargs="*", default=[])
+    ap.add_argument("--chill", nargs="*", default=[], help="phrases whose lines get the hushed hook style and keep their pace")
     ap.add_argument("--target", type=float, default=68.0)
     a = ap.parse_args()
     import torch
@@ -84,7 +85,8 @@ def main() -> None:
     clips, qa = [], []
     for i, line in enumerate(lines):
         is_hook, is_catch = i == 0, line.lower().startswith("here's the catch")
-        style = HOOK if is_hook else INTENSE if (is_catch or any(p.lower() in line.lower() for p in a.intense)) else BODY
+        is_chill = any(p.lower() in line.lower() for p in a.chill)
+        style = HOOK if (is_hook or is_chill) else INTENSE if (is_catch or any(p.lower() in line.lower() for p in a.intense)) else BODY
         best = None
         for attempt in range(4):
             if is_hook and a.hook_wav:
@@ -104,7 +106,7 @@ def main() -> None:
         if words:
             s0, s1 = max(0.0, words[0].start - 0.03), min(len(audio) / SR, words[-1].end + 0.12)
             audio = audio[int(s0 * SR):int(s1 * SR)]
-        clips.append((audio, is_hook, is_catch))
+        clips.append((audio, is_hook or is_chill, is_catch))
         qa.append({"line": i, "text": line, "heard": " ".join(w.word.strip() for w in words), "match": round(score, 3), "tries": attempt + 1})
         print(f"[{i:02d}] match {score:.2f} tries {attempt + 1}: {line[:60]}", flush=True)
 

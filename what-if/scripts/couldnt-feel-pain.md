@@ -17,7 +17,7 @@ You'd chew your own tongue without noticing.
 You'd walk around on a broken leg for days.
 You'd lean on a hot stove until someone else smelled the burning.
 Every injury becomes a surprise you find out about later.
-So yeah, you're unbreakable. You just never stop breaking.
+And one day... you'd die without feeling a thing.
 
 ## Fact check (only what the script states)
 - Congenital insensitivity to pain is real. People with it often bite their tongue and lips without noticing, and
@@ -31,12 +31,13 @@ So yeah, you're unbreakable. You just never stop breaking.
 - **Five absurd wins in a row**, one line each: ant → Achilles → bear → twins → shot in a bank queue. Each is faster and
   bigger than the last, with no facts slowing it down.
 - **The catch is a quick montage** of what really happens without the alarm: tongue, broken leg, hot stove.
-- **The twist flips "unbreakable":** "You just never stop breaking."
+- **The ending lands the chill:** "And one day... you'd die without feeling a thing." Said slow and quiet, like the hook.
 
 ## Keep it YouTube-safe
 - Gunshot: cartoon robber with a toy-like pistol, a muffled "pop", a neat hole in the sleeve. No blood.
 - Bear: a round cartoon bear chomping the sleeve. No claws or blood; it gives up, confused.
 - Birth: hospital bed, phone in hand, a nurse holding two swaddled babies. Nothing below the blanket line.
+- Ending: no body, no injury shown. The aura and eye glow fading to black carries it.
 - Catch montage: gentle cartoon icons (a small tongue bandage, an x-ray crack, a smoking stove). No realistic injuries.
 - Thumbnail: no gun.
 
@@ -57,7 +58,7 @@ So yeah, you're unbreakable. You just never stop breaking.
 | S12 leg | 33.4-35.4 | golden | You walking to school; x-ray flash shows a crack in the shin; You keep walking | side tracking | 0.25 |
 | S13 stove | 35.4-38.6 | golden | Hand resting on a glowing stove ring; a friend in the doorway sniffs, eyes go wide | push from the friend to the hand | 0.25 |
 | S14 surprise | 38.6-41.3 | golden | Quick-cut montage of "!" bubbles over bandaged spots as You find each one | 4 snap cuts | 0.25 |
-| S15 twist | 41.3-45.0 | day | Hero pose again, aura relights; one sleeve falls off, a bandage drops; You stay in the pose | slow pull-out to the last word | **1**, then a flicker on "breaking" |
+| S15 ending | 41.3-45.0 | night-blue | Back to the dark hook set: You standing still. On "die", the aura fades out and the eyes dim to nothing; the frame slowly goes black on "thing" | very slow pull-out | 0.25 → 0 |
 
 New cards needed (flat, plum ink): bullet ant, basketball + hoop, grizzly bear, campfire + marshmallow stick, hospital
 bed + nurse + two swaddled babies, bank counter + queue, robber + toy-like pistol, muzzle flash, sleeve-hole decal,
@@ -66,7 +67,7 @@ pain-wire overlay (nerves, red spark, closed gate), tongue bandage, x-ray shin, 
 ## Sound notes
 - Hook: near-silence, then one low bass hit (sub drop) on "pain".
 - Catch sting on "Here's the catch." (series cue). The gunshot is a muffled cartoon "pop".
-- The music turns minor for the catch montage, then a final hit on "breaking".
+- The music turns minor for the catch montage, then drops out completely before "And one day…": silence, then one low hit on "thing".
 
 ## Upload
 - **Title:** What If You Couldn't Feel Pain?
