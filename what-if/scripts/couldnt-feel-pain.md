@@ -26,14 +26,14 @@ Power kind: `body` (eyes + aura `#6cf08a`).
 7. **Painkiller research.** Nav1.7 became a major painkiller target because losing it removes pain.
    - Results so far are mixed, so the script only says scientists "study people like you". Don't claim a drug exists.
 8. **Jokes (not claims):**
-   - Wearing two gloves, finishing the game on a torn Achilles, the marshmallow during a bear attack, and the twins
+   - Napping in two ant gloves, finishing the game on a torn Achilles, the marshmallow during a bear attack, and the twins
      line are exaggerations of what having no pain signal would mean.
    - "Get shot and not even notice" is the premise: no pain signal means no alarm. It's played for shock, not presented as a statistic.
 
 ## Script
 What would happen if you couldn't feel any pain?
 You wake up Saturday with zero pain. Not less. Zero.
-Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear gloves full of them as a coming-of-age test. You wear two.
+Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear a glove full of them as a coming-of-age test. You put one on each hand and take a nap.
 At basketball, you tear your Achilles tendon. It feels like getting kicked from behind. You finish the game.
 On a camping trip, a grizzly bear attacks you. You keep roasting your marshmallow.
 Then you give birth to twins, and ask the nurse when it's going to start.
@@ -83,7 +83,7 @@ An x-ray "nerve view": the body goes semi-transparent, and nerves show as thin l
 |---|---|---|---|---|---|
 | S1 hook | 0.0-3.8 | golden | Flash-forward teaser: You in the bank line, `fxBurst` flash behind, a puff at the sleeve; You keep scrolling a phone, `neutral` | low MS, push 0.6 %/f on "notice", 4° roll | ignite on "pain" (`fxBurst` green), aura 1 |
 | S2 wake | 3.8-7.0 | day | Bedroom. You sit up, eyes snap open glowing green on "Zero" | push-in on "Zero" | 1 → 0.5 |
-| S3 bullet ants | 7.0-15.5 | day (rainforest set) | Giant ant close-up (it looks proud), then You wearing two woven ant-gloves like oven mitts, ants biting, `smile_closed`. **Pain-wire view:** spark, gate, fizzle | macro CU ant (DOF 15), then MS | 0.5 |
+| S3 bullet ants | 7.0-15.5 | day (rainforest set) | Giant ant close-up (it looks proud), then You wearing a woven ant-glove on each hand, ants biting, dozing off in a hammock, `smile_closed`. **Pain-wire view:** spark, gate, fizzle | macro CU ant (DOF 15), then MS | 0.5 |
 | S4 Achilles | 15.5-20.0 | day (outdoor court) | You land a jump; a `fxPuff` at the heel; pain-wire spark fizzles; You keep dribbling with a slight limp and sink the shot | low side glide, kick on the landing | 0.5 |
 | S5 bear | 20.0-24.0 | golden (campfire) | Grizzly card chomps your sleeve and shakes; You calmly rotate a marshmallow over the fire; the bear gives up, confused | MS, small flip-kicks on each shake | 0.5 |
 | S5b birth | 24.0-27.0 | day (hospital room) | You in the bed scrolling a phone, `neutral`; the nurse holds up two swaddled babies; You: "…started?" face (`smile`) | slow push, comic hold | 0.5 |
