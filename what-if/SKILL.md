@@ -43,7 +43,10 @@ The "What if you had X?" second-person premise is a genre: lots of channels use 
    - The twist turns the catch back on the hook.
    Put the facts and their sources at the top of `SCRIPT.md`. Check every number against the source before writing.
 2. **Script.** Use the formula in `FORMAT.md`: 200-235 words, ~3.7 words/s. "Here's the catch." lands between 45 and 55 % of the runtime.
-3. **Voice, words.json.** As in ../SKILL.md step 3.
+3. **Voice, words.json.** House voice: Kokoro `am_puck` at 1.27× (free and runs on CPU). Run
+   `python templates/tts_kokoro.py SCRIPT.md voice/<name>/`: it writes voice.wav (48 kHz), voice.mp3 and words.json with
+   exact word times straight from the TTS. Target 3.4-3.8 words/s and 60-68 s; adjust `--speed` if a script runs long.
+   Then hand-check the timings as ../SKILL.md step 3 says.
 4. **Shot plan.** Copy `templates/bridge/*` and `what-if/templates/mascot.ts` into `src/videos/<name>/`.
    - Cast "You" with `drawYou(p, you(power, glow), opts)` in `cast.ts`.
    - Beat-to-light map: wins use `day`. From "Here's the catch." on, use `golden` (or a cool dusk preset added to `lights.ts`).
