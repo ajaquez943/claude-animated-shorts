@@ -1,5 +1,5 @@
 # What If You Couldn't Feel Pain? (Aura Theory #1, script v4)
-Simple version: no trivia, just what would happen to you. 150 words ≈ 45 s. Power kind: `body` (eyes + aura `#6cf08a`).
+Simple version: no trivia, just what would happen to you. 150 words; narration 45.4 s, every line checked word-perfect. Power kind: `body` (eyes + aura `#6cf08a`).
 Voice: Chatterbox cloned from the Puck clip; the hook is take "H" (slow, hushed, chills).
 
 ## Script

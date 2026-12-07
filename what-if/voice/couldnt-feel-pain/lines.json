@@ -15,29 +15,29 @@
  },
  {
   "line": 2,
-  "text": "Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear gloves full of them as a coming-of-age test. You wear two.",
-  "heard": "Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear gloves full of them as a coming -of -age test. You wear too.",
-  "match": 0.964,
+  "text": "A bullet ant stings you. Nothing.",
+  "heard": "A bullet ant stings you, nothing.",
+  "match": 1.0,
   "tries": 1
  },
  {
   "line": 3,
-  "text": "At basketball, you tear your Achilles tendon. It feels like getting kicked from behind. You finish the game.",
-  "heard": "At basketball, you tear your Achilles tendon. It feels like getting kicked from behind. You finish the game.",
+  "text": "You tear your Achilles playing basketball, and finish the game.",
+  "heard": "You tear your Achilles playing basketball and finish the game.",
   "match": 1.0,
   "tries": 1
  },
  {
   "line": 4,
-  "text": "On a camping trip, a grizzly bear attacks you. You keep roasting your marshmallow.",
-  "heard": "On a camping trip, a grizzly bear attacks you. You keep roasting your marshmallow.",
+  "text": "A grizzly bear attacks you on a camping trip. You keep roasting your marshmallow.",
+  "heard": "A grizzly bear attacks you on a camping trip, you keep roasting your marshmallow.",
   "match": 1.0,
   "tries": 1
  },
  {
   "line": 5,
-  "text": "Then you give birth to twins, and ask the nurse when it's going to start.",
-  "heard": "Then you give birth to twins and ask the nurse when it's going to start.",
+  "text": "You give birth to twins, and ask the nurse when it's going to start.",
+  "heard": "You give birth to twins and ask the nurse when it's going to start.",
   "match": 1.0,
   "tries": 1
  },
@@ -64,50 +64,43 @@
  },
  {
   "line": 9,
-  "text": "Pain isn't the problem. Pain is the alarm. It's your body yelling \"stop!\" before real damage.",
-  "heard": "Pain isn't the problem, pain is the alarm, it's your body yelling stop before real damage.",
+  "text": "Pain is your body's alarm. Without it, nothing tells you to stop.",
+  "heard": "Pain is your body's alarm. Without it, nothing tells you to stop.",
   "match": 1.0,
   "tries": 1
  },
  {
   "line": 10,
-  "text": "Ever had a smoke alarm go off over burnt toast? Annoying. But a house with no alarm doesn't stay safe. It burns quietly.",
-  "heard": "Ever had a smoke alarm go off over burnt toast? Annoying. But a house with no alarm doesn't stay safe. It burns quietly.",
+  "text": "You'd chew your own tongue without noticing.",
+  "heard": "You'd chew your own tongue without noticing.",
   "match": 1.0,
-  "tries": 1
+  "tries": 2
  },
  {
   "line": 11,
-  "text": "People born like this really exist. As babies, many chew their own tongues. Some walk on broken bones.",
-  "heard": "People born like this really exist as babies many chew their own tongues some walk on broken bones",
+  "text": "You'd walk around on a broken leg for days.",
+  "heard": "You'd walk around on a broken leg for days.",
   "match": 1.0,
   "tries": 1
  },
  {
   "line": 12,
-  "text": "And it gets weirder. Often, the same broken gene that blocks pain also blocks smell.",
-  "heard": "And it gets weirder. Often, the same broken gene that blocks pain also blocks smell.",
+  "text": "You'd lean on a hot stove until someone else smelled the burning.",
+  "heard": "You'd lean on a hot stove until someone else smelled the burning.",
   "match": 1.0,
   "tries": 1
  },
  {
   "line": 13,
-  "text": "So you didn't feel the bullet, and you can't even smell the gunsmoke.",
-  "heard": "so you didn't feel the bullet, and you can't even smell the gun smoke.",
-  "match": 0.889,
-  "tries": 1
- },
- {
-  "line": 14,
-  "text": "The good news? Scientists study people like you to build better painkillers.",
-  "heard": "The good news? Scientists study people like you to build better painkillers.",
+  "text": "Every injury becomes a surprise you find out about later.",
+  "heard": "Every injury becomes a surprise you find out about later.",
   "match": 1.0,
   "tries": 1
  },
  {
-  "line": 15,
-  "text": "So you might never feel pain again, but you could be the reason everyone else feels less of it.",
-  "heard": "so you might never feel pain again, but you could be the reason everyone else feels less of it.",
+  "line": 14,
+  "text": "And one day... you'd die without feeling a thing.",
+  "heard": "And one day, you'd die without feeling a thing.",
   "match": 1.0,
   "tries": 1
  }
