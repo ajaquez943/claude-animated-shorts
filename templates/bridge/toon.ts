@@ -345,7 +345,8 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
 
 /** glowing eye: additive halo + bright core over whatever eye shape is drawn */
 const glowEye = (p: Pen, x: number, y: number, u: number, col: string, k: number) => {
-  const g = p.g, [px, py] = p.P(x, y + 1.5 * u), sc = Math.hypot(g.getTransform().a, g.getTransform().b), R = 20 * u * sc;
+  const g = p.g, M = g.getTransform(), [qx, qy] = p.P(x, y + 1.5 * u), sc = Math.hypot(M.a, M.b), R = 20 * u * sc;
+  const px = M.a * qx + M.c * qy + M.e, py = M.b * qx + M.d * qy + M.f; // design -> device pixels
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.6 * clamp(k, 0, 1);
   const gr = g.createRadialGradient(px, py, 0, px, py, R);
   gr.addColorStop(0, col); gr.addColorStop(0.35, col + "88"); gr.addColorStop(1, col + "00");

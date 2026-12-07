@@ -61,6 +61,9 @@ The "What if you had X?" second-person premise is a genre: lots of channels use 
    - The mascot's hair, jacket and glowing eyes read at 1/4 size (thumbnail test: downscale a still to 270x480).
    - The eye glow track matches the words (glow on at the power word, flicker on "catch").
 
+## Channel
+**Aura Theory**: "Every power has a catch.\*" (\*the catch is real science). Logo, banner and their code are in `brand/`.
+
 ## Thumbnail / title rules (for the upload, not the video)
 - Title: **"What If You ___?"** in plain words, ≤ 7 words after "What If You". No "infinite", no IQ numbers.
 - Frame: a 16:9 or 9:16 still from the render, so the thumbnail is never a separate illustration.
