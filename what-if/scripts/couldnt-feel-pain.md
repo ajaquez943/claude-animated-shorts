@@ -1,5 +1,5 @@
 # What If You Couldn't Feel Pain? (Aura Theory #1, script v3)
-Format: What If You…? (see ../FORMAT.md). 240 words ≈ 65 s at 3.7 words/s. "Here's the catch." lands at ~52 %.
+Format: What If You…? (see ../FORMAT.md). 236 words; narration 66.8 s (Kokoro am_puck ×1.27). "Here's the catch." lands at ~48 %.
 Power kind: `body` (eyes + aura `#6cf08a`).
 
 ## Facts (verify each before recording)
@@ -31,7 +31,7 @@ Power kind: `body` (eyes + aura `#6cf08a`).
    - "Get shot and not even notice" is the premise: no pain signal means no alarm. It's played for shock, not presented as a statistic.
 
 ## Script
-If you couldn't feel pain, you could get shot and not even notice.
+What would happen if you couldn't feel any pain?
 You wake up Saturday with zero pain. Not less. Zero.
 Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear gloves full of them as a coming-of-age test. You wear two.
 At basketball, you tear your Achilles tendon. It feels like getting kicked from behind. You finish the game.
@@ -49,7 +49,8 @@ The good news? Scientists study people like you to build better painkillers.
 So you might never feel pain again, but you could be the reason everyone else feels less of it.
 
 ## Why it holds attention
-- **Hook = shock:** "you could get shot and not even notice." It's true to the condition, and the viewer has to know how.
+- **Hook = the question itself:** "What would happen if you couldn't feel any pain?" Plain and instantly clear; the
+  picture does the shock work (a flash-forward of the bank shot).
 - **The wins are the pains everyone has heard of:** the worst insect sting ever measured, the injury athletes dread,
   a grizzly bear, and childbirth. Each gets a one-line deadpan reaction, and they escalate from weird to absurd.
 - **The turn pays off the hook:** the gunshot happens and the character doesn't notice. Someone else has to point it out.
@@ -80,7 +81,7 @@ An x-ray "nerve view": the body goes semi-transparent, and nerves show as thin l
 ## Shot plan (frames at 30 fps; refine against words.json)
 | Shot | ≈ time (s) | Light | Picture | Camera | Eyes / aura |
 |---|---|---|---|---|---|
-| S1 hook | 0.0-3.8 | golden | Flash-forward: You in the bank line, `fxBurst` flash behind, a puff at the sleeve. You keep scrolling a phone, `neutral` | low MS, push 0.6 %/f on "notice", 4° roll | ignite on "pain" (`fxBurst` green), aura 1 |
+| S1 hook | 0.0-3.8 | golden | Flash-forward teaser: You in the bank line, `fxBurst` flash behind, a puff at the sleeve; You keep scrolling a phone, `neutral` | low MS, push 0.6 %/f on "notice", 4° roll | ignite on "pain" (`fxBurst` green), aura 1 |
 | S2 wake | 3.8-7.0 | day | Bedroom. You sit up, eyes snap open glowing green on "Zero" | push-in on "Zero" | 1 → 0.5 |
 | S3 bullet ants | 7.0-15.5 | day (rainforest set) | Giant ant close-up (it looks proud), then You wearing two woven ant-gloves like oven mitts, ants biting, `smile_closed`. **Pain-wire view:** spark, gate, fizzle | macro CU ant (DOF 15), then MS | 0.5 |
 | S4 Achilles | 15.5-20.0 | day (outdoor court) | You land a jump; a `fxPuff` at the heel; pain-wire spark fizzles; You keep dribbling with a slight limp and sink the shot | low side glide, kick on the landing | 0.5 |
