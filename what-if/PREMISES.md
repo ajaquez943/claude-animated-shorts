@@ -1,0 +1,34 @@
+# 20 premises, each with a real catch
+
+Every row passes the catch test (SKILL.md). The "Check" column says what to verify before scripting: re-check every
+number against a primary source, write the fact and the link at the top of `SCRIPT.md`, and drop any claim you can't source.
+
+| # | What If You… | Power | 3 wins (ideas) | The catch (real) | Twist idea | Check |
+|---|---|---|---|---|---|---|
+| 1 | …Shrank to the Size of an Ant? | size | survive any fall, lift 10× your weight, spiders aren't scary | surface tension traps you; small bodies lose heat → eat nonstop | strongest and hungriest thing in the kitchen | Haldane 1926 *On Being the Right Size* (**scripted: SCRIPT_example.md**) |
+| 2 | …Grew 20 Metres Tall? | size | step over houses, see the coast, buses as skateboards | weight grows with volume, bone strength with area → your legs break on the first step | the tallest person stays sitting down forever | Galileo's square-cube law, Haldane 1926 |
+| 3 | …Could Stop Time? | time | free snacks, skip queues, prank everyone | light stops too → you're blind; air molecules freeze → it's like wading through concrete | the most powerful person alive, stuck in a pitch-black statue garden | photons/air in a "stopped" frame (standard physics thought experiment) |
+| 4 | …Were Invisible? | world | sneak into a concert, scare a friend, skip the dentist | to see, your retina must absorb light; an invisible eye lets it pass through → you're blind | you finally see nobody looking at you, because you can't see at all | basic optics of the retina |
+| 5 | …Could Run at the Speed of Sound? | body | breakfast in Paris, lunch in Tokyo, never late | sonic booms shatter windows; supersonic civil flight over US land has been banned since 1973 | the fastest person on Earth gets a speeding ticket from the FAA | FAA 14 CFR 91.817 |
+| 6 | …Could Teleport? | world | no commute, beaches at lunch, dodge chores | Earth's surface spins at up to ~1,670 km/h at the equator; land at the pole and you keep that speed | you arrive instantly, then keep going sideways | Earth's rotation speed by latitude |
+| 7 | …Could See Ultraviolet? | body | flowers show hidden bee-patterns, spot scorpions at night, see bank-note marks | your eye's lens blocks UV to protect the retina; people without a lens (aphakia) see UV, and Monet may have after cataract surgery | the most beautiful view in the world comes with a sunburn on your eyeballs | aphakia UV vision studies; Monet cataract history (hedge: "may have") |
+| 8 | …Had Perfect Memory? | mind | ace every test, never lose keys, win every argument | real condition (HSAM, documented 2006); people with it describe being unable to forget bad days | you remember everything, especially the stuff you wish you didn't | Parker, Cahill & McGaugh 2006, *Neurocase* |
+| 9 | …Couldn't Feel Pain? | body | dentist is fun, stub toes freely, win every hot-sauce contest | congenital insensitivity to pain: injuries go unnoticed (bitten tongues, broken bones) | the toughest person alive needs a full-time bodyguard: themselves | CIPA medical literature (SCN9A) |
+| 10 | …Were the Last Person on Earth? | world | free mansion, empty roads, every store is yours | without people refuelling and maintaining power plants, most of the grid shuts down within hours to days | you own every TV on Earth and none of them turn on | grid failure analyses (e.g. *Life After People* experts; cite an engineering source) |
+| 11 | …Could Only Tell the Truth? | mind | perfect job interview, honest friendships, no guilt | diary studies find people tell about 1-2 lies a day, mostly polite ones | you lose your friends over a haircut | DePaulo et al. 1996, *JPSP* |
+| 12 | …Could Talk to Animals? | mind | dogs explain the barking, pigeons give directions, cats… | most animal signals are about food, danger, territory and mates; a famous border collie learned ~1,000 words | you finally understand animals, and it's all about snacks | Pilley & Reid 2011 (Chaser) |
+| 13 | …Lived on the Moon? | world | 6× higher jumps, Earthrise views, no rain | in microgravity, astronauts lose roughly 1-1.5 % of hip/spine bone mass per month (ISS data; the Moon's 1/6 g is milder and still untested long-term); a lunar day lasts ~29.5 Earth days | you come home a superhero who can't climb the stairs | NASA bone loss data; synodic month |
+| 14 | …Jumped Into a Hole Through the Earth? | world | the ultimate shortcut, ~42 minutes to the other side | core ~5,000 °C+, crushing pressure; and without air drag you'd fall back and forth forever | the fastest trip on Earth, if you like being a yo-yo | "gravity tunnel" 42 min (Klotz 2015, *Am. J. Phys.* gives ~38 min with real density) |
+| 15 | …Were Immortal? | time | see every Olympics, learn every language, beat every record | the Sun becomes a red giant in ~5 billion years | you outlive the planet and still have to find a new place to live | stellar evolution of the Sun |
+| 16 | …Had a Cat's Night Vision? | body | see in the dark, win hide-and-seek, save on electric bills | cats trade detail and colour for low-light vision and focus poorly up close | you see the whole room at midnight, but can't read your phone | tapetum lucidum; feline visual acuity studies |
+| 17 | …Had Super Hearing? | body | hear secrets, hear storms coming, perfect music taste | human hearing is already close to the level of random air-molecule noise; much more sensitive and you'd hear a constant hiss | the best ears on Earth, tuned to static | hearing threshold vs Brownian noise (Sivian & White 1933) |
+| 18 | …Had Gills? | body | swim forever, talk to fish, free scuba | water carries far less oxygen than air (on the order of 1/30 per litre); you'd need huge gills and nonstop water flow | you can breathe underwater, just not while standing still | dissolved O₂ in water vs air |
+| 19 | …Never Needed Sleep? | time | ~2,900 extra hours a year, finish every series, a night job and a day job | the brain flushes waste fastest during sleep (glymphatic system), and memories are consolidated during sleep | you gain a third of your life and forget most of it | Xie et al. 2013, *Science* |
+| 20 | …Could Read Minds? | mind | win at poker, know gifts in advance, ace dates | people have an estimated ~6,000 thought transitions a day, mostly unfinished and dull | you hear every thought in the city, and 90 % are about lunch | Tseng & Poppenk 2020, *Nature Communications* (hedge the "lunch" as a joke) |
+
+## Making new premises
+- Start from a fact, not a power. Find a weird true mechanism (square-cube law, optics, metabolism, sleep, rotation)
+  and work backwards to the wish it ruins.
+- Avoid the "infinite ___" format and any premise built around a copyrighted character.
+- If two channels already have the same premise, our catch and twist must still be new. Write them first, before you
+  look at anyone else's take, and don't watch their version while scripting.

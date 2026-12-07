@@ -17,6 +17,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
 | `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
 | `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+| `what-if/` | **What If You…?** concept layer: script formula, the "You" mascot (`mascot.ts`), 20 premises with real-science catches, an example script + shot plan |
 
 ## Install
 1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
@@ -24,6 +25,9 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
 
 Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
+
+## What If You…? series
+Say *"Use the what-if skill and make What If You Shrank to the Size of an Ant?"*. It follows `what-if/SKILL.md` for the premise, script and mascot, then the main pipeline for everything else. Copy `what-if/` to `~/.claude/skills/what-if-short/` next to the main skill.
 
 ## Notes
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
