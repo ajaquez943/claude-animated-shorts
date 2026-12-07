@@ -55,6 +55,9 @@ export type Aura = {
 
 const hash = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 const mkCanvas = (w: number, h: number): HTMLCanvasElement => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+/** full-resolution soft layers for stills (logo, banner, thumbnails); video frames use the faster reduced layers */
+let HQ = false;
+export const auraHQ = (on: boolean) => { HQ = on; };
 /** scratch canvases reused between frames (cleared and reset on every use) */
 const scratch = new Map<string, HTMLCanvasElement>();
 const tmp = (name: string, w: number, h: number) => {
@@ -103,7 +106,8 @@ export const drawYouAura = (ctx: CanvasRenderingContext2D, o: Outfit, opts: Fron
   // 2. wide soft glow from the silhouette
   // (blurred at 1/4 and 1/2 resolution, then scaled up: same look, a fraction of the cost)
   g.setTransform(1, 0, 0, 1, 0, 0);
-  const soft = (q: number, r: number, a: number, times: number) => {
+  const soft = (q0: number, r: number, a: number, times: number) => {
+    const q = HQ ? 1 : q0;
     const w = Math.ceil(W * q), h = Math.ceil(H * q), c = tmp(`soft${q}`, w, h), cg = c.getContext("2d")!;
     cg.filter = `blur(${r * sc * q}px)`; cg.drawImage(sil, 0, 0, w, h);
     g.globalAlpha = a; for (let i = 0; i < times; i++) g.drawImage(c, 0, 0, W, H);
@@ -113,10 +117,11 @@ export const drawYouAura = (ctx: CanvasRenderingContext2D, o: Outfit, opts: Fron
   g.globalAlpha = 1;
   // 3. flame tongues along the outline, leaning up, flickering
   // drawn on a half-resolution layer (its upscale gives the soft edge the old 1.5 px blur did)
-  const fl = tmp("flames", Math.ceil(W / 2), Math.ceil(H / 2)), flg = fl.getContext("2d")!;
+  const fr = HQ ? 1 : 2, fl = tmp("flames", Math.ceil(W / fr), Math.ceil(H / fr)), flg = fl.getContext("2d")!;
   const gMain = g;
   g = flg;
-  g.setTransform(m.a / 2, m.b / 2, m.c / 2, m.d / 2, m.e / 2, m.f / 2);
+  g.setTransform(m.a / fr, m.b / fr, m.c / fr, m.d / fr, m.e / fr, m.f / fr);
+  if (HQ) g.filter = `blur(${1.5 * sc}px)`;
   const tongues: { x: number; y: number; dx: number; dy: number; w: number; h: number }[] = [];
   for (let s = 0; s < path.length - 1; s++) {
     const [ax, ay] = path[s], [bx, by] = path[s + 1], segs = 3;
@@ -150,6 +155,7 @@ export const drawYouAura = (ctx: CanvasRenderingContext2D, o: Outfit, opts: Fron
     gr.addColorStop(0, rgba(hot, 0.8 * k)); gr.addColorStop(1, rgba(hot, 0));
     tongue(q, 0.5, gr);
   }
+  flg.filter = "none";
   g = gMain;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.drawImage(fl, 0, 0, W, H);

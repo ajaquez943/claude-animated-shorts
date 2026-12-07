@@ -1,4 +1,4 @@
-// "What If You Couldn't Feel Pain?" (Aura Theory #1): captions-only, flat cards in a 3D toon world.
+// "What If You Couldn't Feel Pain?" (Crazy Theory #1): captions-only, flat cards in a 3D toon world.
 // Post chain as in the bridge template: ink -> lens blur (pre + main) -> bloom -> NEUTRAL tone map -> grade.
 // Captions are drawn last on a 2D canvas over the picture.
 import React, { useLayoutEffect, useMemo, useRef } from "react";

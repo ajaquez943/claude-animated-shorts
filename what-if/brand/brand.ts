@@ -1,4 +1,5 @@
-import { drawYouPowered, POWER } from "../templates/mascot";
+import { auraHQ, drawYouPowered, POWER } from "../templates/mascot";
+auraHQ(true);
 const PL = "#241726", F = "'Inter Display', Inter, sans-serif";
 const C = Object.values(POWER);
 
@@ -12,16 +13,33 @@ const sparks = (g: CanvasRenderingContext2D, W: number, H: number, n: number, se
   g.globalAlpha = 1;
 };
 
-/** 800 x 800 profile picture (YouTube shows it as a circle): bust with aura, power-colour ring */
+/** 800 x 800 profile picture (YouTube shows it as a circle): bust with aura, "CRAZY THEORY" wordmark, power-colour ring */
 export const logo = (c: HTMLCanvasElement) => {
   c.width = 800; c.height = 800; const g = c.getContext("2d")!;
   g.save(); g.beginPath(); g.arc(400, 400, 400, 0, Math.PI * 2); g.clip();
-  const bg = g.createRadialGradient(400, 360, 40, 400, 400, 520); bg.addColorStop(0, "#1f2a52"); bg.addColorStop(1, "#070912");
+  const bg = g.createRadialGradient(400, 300, 40, 400, 400, 520); bg.addColorStop(0, "#1f2a52"); bg.addColorStop(1, "#070912");
   g.fillStyle = bg; g.fillRect(0, 0, 800, 800);
   sparks(g, 800, 800, 26, 3, 7);
-  g.save(); g.translate(400 - 300 * 2.05, 455 - 300 * 2.05); g.scale(2.05, 2.05);
+  // bust sits high so the wordmark fits underneath
+  g.save(); g.translate(400 - 300 * 1.85, 330 - 300 * 1.85); g.scale(1.85, 1.85);
   drawYouPowered(g, "size", 0.62, 1);
   g.restore();
+  // dark fade behind the wordmark
+  const fade = g.createLinearGradient(0, 480, 0, 640); fade.addColorStop(0, "rgba(7,9,18,0)"); fade.addColorStop(1, "rgba(7,9,18,0.92)");
+  g.fillStyle = fade; g.fillRect(0, 480, 800, 320);
+  // wordmark: CRAZY (white, tilted a touch) over THEORY (power-colour gradient)
+  const word = (txt: string, cy: number, maxW: number, size: number, fill: string | CanvasGradient, rot: number) => {
+    g.font = `900 ${size}px ${F}`;
+    const w = g.measureText(txt).width; if (w > maxW) size *= maxW / w;
+    g.save(); g.translate(400, cy); g.rotate(rot);
+    g.font = `900 ${size}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    g.lineWidth = size * 0.2; g.strokeStyle = PL; g.strokeText(txt, 0, 0);
+    g.fillStyle = fill; g.fillText(txt, 0, 0);
+    g.restore();
+  };
+  word("CRAZY", 585, 560, 150, "#ffffff", -0.05);
+  const gr = g.createLinearGradient(-215, 0, 215, 0); C.forEach((col, i) => gr.addColorStop(i / (C.length - 1), col));
+  word("THEORY", 690, 430, 110, gr, -0.05);
   g.restore();
   // ring in the five power colours
   const ring = g.createConicGradient(-Math.PI / 2, 400, 400);
@@ -53,9 +71,9 @@ export const banner = (c: HTMLCanvasElement, guides = false) => {
     g.lineWidth = size * 0.16; g.strokeStyle = PL; g.strokeText(txt, x0, y);
     g.fillStyle = fill; g.fillText(txt, x0, y);
   };
-  const s1 = fit("AURA THEORY", 190);
-  g.font = `900 ${s1}px ${F}`; const wA = g.measureText("AURA ").width;
-  word("AURA ", 735, s1, "#ffffff");
+  const s1 = fit("CRAZY THEORY", 190);
+  g.font = `900 ${s1}px ${F}`; const wA = g.measureText("CRAZY ").width;
+  word("CRAZY ", 735, s1, "#ffffff");
   const gr = g.createLinearGradient(x0 + wA, 0, x0 + maxW, 0); C.forEach((col, i) => gr.addColorStop(i / (C.length - 1), col));
   const save = x0; (word as any)._x = save;
   g.font = `900 ${s1}px ${F}`; g.lineJoin = "round"; g.lineWidth = s1 * 0.16; g.strokeStyle = PL; g.strokeText("THEORY", x0 + wA, 735); g.fillStyle = gr; g.fillText("THEORY", x0 + wA, 735);

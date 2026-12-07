@@ -1,4 +1,4 @@
-# What If You Couldn't Feel Pain? (Aura Theory #1, script v4)
+# What If You Couldn't Feel Pain? (Crazy Theory #1, script v4)
 Simple version: no trivia, just what would happen to you. 150 words; narration 45.4 s, every line checked word-perfect. Power kind: `body` (eyes + aura `#6cf08a`).
 **Captions only, no voice** (the voice takes in `voice/` are kept but unused). The `## Captions` section below is what
 appears on screen; `## Script` is the same story as plain sentences. Timing comes from `templates/captions.py`.

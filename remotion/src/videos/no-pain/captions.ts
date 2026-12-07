@@ -1,4 +1,4 @@
-// Burned-in captions for captions-only What If shorts (Aura Theory house style).
+// Burned-in captions for captions-only What If shorts (Crazy Theory house style).
 // Big bold white words with a thick plum stroke, highlights in the power colour or alarm red, a quick pop on entry.
 // Placement: centre at 60 % of the frame height, inside the area Shorts' UI leaves clear (bottom ~20 % and the right
 // edge hold YouTube's buttons and title). Draw it last, over the composited frame (a 2D overlay canvas in Remotion).
