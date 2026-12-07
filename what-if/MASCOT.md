@@ -35,3 +35,17 @@ Everything is drawn by `toon.ts` (`bodyFront` / `bodySide`) through the optional
   The power-on look is `neutral` + glowing eyes (cool, calm). Normal moments use `smile`; comedy beats use `shock`/`nervous`.
 - Supporting characters use the parent `townsfolk()` / `soldier()` style builders with new outfits, never the mascot's colours.
 - Use `you(kind, glow, flickerFrame)` for every frame. Don't set `glow` by hand in `cast.ts`.
+
+## Power aura (`drawYouAura` / `drawYouPowered` in mascot.ts)
+While a power is on, "You" gets an animated aura in the power colour. From back to front:
+1. A ground light pool.
+2. A wide soft glow.
+3. Flickering flame tongues rising off the silhouette.
+4. The body.
+5. A hot rim light on the hair, head and torso.
+6. Rising sparks.
+
+- Strength `k` follows the GLOW track (0 = plain body), and `t` is seconds (frame / 30).
+- `drawYouPowered(g, power, t, k)` is the hero pose: `neutral` face, a −3° head tilt, glowing eyes, and the aura.
+- See `mascot_aura.png` (all five colours) and `mascot_aura.mp4` (power-up and colour changes).
+- Use the full aura on the hook and the power-up beats. In wins shots, keep `k` at 0.4-0.6 so the set stays readable. On "Here's the catch.", flicker it with the eyes, then cut it to 0.
