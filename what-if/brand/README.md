@@ -1,6 +1,6 @@
 # Aura Theory: channel branding
 
-**Channel:** Aura Theory. **Tagline:** "Every power has a catch.*" / "*the catch is real science."
+**Channel:** Aura Theory. **Tagline:** "What if you could…?"
 
 | File | Use |
 |---|---|

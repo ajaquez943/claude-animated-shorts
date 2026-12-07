@@ -59,8 +59,7 @@ export const banner = (c: HTMLCanvasElement, guides = false) => {
   const gr = g.createLinearGradient(x0 + wA, 0, x0 + maxW, 0); C.forEach((col, i) => gr.addColorStop(i / (C.length - 1), col));
   const save = x0; (word as any)._x = save;
   g.font = `900 ${s1}px ${F}`; g.lineJoin = "round"; g.lineWidth = s1 * 0.16; g.strokeStyle = PL; g.strokeText("THEORY", x0 + wA, 735); g.fillStyle = gr; g.fillText("THEORY", x0 + wA, 735);
-  g.font = `700 54px ${F}`; g.fillStyle = "#dfe6ff"; g.fillText("Every power has a catch.*", x0 + 6, 820);
-  g.font = `500 24px ${F}`; g.fillStyle = "#8f9bc4"; g.fillText("*the catch is real science.", x0 + 8, 864);
+  g.font = `italic 700 64px ${F}`; g.fillStyle = "#dfe6ff"; g.fillText("What if you could…?", x0 + 8, 835);
   if (guides) { g.strokeStyle = "#ff0"; g.lineWidth = 3; g.strokeRect(507, 508, 1546, 423); g.strokeRect(0, 0, 2560, 1440); }
 };
 
