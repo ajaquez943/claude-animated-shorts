@@ -1,6 +1,6 @@
 ---
 name: what-if-short
-description: Make a ~55-65 s vertical "What If You…?" cartoon short starring the recurring mascot "You" (tomato beanie with a glowing pom-pom, round gold glasses, mustard puffer vest) in a colourful 3D toon world. Each short grants the viewer one power or situation, escalates three wins, then lands a REAL-science catch ("Here's the catch.") and an ironic twist. Built on the cartoon-3d-short pipeline (three.js + Remotion). Use when the user asks for a "what if" short, a "What If You" video, a superpower/scenario short, or says "use the what-if skill".
+description: Make a ~55-65 s vertical "What If You…?" cartoon short starring the recurring mascot "You" (messy midnight hair, dark open jacket over a white tee, eyes that glow in the power's colour) in a colourful 3D toon world. Each short grants the viewer one power or situation, escalates three wins, then lands a REAL-science catch ("Here's the catch.") and an ironic twist. Built on the cartoon-3d-short pipeline (three.js + Remotion). Use when the user asks for a "what if" short, a "What If You" video, a superpower/scenario short, or says "use the what-if skill".
 ---
 
 # What If You…? (concept layer on top of cartoon-3d-short)
@@ -15,7 +15,7 @@ renders, QA) is unchanged: follow `../SKILL.md` from step 3 on, and use these fi
 | `PREMISES.md` | 20 premises, each with the real-science catch and a source to verify |
 | `SCRIPT_example.md` | A full script and shot plan: *What If You Shrank to the Size of an Ant?* |
 | `templates/mascot.ts` | `YOU`, `POWER`, `you(power, glow, flickerFrame)`, `drawYou`, `drawYouSide` |
-| `mascot_sheet.png` | Mascot reference: expressions, the 5 power glows, walk, fall, the catch flicker |
+| `mascot_sheet.png` | Mascot reference: expressions, the 5 power eye glows, walk, fall, the catch flicker |
 
 ## The one-line pitch
 **Every power has a catch, and the catch is real science.** The viewer gets a wish, enjoys it for 25 seconds, then
@@ -26,13 +26,13 @@ The "What if you had X?" second-person premise is a genre: lots of channels use 
 - **Genre (fine to share):** second-person premise, one recurring avatar, fast steady narration, escalation, big reactions.
 - **Ours, always:**
   - The real-science catch spine and the spoken pivot **"Here's the catch."** It never changes. It's our catchphrase.
-  - The mascot: a full-colour person (a skin tone from `SKINS`) in a tomato beanie with a glowing pom, gold glasses and a mustard vest.
+  - The mascot: a full-colour person (a skin tone from `SKINS`) with messy dark hair, a slate open jacket over a white tee, and eyes that glow in the power's colour.
   - 55-65 s vertical shorts in a 3D toon world with painted textures, ink lines and lens blur.
   - Premises built on facts and physics, not "infinite IQ / infinite power" fantasy.
 - **Never:**
   - A black or silhouette mascot with white eyes, a teal or cyan hoodie, or the smug half-lidded "genius" smirk as the house face.
   - "∞ IQ" or any "infinite ___" title or thumbnail device, or a "1/10 rating" bubble motif.
-  - Copyrighted characters (anime heroes, game characters, celebrities) as guests or trainers.
+  - Copyrighted characters (anime heroes, game characters, celebrities) as guests or trainers, or as the mascot's look. "You" has an anime-lead *vibe* but must never be redrawn to match a specific character: no signature haircut, no crew-neck all-black outfit, no dagger, no shadow-army followers.
   - Copying another channel's premises word for word. If a premise is common (a hole through the Earth, stopping time), our catch and our twist must be our own.
 
 ## Pipeline (differences from ../SKILL.md)
@@ -48,22 +48,22 @@ The "What if you had X?" second-person premise is a genre: lots of channels use 
    - Cast "You" with `drawYou(p, you(power, glow), opts)` in `cast.ts`.
    - Beat-to-light map: wins use `day`. From "Here's the catch." on, use `golden` (or a cool dusk preset added to `lights.ts`).
    - Keep the shot language from ../SKILL.md: glides, creeps, kicks, DOF table, foreground props.
-5. **Pom-pom glow track** (new; put it in `story.ts` next to `KICKS`):
+5. **Eye glow track** (new; put it in `story.ts` next to `KICKS`):
    - `GLOW: {f, v}[]`: 0 → 1 on the hook's power word (with a `fxBurst` in `POWER[kind]`), 1 through the wins.
    - Flicker for 18 f on "catch" (pass the frame as `flickerFrame`), 0.25 through the explanation.
    - At the twist: 0, or back to 1 if the twist is the power winning after all.
-   - The pom is an emissive card. Its halo is the only intended bloom source in daylight shots.
+   - The glow is drawn on the character card (iris + halo). Keep it under the bloom threshold in daylight, and let it bloom at night or in the golden light.
 6. **Sound.** As in ../SKILL.md step 8, with one series cue: a **catch sting** on "Here's the catch.":
    - The music cuts on the downbeat. Then a 2-note falling motif (e.g. G4 → D4, 120 ms each) on the existing instrument bank, then 0.4 s of room tone.
    - The score comes back in a minor variant under the explanation.
    - Keep the same sting in every episode, so viewers learn to hear it.
 7. **Look checks, final render, QA, delivery.** As in ../SKILL.md steps 9-11. Also check:
-   - The mascot's beanie, glasses and vest read at 1/4 size (thumbnail test: downscale a still to 270x480).
-   - The pom glow track matches the words (glow on at the power word, flicker on "catch").
+   - The mascot's hair, jacket and glowing eyes read at 1/4 size (thumbnail test: downscale a still to 270x480).
+   - The eye glow track matches the words (glow on at the power word, flicker on "catch").
 
 ## Thumbnail / title rules (for the upload, not the video)
 - Title: **"What If You ___?"** in plain words, ≤ 7 words after "What If You". No "infinite", no IQ numbers.
 - Frame: a 16:9 or 9:16 still from the render, so the thumbnail is never a separate illustration.
-  - "You" fills ~40 % of the frame with the shock or grin expression, pom glowing.
+  - "You" fills ~40 % of the frame with the neutral (cool) or shock expression, eyes glowing.
   - The catch object fills the other side: the water drop, the frozen photon, the shrew.
 - At most 3 words of text, white with a thick plum (#241726) stroke, never yellow-on-black.

@@ -3,11 +3,11 @@
 ## Shape (55-65 s, 200-235 words, ~3.7 words/s, voice from frame 1, ends on the last word)
 | # | Beat | Share of runtime | Rules |
 |---|---|---|---|
-| 1 | **Hook** | 0-6 % | "If you ___, you could ___." The best win stated as a fact, ≤ 18 words. The pom ignites on the power word. |
+| 1 | **Hook** | 0-6 % | "If you ___, you could ___." The best win stated as a fact, ≤ 18 words. The eyes ignite on the power word. |
 | 2 | **Drop-in** | 6-14 % | Second person, present tense, a concrete everyday moment ("It's Monday morning…"). One number that shows the new scale. |
 | 3 | **Wins ×3** | 14-45 % | Three escalating wins, each one shot plus one joke. Each win is a real effect of the power, not a fantasy. |
 | 4 | **Turn** | ~45 % | A 3-5 word line that tips it over ("Then you get thirsty."). The music thins. |
-| 5 | **"Here's the catch."** | 45-55 % | Fixed words, its own sentence. Catch sting, pom flicker, light shift. |
+| 5 | **"Here's the catch."** | 45-55 % | Fixed words, its own sentence. Catch sting, eye flicker, light shift. |
 | 6 | **Catch** | 50-75 % | The real mechanism in one plain sentence, with the term named once ("called surface tension"). |
 | 7 | **Analogy** | 65-85 % | "Ever ___?" plus one everyday object staged literally on screen. |
 | 8 | **Twist** | last 10 % | 1-2 short sentences that turn the catch back on the hook. Deadpan. The video ends on the last word. |
@@ -28,12 +28,12 @@
   - Hook and wins: `day`.
   - "Here's the catch.": hard cut plus kick, then `golden` (or a cool dusk preset), with the sky going one step darker.
   - Twist: hold the catch light, or snap back to `day` if the twist is upbeat.
-- **The pom is the power meter:**
-  - Off: cream.
-  - On: the power colour with a halo.
+- **The eyes are the power meter:**
+  - Off: the normal ink eyes.
+  - On: the power colour, with a soft halo on the face.
   - Flicker: 6-frame strobe pattern for 18 f on "catch".
   - Explanation: dim (0.25).
-  - The only rule: the pom state always matches the story.
+  - The only rule: the eye glow always matches the story.
 - **Effects:** `fxBurst` in the power colour on activation, `fxStars` and `fxPuff` on impacts, and `fxRing` for the catch sting.
 - **Analogy shots** cut to a clean "kitchen-table" set: one object, big, lit by `day`, with the mascot reacting beside it.
   It's the same set every episode, so it becomes a recurring place.

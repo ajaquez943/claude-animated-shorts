@@ -1,5 +1,5 @@
 # What If You Shrank to the Size of an Ant? (example script v1)
-Format: What If You…? (see FORMAT.md). 206 words ≈ 56 s at 3.7 words/s. Power kind: `size` (pom `#7fe0ff`).
+Format: What If You…? (see FORMAT.md). 206 words ≈ 56 s at 3.7 words/s. Power kind: `size` (eye glow `#5fd6ff`).
 
 ## Facts (verify each before recording)
 - Small animals survive falls from any height: air resistance grows with surface area, weight with volume.
@@ -31,7 +31,7 @@ Ants skip that problem by being cold-blooded. You're not.
 So congratulations. You're the strongest, most fall-proof creature in the kitchen, and the hungriest one too.
 
 ## Shot plan (for story.ts; frames at 30 fps, refine against words.json)
-| Shot | ≈ time | Light | Picture | Camera | Pom |
+| Shot | ≈ time | Light | Picture | Camera | Eyes |
 |---|---|---|---|---|---|
 | S1 hook | 0.0-4.6 | day | You on a skyscraper ledge-sized **desk edge**, a huge pencil cup behind, `fxBurst` ice blue on "shrank" | low MS, push 0.6 %/f on "walk away", 4° roll | 0 → 1 on "shrank" |
 | S2 drop-in | 4.6-9.8 | day | Aerial over a bedroom floor as a landscape: rug "fields", a sock "hill", the bed a cliff | 36 f glide down, DOF 0 | 1 |

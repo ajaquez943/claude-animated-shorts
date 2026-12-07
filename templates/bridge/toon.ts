@@ -21,6 +21,10 @@ export type Outfit = {
   /** what-if mascot extras (all optional; unset = bridge cast unchanged): beanie pom colour + glow 0..1,
    *  round glasses frame colour, puffer vest colour (worn over `jacket`, which then reads as the shirt/sleeves) */
   pom?: string; glow?: number; glasses?: string; vest?: string;
+  /** open jacket look: torso shows `shirt`, plain front panels + collar in `jacket` (sleeves stay `jacket`) */
+  shirt?: string;
+  /** eye glow colour; brightness = `glow` (0..1). Used with hat "spiky" (messy hair with swept bangs, colour = `hair`) */
+  eyeGlow?: string;
 };
 type P2 = [number, number];
 
@@ -309,7 +313,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, glasses?: string) => {
+  skin: string, moustache?: string, stout = false, glasses?: string, eyeGlow?: string, glow = 0) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
@@ -324,6 +328,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
+  if (eyeGlow && glow > 0) for (const side of [-1, 1]) glowEye(p, fx + side * ((F.eye[0] === "shock" ? 12 : 13) * u) + look * 3 * u, cy, u, eyeGlow, glow);
   if (glasses) { // round frames over the eyes, thin bridge, temples run to the head edge
     const r = 13.5 * u, gx = 15 * u;
     for (const side of [-1, 1]) {
@@ -338,8 +343,20 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
 
+/** glowing eye: additive halo + bright core over whatever eye shape is drawn */
+const glowEye = (p: Pen, x: number, y: number, u: number, col: string, k: number) => {
+  const g = p.g, [px, py] = p.P(x, y + 1.5 * u), sc = Math.hypot(g.getTransform().a, g.getTransform().b), R = 20 * u * sc;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.6 * clamp(k, 0, 1);
+  const gr = g.createRadialGradient(px, py, 0, px, py, R);
+  gr.addColorStop(0, col); gr.addColorStop(0.35, col + "88"); gr.addColorStop(1, col + "00");
+  g.fillStyle = gr; g.beginPath(); g.arc(px, py, R, 0, Math.PI * 2); g.fill(); g.restore();
+  g.save(); g.globalAlpha = clamp(k, 0, 1);
+  p.ell(x, y + 1.5 * u, 5.2 * u, 3.6 * u, col, 0); p.ell(x, y + 1.5 * u, 2.6 * u, 1.9 * u, mix(col, WHITE, 0.8), 0);
+  g.restore();
+};
+
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, glasses?: string) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, glasses?: string, eyeGlow?: string, glow = 0) => {
   const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
@@ -349,6 +366,7 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
   p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
   mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
   if (moustache) taper(p, [hx + 41 * u, hy + 13.5 * u], [hx + 25 * u, hy + (stout ? 11.5 : 16) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
+  if (eyeGlow && glow > 0) glowEye(p, ex + 1.8 * u, ey, u, eyeGlow, glow);
   if (glasses) {
     p.ell(ex + 2 * u, ey, 7 * u, 13 * u, null, 3.2 * u);
     p.stroke([[ex - 5 * u, ey - 2 * u], [hx - 10 * u, ey - 4 * u]], 3 * u);
@@ -445,6 +463,33 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
         p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
       }
     }
+  } else if (o.hat === "spiky") {
+    // messy hair: head contour above the temples pushed out into irregular swept spikes, then a jagged fringe
+    // across the forehead whose locks sweep toward `sw` (screen side). All shapes our own.
+    const col = o.hair ?? "#1d1b2b", sw = side ? 1 : facing || 1, cutY = hc - (side ? 0.05 : 0.32) * H.b;
+    const n = hp.length, keep = (q: P2) => q[1] < cutY;
+    const startIdx = Math.max(0, hp.findIndex((q, i) => keep(q) && !keep(hp[(i + n - 1) % n])));
+    const run = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(keep);
+    if (run.length < 3) return;
+    const outl: P2[] = [];
+    run.forEach(([x, y], i) => {
+      const t = i / (run.length - 1), up = clamp((hc - y) / H.b, 0, 1);
+      const spike = (i % 4 === 2 ? 1 : 0) * (0.12 + 0.1 * rnd(seed, 40 + i)) * (0.3 + up);
+      const r = 1.1 + spike, dx = (x - cx) * r, dy = (y - hc) * r;
+      outl.push([cx + dx + sw * spike * 30 * u * up, hc + dy - spike * 10 * u * (1 - t * 0)]);
+    });
+    // fringe: from the last kept point back to the first, 5 locks pointing down, swept toward sw
+    const [x0, y0] = outl[outl.length - 1], [x1, y1] = outl[0], locks = 5;
+    for (let i = 1; i < 2 * locks; i++) {
+      const t = i / (2 * locks), x = x0 + (x1 - x0) * t, yb = y0 + (y1 - y0) * t;
+      const tip = i % 2 === 1, len = tip ? (0.2 + 0.12 * rnd(seed, 60 + i)) * H.b : 0;
+      outl.push([x + (tip ? sw * 9 * u : 0), yb + (tip ? len : -0.04 * H.b)]);
+    }
+    p.shadedFill(outl, col, mul(col, [0.7, 0.7, 0.8]), light, H.a, 0.35);
+    p.clip(outl, () => { // two soft sheen strokes
+      p.stroke(curve([cx - 30 * u * sw, crown + 14 * u], [cx, crown + 6 * u], [cx + 26 * u * sw, crown + 18 * u]), 3 * u, mix(col, "#8a90c0", 0.45));
+    });
+    p.poly(outl, null, ow);
   } else if (o.hat === "tophat") {
     const yb = crown + 0.22 * HH, ht = 0.8 * HH, wb = 0.31 * W, wt = 0.33 * W, col = "#2e2a36";
     const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
@@ -593,8 +638,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.gradFill(sp, o.jacket, mul(o.jacket, SH_CLOTH), light);
     p.inkRing(sp, ow * 0.9, thick);
   } else {
-    p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.gradFill(tp, o.shirt ?? o.jacket, mul(o.shirt ?? o.jacket, SH_CLOTH), light);
     p.clip(tp, () => {
+      if (o.shirt) { // open jacket: plain panels, lapel V at the collar
+        for (const s of [-1, 1]) {
+          const panel: P2[] = [[tcx + s * 4 * u, chin - 0.1 * HH], [tcx + s * 1.3 * T.a, chin - 0.1 * HH], [tcx + s * 1.3 * T.a, torsoBot + 0.1 * HH], [tcx + s * 13 * u, torsoBot + 0.1 * HH], [tcx + s * 12 * u, chin + 0.35 * HH]];
+          p.gradFill(panel, o.jacket, mul(o.jacket, SH_CLOTH), light);
+          p.stroke([[tcx + s * 4 * u, chin - 0.1 * HH], [tcx + s * 12 * u, chin + 0.35 * HH], [tcx + s * 13 * u, torsoBot + 0.1 * HH]], 2.4 * u);
+        }
+        return;
+      }
       if (o.belt) {
         for (const s of [-1, 1]) p.band([[tcx - s * 0.75 * T.a, chin - 0.05 * HH], [tcx + s * 0.8 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
         const xc = tcx + 0.025 * T.a, yc = chin - 0.05 * HH + (torsoBot - 0.1 * HH - (chin - 0.05 * HH)) * (0.75 / 1.55);
@@ -651,8 +704,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
-  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses);
+  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie" && o.hat !== "spiky";
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.eyeGlow, o.glow ?? 0);
   p.rot = null;
 };
 
@@ -759,7 +812,12 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.clip(tp, () => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
     if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
-    if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
+    if (!o.dress && !o.shirt) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
+    if (o.shirt) { // side: jacket covers the back, shirt shows at the open front
+      const x1 = tcx + 0.62 * T.a;
+      p.gradFill([[x1, chin - 0.1 * HH], [tcx + 1.3 * T.a, chin - 0.1 * HH], [tcx + 1.3 * T.a, torsoBot + 0.1 * HH], [x1 - 3 * u, torsoBot + 0.1 * HH]], o.shirt, mul(o.shirt, SH_CLOTH), light);
+      p.stroke([[x1, chin - 0.1 * HH], [x1 - 3 * u, torsoBot + 0.1 * HH]], 2.4 * u);
+    }
     if (o.vest) { // side: vest covers all but a thin shirt edge at the front
       const v = o.vest, x1 = tcx + 0.78 * T.a, panel: P2[] = [[tcx - 1.3 * T.a, chin - 0.1 * HH], [x1, chin - 0.1 * HH], [x1 - 2 * u, torsoBot + 0.1 * HH], [tcx - 1.3 * T.a, torsoBot + 0.1 * HH]];
       p.gradFill(panel, v, mul(v, SH_CLOTH), light);
@@ -780,8 +838,8 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
-  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie";
-  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", o.glasses);
+  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie" && o.hat !== "spiky";
+  faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.eyeGlow, o.glow ?? 0);
   p.rot = null;
 };
 
