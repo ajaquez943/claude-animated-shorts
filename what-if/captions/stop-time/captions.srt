@@ -16,96 +16,108 @@ and the whole world freezes.
 
 5
 00:00:07,120 --> 00:00:07,940
-Math test?
+Lightning strikes?
 
 6
-00:00:07,940 --> 00:00:09,540
-You copy the smartest kid.
+00:00:07,940 --> 00:00:09,800
+You take a selfie with it.
 
 7
-00:00:09,840 --> 00:00:11,180
-Dodgeball in your face?
+00:00:10,100 --> 00:00:11,700
+You walk across the ocean...
 
 8
-00:00:11,180 --> 00:00:12,520
-You just walk away.
+00:00:11,700 --> 00:00:12,780
+on frozen waves.
 
 9
-00:00:12,820 --> 00:00:13,640
-All-you-can-eat buffet?
+00:00:13,080 --> 00:00:14,940
+You stroll into a bank vault
 
 10
-00:00:13,640 --> 00:00:15,440
-You eat ALL of it.
+00:00:14,940 --> 00:00:16,540
+and swim in the money.
 
 11
-00:00:15,740 --> 00:00:16,820
-Late for class?
+00:00:16,840 --> 00:00:18,700
+A train's about to hit you?
 
 12
-00:00:16,820 --> 00:00:18,680
-You take a 10-hour nap first.
+00:00:18,700 --> 00:00:19,780
+You step aside...
 
 13
-00:00:18,980 --> 00:00:19,800
-You basically
+00:00:19,780 --> 00:00:21,900
+and draw a mustache on the driver.
 
 14
-00:00:19,800 --> 00:00:21,020
-OWN time.
+00:00:22,200 --> 00:00:24,060
+A meteor's about to hit Earth?
 
 15
-00:00:21,320 --> 00:00:23,000
-Here's the catch.
+00:00:24,060 --> 00:00:25,700
+You push it away.
 
 16
-00:00:23,300 --> 00:00:24,380
-If time stops,
+00:00:26,000 --> 00:00:26,820
+You basically
 
 17
-00:00:24,380 --> 00:00:25,200
-everything stops.
+00:00:26,820 --> 00:00:28,040
+OWN time.
 
 18
-00:00:25,500 --> 00:00:27,100
-The air freezes in place.
+00:00:28,340 --> 00:00:30,020
+Here's the catch.
 
 19
-00:00:27,100 --> 00:00:28,960
-Walking feels like pushing a wall.
+00:00:30,320 --> 00:00:31,400
+If time stops,
 
 20
-00:00:29,260 --> 00:00:30,340
-Light stops moving.
+00:00:31,400 --> 00:00:32,220
+everything stops.
 
 21
-00:00:30,340 --> 00:00:31,680
-Nothing reaches your eyes.
+00:00:32,520 --> 00:00:34,120
+The air freezes in place.
 
 22
-00:00:31,980 --> 00:00:33,060
-Sound stops too.
+00:00:34,120 --> 00:00:35,980
+Walking feels like pushing a wall.
 
 23
-00:00:33,060 --> 00:00:34,180
-Total silence.
+00:00:36,280 --> 00:00:37,360
+Light stops moving.
 
 24
-00:00:34,480 --> 00:00:35,820
-So you snap again...
+00:00:37,360 --> 00:00:38,700
+Nothing reaches your eyes.
 
 25
-00:00:35,820 --> 00:00:37,240
-nothing happens.
+00:00:39,000 --> 00:00:40,080
+Sound stops too.
 
 26
-00:00:37,540 --> 00:00:39,220
-You'd be alone...
+00:00:40,080 --> 00:00:41,200
+Total silence.
 
 27
-00:00:39,220 --> 00:00:40,800
-in the dark...
+00:00:41,500 --> 00:00:42,840
+So you snap again...
 
 28
-00:00:40,800 --> 00:00:42,800
+00:00:42,840 --> 00:00:44,260
+nothing happens.
+
+29
+00:00:44,560 --> 00:00:46,240
+You'd be alone...
+
+30
+00:00:46,240 --> 00:00:47,820
+in the dark...
+
+31
+00:00:47,820 --> 00:00:49,820
 forever.

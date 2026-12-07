@@ -101,165 +101,25 @@
  },
  {
   "i": 4,
-  "text": "Math test?",
+  "text": "Lightning strikes?",
   "start": 7.12,
   "end": 7.94,
   "words": [
    {
-    "t": "Math",
+    "t": "Lightning",
     "hl": null
    },
    {
-    "t": "test?",
+    "t": "strikes?",
     "hl": null
    }
   ]
  },
  {
   "i": 5,
-  "text": "You copy the smartest kid.",
+  "text": "You take a selfie with it.",
   "start": 7.94,
-  "end": 9.54,
-  "words": [
-   {
-    "t": "You",
-    "hl": null
-   },
-   {
-    "t": "copy",
-    "hl": null
-   },
-   {
-    "t": "the",
-    "hl": null
-   },
-   {
-    "t": "smartest",
-    "hl": null
-   },
-   {
-    "t": "kid.",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 6,
-  "text": "Dodgeball in your face?",
-  "start": 9.84,
-  "end": 11.18,
-  "words": [
-   {
-    "t": "Dodgeball",
-    "hl": null
-   },
-   {
-    "t": "in",
-    "hl": null
-   },
-   {
-    "t": "your",
-    "hl": null
-   },
-   {
-    "t": "face?",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 7,
-  "text": "You just walk away.",
-  "start": 11.18,
-  "end": 12.52,
-  "words": [
-   {
-    "t": "You",
-    "hl": null
-   },
-   {
-    "t": "just",
-    "hl": null
-   },
-   {
-    "t": "walk",
-    "hl": null
-   },
-   {
-    "t": "away.",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 8,
-  "text": "All-you-can-eat buffet?",
-  "start": 12.82,
-  "end": 13.64,
-  "words": [
-   {
-    "t": "All-you-can-eat",
-    "hl": null
-   },
-   {
-    "t": "buffet?",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 9,
-  "text": "You eat ALL of it.",
-  "start": 13.64,
-  "end": 15.44,
-  "words": [
-   {
-    "t": "You",
-    "hl": null
-   },
-   {
-    "t": "eat",
-    "hl": null
-   },
-   {
-    "t": "ALL",
-    "hl": "power"
-   },
-   {
-    "t": "of",
-    "hl": null
-   },
-   {
-    "t": "it.",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 10,
-  "text": "Late for class?",
-  "start": 15.74,
-  "end": 16.82,
-  "words": [
-   {
-    "t": "Late",
-    "hl": null
-   },
-   {
-    "t": "for",
-    "hl": null
-   },
-   {
-    "t": "class?",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 11,
-  "text": "You take a 10-hour nap first.",
-  "start": 16.82,
-  "end": 18.68,
+  "end": 9.8,
   "words": [
    {
     "t": "You",
@@ -274,24 +134,276 @@
     "hl": null
    },
    {
-    "t": "10-hour",
+    "t": "selfie",
+    "hl": "power"
+   },
+   {
+    "t": "with",
     "hl": null
    },
    {
-    "t": "nap",
+    "t": "it.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "text": "You walk across the ocean...",
+  "start": 10.1,
+  "end": 11.7,
+  "words": [
+   {
+    "t": "You",
     "hl": null
    },
    {
-    "t": "first.",
+    "t": "walk",
+    "hl": null
+   },
+   {
+    "t": "across",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "ocean...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "text": "on frozen waves.",
+  "start": 11.7,
+  "end": 12.78,
+  "words": [
+   {
+    "t": "on",
+    "hl": null
+   },
+   {
+    "t": "frozen",
+    "hl": null
+   },
+   {
+    "t": "waves.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "text": "You stroll into a bank vault",
+  "start": 13.08,
+  "end": 14.94,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "stroll",
+    "hl": null
+   },
+   {
+    "t": "into",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "bank",
+    "hl": null
+   },
+   {
+    "t": "vault",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "text": "and swim in the money.",
+  "start": 14.94,
+  "end": 16.54,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "swim",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "money.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "text": "A train's about to hit you?",
+  "start": 16.84,
+  "end": 18.7,
+  "words": [
+   {
+    "t": "A",
+    "hl": null
+   },
+   {
+    "t": "train's",
+    "hl": null
+   },
+   {
+    "t": "about",
+    "hl": null
+   },
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "hit",
+    "hl": null
+   },
+   {
+    "t": "you?",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "text": "You step aside...",
+  "start": 18.7,
+  "end": 19.78,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "step",
+    "hl": null
+   },
+   {
+    "t": "aside...",
     "hl": null
    }
   ]
  },
  {
   "i": 12,
+  "text": "and draw a mustache on the driver.",
+  "start": 19.78,
+  "end": 21.9,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "draw",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "mustache",
+    "hl": null
+   },
+   {
+    "t": "on",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "driver.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "text": "A meteor's about to hit Earth?",
+  "start": 22.2,
+  "end": 24.06,
+  "words": [
+   {
+    "t": "A",
+    "hl": null
+   },
+   {
+    "t": "meteor's",
+    "hl": null
+   },
+   {
+    "t": "about",
+    "hl": null
+   },
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "hit",
+    "hl": null
+   },
+   {
+    "t": "Earth?",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "text": "You push it away.",
+  "start": 24.06,
+  "end": 25.7,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "push",
+    "hl": "power"
+   },
+   {
+    "t": "it",
+    "hl": null
+   },
+   {
+    "t": "away.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 15,
   "text": "You basically",
-  "start": 18.98,
-  "end": 19.8,
+  "start": 26.0,
+  "end": 26.82,
   "words": [
    {
     "t": "You",
@@ -304,10 +416,10 @@
   ]
  },
  {
-  "i": 13,
+  "i": 16,
   "text": "OWN time.",
-  "start": 19.8,
-  "end": 21.02,
+  "start": 26.82,
+  "end": 28.04,
   "words": [
    {
     "t": "OWN",
@@ -320,10 +432,10 @@
   ]
  },
  {
-  "i": 14,
+  "i": 17,
   "text": "Here's the catch.",
-  "start": 21.32,
-  "end": 23.0,
+  "start": 28.34,
+  "end": 30.02,
   "words": [
    {
     "t": "Here's",
@@ -340,10 +452,10 @@
   ]
  },
  {
-  "i": 15,
+  "i": 18,
   "text": "If time stops,",
-  "start": 23.3,
-  "end": 24.38,
+  "start": 30.32,
+  "end": 31.4,
   "words": [
    {
     "t": "If",
@@ -360,10 +472,10 @@
   ]
  },
  {
-  "i": 16,
+  "i": 19,
   "text": "everything stops.",
-  "start": 24.38,
-  "end": 25.2,
+  "start": 31.4,
+  "end": 32.22,
   "words": [
    {
     "t": "everything",
@@ -376,10 +488,10 @@
   ]
  },
  {
-  "i": 17,
+  "i": 20,
   "text": "The air freezes in place.",
-  "start": 25.5,
-  "end": 27.1,
+  "start": 32.52,
+  "end": 34.12,
   "words": [
    {
     "t": "The",
@@ -404,10 +516,10 @@
   ]
  },
  {
-  "i": 18,
+  "i": 21,
   "text": "Walking feels like pushing a wall.",
-  "start": 27.1,
-  "end": 28.96,
+  "start": 34.12,
+  "end": 35.98,
   "words": [
    {
     "t": "Walking",
@@ -436,10 +548,10 @@
   ]
  },
  {
-  "i": 19,
+  "i": 22,
   "text": "Light stops moving.",
-  "start": 29.26,
-  "end": 30.34,
+  "start": 36.28,
+  "end": 37.36,
   "words": [
    {
     "t": "Light",
@@ -456,10 +568,10 @@
   ]
  },
  {
-  "i": 20,
+  "i": 23,
   "text": "Nothing reaches your eyes.",
-  "start": 30.34,
-  "end": 31.68,
+  "start": 37.36,
+  "end": 38.7,
   "words": [
    {
     "t": "Nothing",
@@ -480,10 +592,10 @@
   ]
  },
  {
-  "i": 21,
+  "i": 24,
   "text": "Sound stops too.",
-  "start": 31.98,
-  "end": 33.06,
+  "start": 39.0,
+  "end": 40.08,
   "words": [
    {
     "t": "Sound",
@@ -500,10 +612,10 @@
   ]
  },
  {
-  "i": 22,
+  "i": 25,
   "text": "Total silence.",
-  "start": 33.06,
-  "end": 34.18,
+  "start": 40.08,
+  "end": 41.2,
   "words": [
    {
     "t": "Total",
@@ -516,10 +628,10 @@
   ]
  },
  {
-  "i": 23,
+  "i": 26,
   "text": "So you snap again...",
-  "start": 34.48,
-  "end": 35.82,
+  "start": 41.5,
+  "end": 42.84,
   "words": [
    {
     "t": "So",
@@ -540,10 +652,10 @@
   ]
  },
  {
-  "i": 24,
+  "i": 27,
   "text": "nothing happens.",
-  "start": 35.82,
-  "end": 37.24,
+  "start": 42.84,
+  "end": 44.26,
   "words": [
    {
     "t": "nothing",
@@ -556,10 +668,10 @@
   ]
  },
  {
-  "i": 25,
+  "i": 28,
   "text": "You'd be alone...",
-  "start": 37.54,
-  "end": 39.22,
+  "start": 44.56,
+  "end": 46.24,
   "words": [
    {
     "t": "You'd",
@@ -576,10 +688,10 @@
   ]
  },
  {
-  "i": 26,
+  "i": 29,
   "text": "in the dark...",
-  "start": 39.22,
-  "end": 40.8,
+  "start": 46.24,
+  "end": 47.82,
   "words": [
    {
     "t": "in",
@@ -596,10 +708,10 @@
   ]
  },
  {
-  "i": 27,
+  "i": 30,
   "text": "forever.",
-  "start": 40.8,
-  "end": 42.8,
+  "start": 47.82,
+  "end": 49.82,
   "words": [
    {
     "t": "forever.",
