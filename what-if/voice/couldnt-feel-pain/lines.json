@@ -1,0 +1,114 @@
+[
+ {
+  "line": 0,
+  "text": "What would happen if you couldn't feel any pain?",
+  "heard": "What would happen if you couldn't feel any pain?",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 1,
+  "text": "You wake up Saturday with zero pain. Not less. Zero.",
+  "heard": "You wake up Saturday with zero pain, not less, zero.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 2,
+  "text": "Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear gloves full of them as a coming-of-age test. You wear two.",
+  "heard": "Bullet ants have the most painful sting ever measured. In the Amazon, some boys wear gloves full of them as a coming -of -age test. You wear too.",
+  "match": 0.964,
+  "tries": 1
+ },
+ {
+  "line": 3,
+  "text": "At basketball, you tear your Achilles tendon. It feels like getting kicked from behind. You finish the game.",
+  "heard": "At basketball, you tear your Achilles tendon. It feels like getting kicked from behind. You finish the game.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 4,
+  "text": "On a camping trip, a grizzly bear attacks you. You keep roasting your marshmallow.",
+  "heard": "On a camping trip, a grizzly bear attacks you. You keep roasting your marshmallow.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 5,
+  "text": "Then you give birth to twins, and ask the nurse when it's going to start.",
+  "heard": "Then you give birth to twins and ask the nurse when it's going to start.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 6,
+  "text": "You're basically unbreakable.",
+  "heard": "You're basically unbreakable.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 7,
+  "text": "Then the bank gets robbed while you're in line, and the lady behind you asks why there's a hole in your arm.",
+  "heard": "Then the bank gets robbed while you're in line, and the lady behind you asks why there's a hole in your arm.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 8,
+  "text": "Here's the catch.",
+  "heard": "Here's the catch.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 9,
+  "text": "Pain isn't the problem. Pain is the alarm. It's your body yelling \"stop!\" before real damage.",
+  "heard": "Pain isn't the problem, pain is the alarm, it's your body yelling stop before real damage.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 10,
+  "text": "Ever had a smoke alarm go off over burnt toast? Annoying. But a house with no alarm doesn't stay safe. It burns quietly.",
+  "heard": "Ever had a smoke alarm go off over burnt toast? Annoying. But a house with no alarm doesn't stay safe. It burns quietly.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 11,
+  "text": "People born like this really exist. As babies, many chew their own tongues. Some walk on broken bones.",
+  "heard": "People born like this really exist as babies many chew their own tongues some walk on broken bones",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 12,
+  "text": "And it gets weirder. Often, the same broken gene that blocks pain also blocks smell.",
+  "heard": "And it gets weirder. Often, the same broken gene that blocks pain also blocks smell.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 13,
+  "text": "So you didn't feel the bullet, and you can't even smell the gunsmoke.",
+  "heard": "so you didn't feel the bullet, and you can't even smell the gun smoke.",
+  "match": 0.889,
+  "tries": 1
+ },
+ {
+  "line": 14,
+  "text": "The good news? Scientists study people like you to build better painkillers.",
+  "heard": "The good news? Scientists study people like you to build better painkillers.",
+  "match": 1.0,
+  "tries": 1
+ },
+ {
+  "line": 15,
+  "text": "So you might never feel pain again, but you could be the reason everyone else feels less of it.",
+  "heard": "so you might never feel pain again, but you could be the reason everyone else feels less of it.",
+  "match": 1.0,
+  "tries": 1
+ }
+]

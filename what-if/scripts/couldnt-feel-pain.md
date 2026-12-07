@@ -1,5 +1,5 @@
 # What If You Couldn't Feel Pain? (Aura Theory #1, script v3)
-Format: What If You…? (see ../FORMAT.md). 236 words; narration 66.8 s (Kokoro am_puck ×1.27). "Here's the catch." lands at ~48 %.
+Format: What If You…? (see ../FORMAT.md). 236 words; narration 67.8 s (Chatterbox, cloned from a Kokoro am_puck clip; hook = take "H", slow and hushed). "Here's the catch." lands at ~48 %.
 Power kind: `body` (eyes + aura `#6cf08a`).
 
 ## Facts (verify each before recording)

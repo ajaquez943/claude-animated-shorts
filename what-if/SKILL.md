@@ -43,10 +43,14 @@ The "What if you had X?" second-person premise is a genre: lots of channels use 
    - The twist turns the catch back on the hook.
    Put the facts and their sources at the top of `SCRIPT.md`. Check every number against the source before writing.
 2. **Script.** Use the formula in `FORMAT.md`: 200-235 words, ~3.7 words/s. "Here's the catch." lands between 45 and 55 % of the runtime.
-3. **Voice, words.json.** House voice: Kokoro `am_puck` at 1.27× (free and runs on CPU). Run
-   `python templates/tts_kokoro.py SCRIPT.md voice/<name>/`: it writes voice.wav (48 kHz), voice.mp3 and words.json with
-   exact word times straight from the TTS. Target 3.4-3.8 words/s and 60-68 s; adjust `--speed` if a script runs long.
-   Then hand-check the timings as ../SKILL.md step 3 says.
+3. **Voice, words.json.** House voice: Chatterbox cloned from `voice/<any>/ref_puck.wav` (a Kokoro `am_puck` clip).
+   - Make 2-3 takes of the hook first (chills, not screaming: ellipsis pauses, no "?!", exaggeration ~1.2, cfg ~0.2)
+     and let the user pick one.
+   - Then run `python templates/tts_chatterbox.py SCRIPT.md voice/<name>/ --ref ref_puck.wav --hook-wav <take>.wav
+     --intense "<phrase>" ...`. It checks every line with faster-whisper, regenerates mismatches, fits the body to ~68 s,
+     and writes voice.wav, voice.mp3, words.json and lines.json.
+   - Quick drafts: `templates/tts_kokoro.py` (Kokoro alone: flat delivery, but exact timings and fast).
+   - Hand-check lines.json (anything under 1.0 match) and a few word times, as ../SKILL.md step 3 says.
 4. **Shot plan.** Copy `templates/bridge/*` and `what-if/templates/mascot.ts` into `src/videos/<name>/`.
    - Cast "You" with `drawYou(p, you(power, glow), opts)` in `cast.ts`.
    - Beat-to-light map: wins use `day`. From "Here's the catch." on, use `golden` (or a cool dusk preset added to `lights.ts`).
