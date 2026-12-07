@@ -1,0 +1,862 @@
+[
+ {
+  "i": 0,
+  "text": "What would happen",
+  "start": 0.0,
+  "end": 1.08,
+  "words": [
+   {
+    "t": "What",
+    "hl": null
+   },
+   {
+    "t": "would",
+    "hl": null
+   },
+   {
+    "t": "happen",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "text": "if you couldn't feel",
+  "start": 1.08,
+  "end": 2.42,
+  "words": [
+   {
+    "t": "if",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "couldn't",
+    "hl": null
+   },
+   {
+    "t": "feel",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "text": "ANY pain?",
+  "start": 2.42,
+  "end": 3.84,
+  "words": [
+   {
+    "t": "ANY",
+    "hl": "power"
+   },
+   {
+    "t": "pain?",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "text": "You wake up Saturday...",
+  "start": 4.14,
+  "end": 5.48,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "wake",
+    "hl": null
+   },
+   {
+    "t": "up",
+    "hl": null
+   },
+   {
+    "t": "Saturday...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "text": "zero pain.",
+  "start": 5.48,
+  "end": 6.3,
+  "words": [
+   {
+    "t": "zero",
+    "hl": null
+   },
+   {
+    "t": "pain.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "text": "Not less.",
+  "start": 6.3,
+  "end": 7.12,
+  "words": [
+   {
+    "t": "Not",
+    "hl": null
+   },
+   {
+    "t": "less.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "text": "ZERO.",
+  "start": 7.12,
+  "end": 8.22,
+  "words": [
+   {
+    "t": "ZERO.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "text": "A bullet ant stings you.",
+  "start": 8.52,
+  "end": 10.12,
+  "words": [
+   {
+    "t": "A",
+    "hl": null
+   },
+   {
+    "t": "bullet",
+    "hl": null
+   },
+   {
+    "t": "ant",
+    "hl": null
+   },
+   {
+    "t": "stings",
+    "hl": null
+   },
+   {
+    "t": "you.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "text": "Nothing.",
+  "start": 10.12,
+  "end": 11.12,
+  "words": [
+   {
+    "t": "Nothing.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "text": "You tear your Achilles",
+  "start": 11.42,
+  "end": 12.76,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "tear",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "Achilles",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "text": "playing basketball...",
+  "start": 12.76,
+  "end": 13.58,
+  "words": [
+   {
+    "t": "playing",
+    "hl": null
+   },
+   {
+    "t": "basketball...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "text": "and finish the game.",
+  "start": 13.58,
+  "end": 14.92,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "finish",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "game.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "text": "A grizzly bear attacks you.",
+  "start": 15.22,
+  "end": 16.82,
+  "words": [
+   {
+    "t": "A",
+    "hl": null
+   },
+   {
+    "t": "grizzly",
+    "hl": null
+   },
+   {
+    "t": "bear",
+    "hl": null
+   },
+   {
+    "t": "attacks",
+    "hl": null
+   },
+   {
+    "t": "you.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "text": "You keep roasting",
+  "start": 16.82,
+  "end": 17.9,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "keep",
+    "hl": null
+   },
+   {
+    "t": "roasting",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "text": "your marshmallow.",
+  "start": 17.9,
+  "end": 18.72,
+  "words": [
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "marshmallow.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "text": "You give birth to twins...",
+  "start": 19.02,
+  "end": 20.62,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "give",
+    "hl": null
+   },
+   {
+    "t": "birth",
+    "hl": null
+   },
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "twins...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "text": "and ask the nurse",
+  "start": 20.62,
+  "end": 21.96,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "ask",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "nurse",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "text": "when it's going to start.",
+  "start": 21.96,
+  "end": 23.56,
+  "words": [
+   {
+    "t": "when",
+    "hl": null
+   },
+   {
+    "t": "it's",
+    "hl": null
+   },
+   {
+    "t": "going",
+    "hl": null
+   },
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "start.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "text": "You're basically",
+  "start": 23.86,
+  "end": 24.68,
+  "words": [
+   {
+    "t": "You're",
+    "hl": null
+   },
+   {
+    "t": "basically",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "text": "UNBREAKABLE.",
+  "start": 24.68,
+  "end": 25.88,
+  "words": [
+   {
+    "t": "UNBREAKABLE.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "text": "Then the bank gets robbed...",
+  "start": 26.18,
+  "end": 27.78,
+  "words": [
+   {
+    "t": "Then",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "bank",
+    "hl": null
+   },
+   {
+    "t": "gets",
+    "hl": null
+   },
+   {
+    "t": "robbed...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "text": "and the lady behind you asks",
+  "start": 27.78,
+  "end": 29.64,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "lady",
+    "hl": null
+   },
+   {
+    "t": "behind",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "asks",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "text": "why there's a hole in your arm.",
+  "start": 29.64,
+  "end": 32.06,
+  "words": [
+   {
+    "t": "why",
+    "hl": null
+   },
+   {
+    "t": "there's",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "hole",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "arm.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "text": "Here's the catch.",
+  "start": 32.36,
+  "end": 34.04,
+  "words": [
+   {
+    "t": "Here's",
+    "hl": "alarm"
+   },
+   {
+    "t": "the",
+    "hl": "alarm"
+   },
+   {
+    "t": "catch.",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "text": "Pain is your body's alarm.",
+  "start": 34.34,
+  "end": 35.94,
+  "words": [
+   {
+    "t": "Pain",
+    "hl": null
+   },
+   {
+    "t": "is",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "body's",
+    "hl": null
+   },
+   {
+    "t": "alarm.",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "text": "Without it,",
+  "start": 35.94,
+  "end": 36.76,
+  "words": [
+   {
+    "t": "Without",
+    "hl": null
+   },
+   {
+    "t": "it,",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "text": "nothing tells you to stop.",
+  "start": 36.76,
+  "end": 38.36,
+  "words": [
+   {
+    "t": "nothing",
+    "hl": null
+   },
+   {
+    "t": "tells",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "stop.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "text": "You'd chew your own tongue",
+  "start": 38.66,
+  "end": 40.26,
+  "words": [
+   {
+    "t": "You'd",
+    "hl": null
+   },
+   {
+    "t": "chew",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "own",
+    "hl": null
+   },
+   {
+    "t": "tongue",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "text": "without noticing.",
+  "start": 40.26,
+  "end": 41.08,
+  "words": [
+   {
+    "t": "without",
+    "hl": null
+   },
+   {
+    "t": "noticing.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "text": "You'd walk on a broken leg",
+  "start": 41.38,
+  "end": 43.24,
+  "words": [
+   {
+    "t": "You'd",
+    "hl": null
+   },
+   {
+    "t": "walk",
+    "hl": null
+   },
+   {
+    "t": "on",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "broken",
+    "hl": null
+   },
+   {
+    "t": "leg",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "text": "for days.",
+  "start": 43.24,
+  "end": 44.06,
+  "words": [
+   {
+    "t": "for",
+    "hl": null
+   },
+   {
+    "t": "days.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "text": "You'd lean on a hot stove",
+  "start": 44.36,
+  "end": 46.22,
+  "words": [
+   {
+    "t": "You'd",
+    "hl": null
+   },
+   {
+    "t": "lean",
+    "hl": null
+   },
+   {
+    "t": "on",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "hot",
+    "hl": null
+   },
+   {
+    "t": "stove",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "text": "until someone smelled the burning.",
+  "start": 46.22,
+  "end": 47.82,
+  "words": [
+   {
+    "t": "until",
+    "hl": null
+   },
+   {
+    "t": "someone",
+    "hl": null
+   },
+   {
+    "t": "smelled",
+    "hl": "power"
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "burning.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 33,
+  "text": "Every injury is a surprise",
+  "start": 48.12,
+  "end": 49.72,
+  "words": [
+   {
+    "t": "Every",
+    "hl": null
+   },
+   {
+    "t": "injury",
+    "hl": null
+   },
+   {
+    "t": "is",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "surprise",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "text": "you find out about later.",
+  "start": 49.72,
+  "end": 51.62,
+  "words": [
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "find",
+    "hl": null
+   },
+   {
+    "t": "out",
+    "hl": null
+   },
+   {
+    "t": "about",
+    "hl": null
+   },
+   {
+    "t": "later.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 35,
+  "text": "And one day...",
+  "start": 51.92,
+  "end": 53.6,
+  "words": [
+   {
+    "t": "And",
+    "hl": null
+   },
+   {
+    "t": "one",
+    "hl": null
+   },
+   {
+    "t": "day...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 36,
+  "text": "you'd die",
+  "start": 53.6,
+  "end": 54.82,
+  "words": [
+   {
+    "t": "you'd",
+    "hl": null
+   },
+   {
+    "t": "die",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 37,
+  "text": "without feeling a thing.",
+  "start": 54.82,
+  "end": 57.36,
+  "words": [
+   {
+    "t": "without",
+    "hl": null
+   },
+   {
+    "t": "feeling",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "thing.",
+    "hl": null
+   }
+  ]
+ }
+]

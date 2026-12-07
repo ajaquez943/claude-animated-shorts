@@ -51,6 +51,16 @@ The "What if you had X?" second-person premise is a genre: lots of channels use 
      and writes voice.wav, voice.mp3, words.json and lines.json.
    - Quick drafts: `templates/tts_kokoro.py` (Kokoro alone: flat delivery, but exact timings and fast).
    - Hand-check lines.json (anything under 1.0 match) and a few word times, as ../SKILL.md step 3 says.
+3b. **Captions-only mode (current house format: no voice).** The story is told by burned-in captions plus music and
+   sound effects. This overrides the parent skill's "no captions" rule and its voice steps.
+   - Write a `## Captions` section in SCRIPT.md: 2-5 words per chunk, `*word*` = power colour, `!word!` = alarm red,
+     `{hold=0.6}` for beats, `---` for scene breaks.
+   - Run `python templates/captions.py SCRIPT.md captions/<name>/`: it writes captions.json and captions.srt, timed by
+     reading speed (0.26 s/word + 0.3 s, at least 0.8 s). Aim for 45-60 s.
+   - Draw them with `templates/captions.ts` (`captionAt`, `drawCaption`) as the last layer: white Inter Display Black,
+     plum stroke, a pop on entry, centred at 60 % of the height (clear of the Shorts UI).
+   - Time the picture (story.ts) to captions.json in place of words.json. Each visual reaction lands 0-3 frames
+     before its caption appears.
 4. **Shot plan.** Copy `templates/bridge/*` and `what-if/templates/mascot.ts` into `src/videos/<name>/`.
    - Cast "You" with `drawYou(p, you(power, glow), opts)` in `cast.ts`.
    - Beat-to-light map: wins use `day`. From "Here's the catch." on, use `golden` (or a cool dusk preset added to `lights.ts`).

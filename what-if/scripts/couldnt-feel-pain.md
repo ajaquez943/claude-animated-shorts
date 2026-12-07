@@ -1,6 +1,7 @@
 # What If You Couldn't Feel Pain? (Aura Theory #1, script v4)
 Simple version: no trivia, just what would happen to you. 150 words; narration 45.4 s, every line checked word-perfect. Power kind: `body` (eyes + aura `#6cf08a`).
-Voice: Chatterbox cloned from the Puck clip; the hook is take "H" (slow, hushed, chills).
+**Captions only, no voice** (the voice takes in `voice/` are kept but unused). The `## Captions` section below is what
+appears on screen; `## Script` is the same story as plain sentences. Timing comes from `templates/captions.py`.
 
 ## Script
 What would happen if you couldn't feel any pain?
@@ -18,6 +19,60 @@ You'd walk around on a broken leg for days.
 You'd lean on a hot stove until someone else smelled the burning.
 Every injury becomes a surprise you find out about later.
 And one day... you'd die without feeling a thing.
+
+## Captions
+What would happen
+if you couldn't feel
+*ANY* pain? {hold=0.6}
+---
+You wake up Saturday...
+zero pain.
+Not less.
+*ZERO.* {hold=0.3}
+---
+A bullet ant stings you.
+*Nothing.* {hold=0.2}
+---
+You tear your Achilles
+playing basketball...
+and finish the game.
+---
+A grizzly bear attacks you.
+You keep roasting
+your marshmallow.
+---
+You give birth to twins...
+and ask the nurse
+when it's going to start.
+---
+You're basically
+*UNBREAKABLE.* {hold=0.4}
+---
+Then the bank gets robbed...
+and the lady behind you asks
+why there's a hole in your arm. {hold=0.3}
+---
+!Here's! !the! !catch.! {hold=0.6}
+---
+Pain is your body's !alarm.!
+Without it,
+nothing tells you to stop.
+---
+You'd chew your own tongue
+without noticing.
+---
+You'd walk on a broken leg
+for days.
+---
+You'd lean on a hot stove
+until someone *smelled* the burning.
+---
+Every injury is a surprise
+you find out about later. {hold=0.3}
+---
+And one day... {hold=0.6}
+you'd !die! {hold=0.4}
+without feeling a thing. {hold=1.2}
 
 ## Fact check (only what the script states)
 - Congenital insensitivity to pain is real. People with it often bite their tongue and lips without noticing, and
