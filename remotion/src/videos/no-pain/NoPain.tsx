@@ -95,7 +95,7 @@ export const NoPain: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       <Audio src={staticFile("no-pain/sound.wav")} />
       {shot && (
-        <ThreeCanvas key={shot.id} width={1080} height={1920} gl={{ antialias: false, stencil: false, toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 400 }}>
+        <ThreeCanvas key={shot.id} width={1080} height={1920} gl={{ antialias: false, stencil: false, preserveDrawingBuffer: true, toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 400 }}>
           <Inner shot={shot} />
         </ThreeCanvas>
       )}
