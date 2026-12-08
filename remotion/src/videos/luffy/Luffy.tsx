@@ -11,7 +11,7 @@ import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "
 import { InkPass, NOINK, noInkFallback } from "../no-pain/ink";
 import { LensBlur } from "../no-pain/lensblur";
 import { GradeEffect, GRADES } from "../no-pain/grade";
-import { CAPTIONS, FPS, SHOTS, Shot, shotAt } from "./story";
+import { CAPTIONS, FADE_AT, FPS, SHOTS, Shot, shotAt } from "./story";
 import { captionAt, drawCaption } from "../no-pain/captions";
 import { DAY_SEA, LOOK, STORM } from "../pirate-test/scene";
 import { Cam2 } from "../pirate/sets";
@@ -121,7 +121,7 @@ export const Luffy: React.FC = () => {
         </ThreeCanvas>
       )}
       {/* the ending: fade to black after the question (captions stay on top) */}
-      <AbsoluteFill style={{ background: "#000", opacity: Math.min(1, Math.max(0, (f / FPS - 43.8) / 1.0)) }} />
+      <AbsoluteFill style={{ background: "#000", opacity: Math.min(1, Math.max(0, (f / FPS - FADE_AT) / 1.0)) }} />
       <FlashLayer />
       {on.captions && <CaptionLayer />}
     </AbsoluteFill>

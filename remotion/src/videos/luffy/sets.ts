@@ -15,7 +15,7 @@ const label = (g: CanvasRenderingContext2D, txt: string, x: number, y: number, s
   g.lineJoin = "round"; g.lineWidth = size * 0.22; g.strokeStyle = INK; g.strokeText(txt, x, y); g.fillStyle = col; g.fillText(txt, x, y);
 };
 /** big puffy anime clouds: white tops, blue-shaded bellies */
-const puffyClouds = (root: THREE.Object3D, n = 8, y = 18, z = -75) => {
+export const puffyClouds = (root: THREE.Object3D, n = 8, y = 18, z = -75) => {
   for (let i = 0; i < n; i++) {
     const c = new Card(26 + hash(i, 1) * 18, { dw: 600, dh: 360, ax: 300, ay: 180, res: 0.5 });
     c.draw("c", (g) => {

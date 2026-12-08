@@ -47,5 +47,5 @@ take his *place.* {hold=0.3}
 But Mom's note is
 still in your pocket. {hold=0.3}
 ---
-So, would you
-ever go *home?* {hold=0.6}
+So, would you want to stay
+in the *pirate* world? {hold=0.6}

@@ -725,9 +725,9 @@
  },
  {
   "i": 31,
-  "text": "So, would you",
+  "text": "So, would you want to stay",
   "start": 45.84,
-  "end": 46.92,
+  "end": 47.7,
   "words": [
    {
     "t": "So,",
@@ -740,26 +740,42 @@
    {
     "t": "you",
     "hl": null
+   },
+   {
+    "t": "want",
+    "hl": null
+   },
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "stay",
+    "hl": null
    }
   ]
  },
  {
   "i": 32,
-  "text": "ever go home?",
-  "start": 46.92,
-  "end": 48.6,
+  "text": "in the pirate world?",
+  "start": 47.7,
+  "end": 49.64,
   "words": [
    {
-    "t": "ever",
+    "t": "in",
     "hl": null
    },
    {
-    "t": "go",
+    "t": "the",
     "hl": null
    },
    {
-    "t": "home?",
+    "t": "pirate",
     "hl": "power"
+   },
+   {
+    "t": "world?",
+    "hl": null
    }
   ]
  }
