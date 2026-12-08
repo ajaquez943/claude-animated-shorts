@@ -1,0 +1,114 @@
+[
+ {
+  "i": 0,
+  "text": "What would happen if you were born in a world of PIRATES?",
+  "start": 0.0,
+  "dur": 2.625,
+  "slot": 4.66,
+  "speed": 1.15
+ },
+ {
+  "i": 3,
+  "text": "You find a glowing pearl, you touch it, and your body fills with storm power.",
+  "start": 4.72,
+  "dur": 4.025,
+  "slot": 5.34,
+  "speed": 1.15
+ },
+ {
+  "i": 6,
+  "text": "You blast a tiny boat across the ocean with your own wind.",
+  "start": 10.12,
+  "dur": 3.1,
+  "slot": 4.26,
+  "speed": 1.15
+ },
+ {
+  "i": 9,
+  "text": "You beat a famous pirate captain, and take his ship.",
+  "start": 14.44,
+  "dur": 2.625,
+  "slot": 3.64,
+  "speed": 1.15
+ },
+ {
+  "i": 11,
+  "text": "You build a crew: a swordsman, a navigator, and a parrot who cooks.",
+  "start": 18.14,
+  "dur": 3.625,
+  "slot": 4.52,
+  "speed": 1.15
+ },
+ {
+  "i": 14,
+  "text": "A sea monster attacks? One lightning punch.",
+  "start": 22.72,
+  "dur": 2.3,
+  "slot": 2.96,
+  "speed": 1.15
+ },
+ {
+  "i": 16,
+  "text": "Then you find a map, to the biggest treasure in the world.",
+  "start": 25.74,
+  "dur": 2.7,
+  "slot": 4.16,
+  "speed": 1.15
+ },
+ {
+  "i": 18,
+  "text": "You're basically KING of the seas.",
+  "start": 29.96,
+  "dur": 1.7,
+  "slot": 2.8,
+  "speed": 1.15
+ },
+ {
+  "i": 20,
+  "text": "Here's the catch.",
+  "start": 32.82,
+  "dur": 1.0,
+  "slot": 1.82,
+  "speed": 1.15
+ },
+ {
+  "i": 21,
+  "text": "Every pirate wants that treasure, and now they know your face.",
+  "start": 34.7,
+  "dur": 3.1,
+  "slot": 3.7,
+  "speed": 1.15
+ },
+ {
+  "i": 23,
+  "text": "Your bounty: five hundred million coins.",
+  "start": 38.46,
+  "dur": 2.175,
+  "slot": 2.44,
+  "speed": 1.15
+ },
+ {
+  "i": 25,
+  "text": "And your power has one weakness, calm water drains it completely.",
+  "start": 40.96,
+  "dur": 3.6,
+  "slot": 3.7,
+  "speed": 1.15
+ },
+ {
+  "i": 27,
+  "text": "One wrong step off the ship, and you sink like a rock.",
+  "start": 44.72,
+  "dur": 2.7,
+  "slot": 4.26,
+  "speed": 1.15
+ },
+ {
+  "i": 29,
+  "text": "So, would you still set sail?",
+  "start": 49.04,
+  "dur": 1.525,
+  "slot": 3.9,
+  "speed": 1.15
+ }
+]
