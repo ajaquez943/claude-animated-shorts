@@ -17,7 +17,7 @@ import numpy as np
 import soundfile as sf
 
 SR = 48000
-TOTAL = 1350 / 30
+TOTAL = 1514 / 30
 rng = np.random.default_rng(7)
 mix = np.zeros((int(TOTAL * SR) + SR, 2), dtype=np.float64)
 
@@ -230,50 +230,53 @@ for at in (0.6, 1.9, 3.1):
     put(at, gull(), 0.5, -0.4 + at * 0.2)
 SHANTY = [(62, 66, 69), (67, 71, 74), (62, 66, 69), (57, 61, 64)]
 MINOR = [(59, 62, 66), (55, 59, 62), (54, 57, 61), (59, 62, 66)]
-# hallway -> boom
-groove(0.0, 23.65, SHANTY)
-put(1.2, whoosh(0.3), 0.3); put(1.2, zap(0.4), 0.5); put(1.2, bell(midi(86), 1.2), 0.15); put(1.3, boing(0.4, 300, 800), 0.25)
-put(4.2, whoosh(0.4, True), 0.4); put(4.55, subdrop(1.6), 1.0); put(4.55, crack(0.3), 0.8); put(4.55, taiko(0.9), 1.0); put(4.55, thunder(1.4), 0.4)
-# beach: alone
-put(4.72, waves(4.4), 0.8); put(5.6, gull(0.3), 0.3); put(6.2, gull(0.25), 0.2, 0.4)
-put(8.04, pluck(midi(62), 0.6, 0.5), 0.3); put(8.3, pluck(midi(57), 0.8, 0.5), 0.3)
+# math class: a ticking clock, then the flash
+for i in range(4):
+    put(0.1 + i * 0.5, lp(noise(0.03), 4000) * 0.6, 0.25)
+put(0.0, pad(midi(57), 2.1, 0.8), 0.25)
+put(1.7, whoosh(0.4, True), 0.4); put(1.95, zap(0.4), 0.5); put(1.95, bell(midi(86), 1.4), 0.15); put(2.1, subdrop(1.2), 0.6)
+# the beach: waking up, Mom's lunch
+groove(2.1, 18.7, SHANTY)
+put(2.1, waves(8.7), 0.8); put(2.25, boing(0.4, 300, 800), 0.3); put(4.6, gull(0.3), 0.3); put(6.2, gull(0.25), 0.2, 0.4)
+put(8.4, bell(midi(81), 1.6), 0.15); put(8.55, bell(midi(86), 1.6), 0.12)
 # the rowboat
-put(9.05, hp(noise(4.0), 600) * np.minimum(1, t_(4.0) / 0.3) * 0.18, 1.0); put(9.1, whoosh(0.9), 0.5)
-for i in range(7):
-    put(9.3 + i * 0.5, lp(noise(0.3), 2200) * np.exp(-t_(0.3) * 9), 0.3, -0.4 + (i % 3) * 0.4)
-put(11.62, boing(0.5, 500, 250), 0.3)
-# the crew: pops, then the cook burning everything
-for at, m in ((13.4, 74), (14.9, 78), (15.7, 81), (16.4, 86)):
+put(10.84, hp(noise(2.7), 600) * np.minimum(1, t_(2.7) / 0.3) * 0.18, 1.0); put(10.9, whoosh(0.9), 0.5)
+for i in range(5):
+    put(11.0 + i * 0.5, lp(noise(0.3), 2200) * np.exp(-t_(0.3) * 9), 0.3, -0.4 + (i % 3) * 0.4)
+# the crew, the cook burning everything
+for at, m in ((13.7, 74), (14.9, 78), (15.6, 81), (16.3, 86)):
     put(at, lp(noise(0.3), 1300) * np.exp(-t_(0.3) * 12), 0.4); put(at, pluck(midi(m), 0.4, 0.9), 0.3)
-put(17.3, sizzle(1.6), 0.5); put(18.2, gull(0.25) * 1.4, 0.4); put(18.5, gull(0.2) * 1.4, 0.3)
-# friendships: night, softer
-put(19.43, waves(4.2, 0.6), 0.6); put(19.43, pad(midi(50), 4.2, 1.0), 0.5)
-put(21.7, thump(0.15), 0.4); put(22.0, thump(0.15), 0.4, 0.3); put(22.4, boing(0.4, 600, 300), 0.2)
-# enemies, then you lose
-groove(23.65, 26.6, MINOR, minor=True, fade_from=25.8)
-put(23.65, horn(1.6), 0.7); put(24.3, horn(1.2, 73), 0.5, 0.4)
-put(25.4, whoosh(0.5), 0.4); put(26.15, lp(noise(0.9), 2000) * np.exp(-t_(0.9) * 4), 0.9); put(26.15, thump(0.3), 0.8)
-put(25.91, subdrop(1.2), 0.6)
-# training: back to the shanty, a hit on every punch
-groove(26.6, 31.4, SHANTY)
-for n in range(16):
-    at = 26.6 + n / 3.2
-    if at < 31.3: put(at, taiko(0.4) if n % 2 == 0 else thump(0.15), 0.35 + 0.04 * n)
-put(26.6, pad(midi(50), 4.8, 3.0), 0.4); put(26.6, pad(midi(57), 4.8, 3.0), 0.3)
-put(31.0, whoosh(0.5, True), 0.5)
-# stronger enemies, stronger you: the storm punch
-put(31.4, hp(noise(2.5), 1500) * 0.09, 1.0); put(31.4, growl(1.2), 0.8); put(31.4, subdrop(1.2), 0.5)
-put(32.6, crack(0.35), 1.0); put(32.6, thunder(1.4), 1.0); put(32.6, subdrop(1.4), 1.0); put(32.6, zap(0.5), 0.6); put(32.6, taiko(0.9), 1.0)
-# the giant warlord
-put(33.93, horn(2.0, 55), 0.8); put(33.93, lp(noise(2.0), 300) * 0.4, 1.0); put(34.93, growl(1.0), 0.8); put(34.93, thump(0.4), 1.0); put(34.93, taiko(0.8), 1.0)
-# the shadow on the throne
-put(35.93, pad(midi(38), 2.0, 0.6), 0.9); put(35.93, pad(midi(45), 2.0, 0.6), 0.5)
-put(36.93, bell(midi(62), 1.6), 0.25); put(36.93, subdrop(1.2), 0.7)
-# take his place
-put(37.95, whoosh(0.5), 0.4)
-groove(37.95, 45.0, SHANTY, fade_from=43.2)
-put(38.91, subdrop(1.2), 0.9); put(38.91, taiko(0.9), 1.0); put(38.91, bell(midi(86), 1.4), 0.15); put(38.95, bell(midi(90), 1.4), 0.12)
-put(41.5, bell(midi(81), 2.0), 0.1)
+put(17.6, sizzle(1.4), 0.5); put(18.2, gull(0.25) * 1.4, 0.4)
+# family at night, then Mom's note
+put(18.7, waves(8.5, 0.5), 0.6); put(18.7, pad(midi(50), 8.5, 1.2), 0.6); put(18.7, pad(midi(57), 8.5, 1.2), 0.35)
+for i, m in enumerate((74, 78, 81, 78, 74, 69)):
+    put(19.0 + i * 0.5, pluck(midi(m), 0.6, 0.6), 0.2)
+for i, m in enumerate((81, 86, 90)):
+    put(25.3 + i * 0.18, bell(midi(m), 2.0), 0.12)
+# enemies, you lose
+groove(27.22, 30.66, MINOR, minor=True, fade_from=29.6)
+put(27.22, horn(1.6), 0.7); put(27.9, horn(1.2, 73), 0.5, 0.4)
+put(29.27, whoosh(0.5), 0.4); put(30.02, lp(noise(0.9), 2000) * np.exp(-t_(0.9) * 4), 0.9); put(30.02, thump(0.3), 0.8); put(29.9, subdrop(1.2), 0.6)
+# the rescue
+put(30.66, waves(3.0), 0.6)
+for i in range(6):
+    put(30.9 + i * 0.35, thump(0.12) * 0.6, 0.25)
+put(33.04, thump(0.3), 0.6); put(33.04, bell(midi(81), 1.4), 0.15); put(33.1, bell(midi(86), 1.4), 0.12)
+# training
+groove(33.64, 36.56, SHANTY)
+for n in range(10):
+    at = 33.64 + n / 3.2
+    if at < 36.5: put(at, taiko(0.4) if n % 2 == 0 else thump(0.15), 0.4 + 0.05 * n)
+put(36.2, whoosh(0.4, True), 0.4)
+# the giant, the shadow on the throne
+put(36.56, horn(1.2, 55), 0.8); put(36.56, lp(noise(1.1), 300) * 0.4, 1.0); put(36.8, growl(0.8), 0.8); put(36.8, thump(0.4), 1.0); put(36.8, taiko(0.8), 1.0)
+put(37.64, pad(midi(38), 1.7, 0.4), 0.9); put(38.2, bell(midi(62), 1.2), 0.25); put(38.2, subdrop(1.0), 0.7)
+# take his place, Mom's note at sunset, the question
+put(39.28, whoosh(0.5), 0.4)
+groove(39.28, TOTAL, SHANTY, fade_from=47.4)
+put(40.24, subdrop(1.2), 0.9); put(40.24, taiko(0.9), 1.0); put(40.24, bell(midi(86), 1.4), 0.15)
+for i, m in enumerate((81, 86, 90)):
+    put(44.0 + i * 0.18, bell(midi(m), 2.0), 0.12)
 
 # ---------------------------------------------------------------- master
 mix = mix[: int(TOTAL * SR)]
