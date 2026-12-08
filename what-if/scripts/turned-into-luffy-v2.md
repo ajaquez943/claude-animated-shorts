@@ -11,19 +11,19 @@ in the *pirate* world.
 ---
 No crew. No boat.
 Just the lunch
-your mom packed you.
+your mom packed.
 ---
-The only boat you can find
-is literally a little rowboat.
+The only boat is
+literally a rowboat.
 ---
-Then you find a swordsman,
+You find a swordsman,
 a navigator, and like,
 a cook who keeps
 burning everything.
 ---
 They argue every day.
-But they're kind of
-your *family* now.
+But they're your
+*family* now.
 ---
 At night you open your lunch.
 Mom left a note.
