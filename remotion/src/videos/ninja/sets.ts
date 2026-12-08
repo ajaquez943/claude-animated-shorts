@@ -226,15 +226,15 @@ export const elementSet = (): Set2 => {
   root.add(backdrop("#5a9ae0", "#e8f2ff"));
   const rock = toon("#7a7a8a");
   const gnd = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), toon("#5a8a5a")); gnd.rotation.x = -Math.PI / 2; root.add(gnd);
-  root.add(box(4, 9, 4, rock, -4.4, 0, -6), box(4, 9, 4, rock, 4.4, 0, -6), box(14, 10, 3, toon("#6a6a7a"), 0, 0, -9));
+  root.add(box(4, 9, 4, rock, -4.4, 0, -6), box(4, 9, 4, rock, 4.4, 0, -6), box(80, 10, 3, toon("#6a6a7a"), 0, 0, -9));
   const pond = new THREE.Mesh(new THREE.CircleGeometry(3.4, 40), toon("#2f7fc0")); pond.rotation.x = -Math.PI / 2; pond.position.set(0, 0.01, -4.2); root.add(pond);
   const fall = new Card(4.0, { dw: 600, dh: 1400, ax: 300, ay: 1390, res: 0.5 }); fall.mesh.position.set(0, 0, -7.4);
   root.add(fall.mesh);
   for (let i = 0; i < 6; i++) { const p = new Card(2.2, { dw: 300, dh: 600, ax: 150, ay: 590, res: 0.6 }); p.draw("p", (g) => drawPine(g, "#2f5a3a")); p.mesh.position.set((i % 2 ? 1 : -1) * (3 + i * 0.8), 0, -3 - i * 0.5); root.add(p.mesh); }
   lights(root, "#fff1d6", 2.4, "#dcecff", "#4a6a5a", 1.0, [3, 6, 3]);
   const you_ = youCard(); you_.mesh.position.set(-1.6, 0, 0.6); you_.mesh.rotation.y = 0.5;
-  const fire = new Card(3.6, { dw: 1000, dh: 600, ax: 0, ay: 300, res: 0.5, soft: true });
-  fire.mesh.position.set(-1.5, 1.47, 0.6); fire.mesh.rotation.y = 0.65; fire.tint(1.8, 1.4, 1.0);
+  const fire = new Card(3.6, { dw: 1000, dh: 600, ax: 0, ay: 300, res: 0.5 });
+  fire.mesh.position.set(-1.57, 1.09, 0.66); fire.mesh.rotation.y = 0.65; fire.tint(1.8, 1.4, 1.0); fire.mesh.renderOrder = 5;
   const fl = new THREE.PointLight("#ff8a3a", 0, 8, 1.4); fl.position.set(0, 1.5, -1);
   const frost = fxCard(5); frost.mesh.position.set(0, 2.5, -7.2);
   root.add(you_.mesh, blob(0.9, 0.3, 0.3), fire.mesh, fl, frost.mesh);

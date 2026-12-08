@@ -4,9 +4,10 @@ import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 const [out, scale, ...frames] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+const inputProps = process.env.PROPS ? JSON.parse(process.env.PROPS) : {};
 const opts = { serveUrl, browserExecutable: "/opt/pw-browsers/chromium", chromiumOptions: { gl: "swangle" }, logLevel: "error" };
-const composition = await selectComposition({ ...opts, id: process.env.COMP ?? "NoPain", inputProps: {} });
+const composition = await selectComposition({ ...opts, id: process.env.COMP ?? "NoPain", inputProps });
 for (const f of frames) {
-  await renderStill({ ...opts, composition, frame: Number(f), output: path.join(out, `f${f}.png`), scale: Number(scale), inputProps: {} });
+  await renderStill({ ...opts, composition, frame: Number(f), output: path.join(out, `f${f}.png`), scale: Number(scale), inputProps });
   console.log("frame", f);
 }
