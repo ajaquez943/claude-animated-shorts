@@ -19,6 +19,8 @@ def main() -> None:
     ap.add_argument("--voice", default="am_puck"); ap.add_argument("--speed", type=float, default=1.15)
     ap.add_argument("--say", action="append", default=[])
     ap.add_argument("--total", type=float, default=0)
+    ap.add_argument("--retime", action="store_true", help="voice-first: lay lines back to back and retime the captions to the voice")
+    ap.add_argument("--gap", type=float, default=0.22)
     a = ap.parse_args()
     from kokoro import KPipeline
     pipe = KPipeline(lang_code="a")
@@ -42,6 +44,31 @@ def main() -> None:
     for c in caps:
         if groups and c["start"] - groups[-1][-1]["end"] < 0.05: groups[-1].append(c)
         else: groups.append([c])
+    if a.retime:
+        out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+        t, lines, new = 0.0, [], []
+        for gi, g in enumerate(groups):
+            text = " ".join(x["text"] for x in g)
+            for k, v in subs: text = text.replace(k, v)
+            au = synth(text.replace("...", ",").strip(), a.speed); d = len(au) / SR
+            lines.append((t, au))
+            w = [max(3, len(x["text"])) for x in g]; acc = t
+            for x, wi in zip(g, w):
+                y = dict(x); y["start"] = round(acc, 2); acc += d * wi / sum(w); y["end"] = round(acc, 2); new.append(y)
+            hold = (groups[gi + 1][0]["start"] - g[-1]["end"] - 0.3) if gi + 1 < len(groups) else 0.6
+            new[-1]["end"] = round(t + d + max(0.0, hold) + a.gap * 0.6, 2)
+            print(f"{t:6.2f}  {d:4.2f}  {text}")
+            t += d + a.gap + max(0.0, hold)
+        total = a.total or t + 0.8
+        track = np.zeros(int(total * SR) + SR, dtype=np.float32)
+        for s0, au in lines: s = int(s0 * SR); track[s:s + len(au)] += au[: len(track) - s]
+        track = track[: int(total * SR)]
+        sf.write(out / "voice_24k.wav", track, SR)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out / "voice_24k.wav"), "-ar", "48000", str(out / "voice.wav")], check=True)
+        (out / "voice_24k.wav").unlink()
+        (out / "captions.json").write_text(json.dumps(new, indent=1))
+        print(f"total {total:.2f} s")
+        return
     caps = [{"i": g[0]["i"], "start": g[0]["start"], "end": g[-1]["end"], "text": " ".join(x["text"] for x in g)} for g in groups]
     for i, c in enumerate(caps):
         text = c["text"]

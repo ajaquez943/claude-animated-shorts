@@ -511,3 +511,6 @@ export const sinkSet = (): Set2 => {
     },
   };
 };
+
+// shared with later pirate-world episodes
+export { drawYou, youCard, lights, fxCard, shake, ride, cloudLayer, noink, fq, backdrop, COAT, SWORD, NAV };
