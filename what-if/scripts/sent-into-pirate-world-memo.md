@@ -4,7 +4,7 @@ Spoken words are the creator's own, reordered with repeats cut. Lines in [bracke
 
 | Time | Spoken | On screen |
 |---|---|---|
-| 0.0 | You now are Luffy. | [you, mid-step on a normal school day, suddenly in a straw-hat-style outfit] |
+| 0.0 | You now are Luffy. | [you, mid-step on a normal school day, suddenly in an original pirate captain outfit] |
 | 1.5 | You were going throughout your day, and you randomly just got sent into the pirate world. | [hallway dissolves into a dock and the open sea] |
 | 6.5 | And you just have to deal with everything Luffy has to deal with. | [a stack of wanted posters and a sea monster] |
 | 11.0 | You have to find your crew. | [recruiting a swordsman, then a navigator] |
