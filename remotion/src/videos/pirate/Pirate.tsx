@@ -13,11 +13,11 @@ import { LensBlur } from "../no-pain/lensblur";
 import { GradeEffect, GRADES } from "../no-pain/grade";
 import { CAPTIONS, FPS, SHOTS, Shot, shotAt } from "./story";
 import { captionAt, drawCaption } from "../no-pain/captions";
-import { STORM } from "../pirate-test/scene";
+import { DAY_SEA, LOOK, STORM } from "../pirate-test/scene";
 import { Cam2 } from "./sets";
 
-type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number };
+const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 0, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -33,8 +33,11 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3(), up = new THREE.Vecto
 const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   const f = useCurrentFrame();
   const { camera, scene } = useThree();
-  const set = useMemo(() => shot.build(), [shot]);
   const on = useMemo(toggles, []);
+  // anime "vivid" look: saturated sea before the sets are built
+  LOOK.vivid = on.vivid;
+  if (on.vivid > 0) Object.assign(DAY_SEA, { deep: "#0656c8", mid: "#0a9ee8", crest: "#48d8ff", foam: 0.8 });
+  const set = useMemo(() => shot.build(), [shot]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
@@ -66,8 +69,14 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   cam.getWorldDirection(fwd);
   fpt.set(...c.look);
   fx.lens.focus = Math.max(0.2, c.focus ?? fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = c.cInf ?? 0;
-  fx.grade.set(GRADES[set.light]);
+  fx.lens.cInf = (c.cInf ?? 0) * (1 - 0.75 * on.vivid);
+  const g = GRADES[set.light], v = on.vivid;
+  fx.grade.set(v > 0 ? {
+    ...g,
+    ky: g.ky.map((y, i) => (i === 0 || i === g.ky.length - 1 ? y : Math.min(1, Math.max(0, 0.5 + (y - 0.5) * (1 + 0.22 * v))))),
+    sat: [g.sat[0] * (1 + 0.35 * v), g.sat[1] * (1 + 0.5 * v), g.sat[2] * (1 + 0.3 * v)],
+    vig: [g.vig[0] * (1 - 0.6 * v), g.vig[1]],
+  } : g);
   fx.grade.amount = 1;
   flashRef.v = (c as Cam2).flash ?? 0;
   scene.background = new THREE.Color(set.bg);

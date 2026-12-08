@@ -1,13 +1,17 @@
 // Sets for "What If You Lived in a Pirate World?" (Crazy Theory #4). Times are video seconds matched to captions.json.
 // Built on the detailed pirate kit (../pirate-test/scene.ts: ship, ocean, sea monster) and the shared engine (../no-pain).
 import * as THREE from "three";
-import { Card, Cam, backdrop, blob, box, camLerp, ease, glowDisc, hash, lerp, paint, ramp, toon } from "../no-pain/kit";
+import { Card, Cam, backdrop as kitBackdrop, blob, box, camLerp, ease, glowDisc, hash, lerp, paint, ramp, toon } from "../no-pain/kit";
 import { NOINK } from "../no-pain/ink";
 import { YOU, drawYouAura } from "../no-pain/mascot";
 import { FrontOpts, Outfit, Pen, SKINS, bodyFront, fxPuff, fxRing, fxSplash } from "../no-pain/toon";
 import { drawWord } from "../no-pain/props";
 import { drawBolt } from "../stop-time/props";
-import { DAY_SEA, DECK, PIRATE, STORM, STORM_SEA, SeaPal, buildShip, drawBandana, ocean, pirateScene, tube, waveH } from "../pirate-test/scene";
+import { DAY_SEA, LOOK, DECK, PIRATE, STORM, STORM_SEA, SeaPal, buildShip, drawBandana, ocean, pirateScene, tube, waveH } from "../pirate-test/scene";
+// vivid anime look: deep saturated day skies
+const DAY_TOPS = new Set(["#4aa0e8", "#3a90e0", "#5a9ae0"]);
+const backdrop = (top: string, bottom: string, size?: number) =>
+  LOOK.vivid > 0 && DAY_TOPS.has(top) ? kitBackdrop("#0650d8", "#9fe0ff", size) : kitBackdrop(top, bottom, size);
 import { drawBeard, drawGust, drawPalmTop, drawParrot, drawPoster, drawTricorn, holdCompass, holdMap, holdPearl, holdSword } from "./props";
 
 export type Cam2 = Cam & { flash?: number };

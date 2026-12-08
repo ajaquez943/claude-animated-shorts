@@ -24,6 +24,8 @@ export const waveH = (x: number, z: number, t: number, amp = 1) => {
 };
 export type SeaPal = { deep: string; mid: string; crest: string; foam: number };
 export const STORM_SEA: SeaPal = { deep: "#0f2f4e", mid: "#22608c", crest: "#5fa8cc", foam: 0.72 };
+/** look switches set before a video builds its sets */
+export const LOOK = { vivid: 0 };
 export const DAY_SEA: SeaPal = { deep: "#1a5f9a", mid: "#2f8fc8", crest: "#6cc8e8", foam: 0.62 };
 export const ocean = (amp = 1, pal: SeaPal = STORM_SEA) => {
   const geo = new THREE.PlaneGeometry(160, 160, 220, 220); geo.rotateX(-Math.PI / 2);
