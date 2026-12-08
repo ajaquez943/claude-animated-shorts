@@ -37,10 +37,11 @@ export const ocean = (amp = 1, pal: SeaPal = STORM_SEA) => {
   const mesh = new THREE.Mesh(geo, toon("#ffffff", foam, { vertexColors: true }));
   const base = (geo.attributes.position.array as Float32Array).slice();
   const deep = new THREE.Color(pal.deep), mid = new THREE.Color(pal.mid), crest = new THREE.Color(pal.crest), white = new THREE.Color("#eaf6ff"), c = new THREE.Color();
-  const update = (t: number) => {
+  /** cap(x, z, h): optional limit on the water height (local coords), e.g. keep it under a beach or out of a boat */
+  const update = (t: number, cap?: (x: number, z: number, h: number) => number) => {
     const p = geo.attributes.position.array as Float32Array, col = geo.attributes.color.array as Float32Array;
     for (let i = 0; i < n; i++) {
-      const x = base[i * 3], z = base[i * 3 + 2], h = waveH(x, z, t, amp);
+      const x = base[i * 3], z = base[i * 3 + 2], w = waveH(x, z, t, amp), h = cap ? cap(x, z, w) : w;
       p[i * 3 + 1] = h;
       const k = (h / Math.max(amp, 0.05) + 1.0) / 2.0;
       if (k < 0.5) c.copy(deep).lerp(mid, k * 2); else c.copy(mid).lerp(crest, (k - 0.5) * 2);
@@ -134,7 +135,7 @@ export const buildShip = (o: ShipOpts = {}) => {
   const shape = new THREE.Shape(); const N = 40;
   for (let i = 0; i <= N; i++) { const z = -L / 2 + (i / N) * L; i ? shape.lineTo(halfW(z) * 0.97, z) : shape.moveTo(halfW(z) * 0.97, z); }
   for (let i = N; i >= 0; i--) { const z = -L / 2 + (i / N) * L; shape.lineTo(-halfW(z) * 0.97, z); }
-  const deck = new THREE.Mesh(new THREE.ShapeGeometry(shape), toon("#ffffff", deckTex())); deck.rotation.x = Math.PI / 2; deck.position.y = DECK; ship.add(deck);
+  const deck = new THREE.Mesh(new THREE.ShapeGeometry(shape), toon("#ffffff", deckTex(), { side: THREE.DoubleSide })); deck.rotation.x = Math.PI / 2; deck.position.y = DECK; ship.add(deck);
   // railing posts + top rail along both sides
   for (const side of [-1, 1]) {
     const pts: THREE.Vector3[] = [];

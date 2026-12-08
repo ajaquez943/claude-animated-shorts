@@ -131,7 +131,7 @@ export const beachSet = (): Set2 => {
   return {
     root, light: "day", bg: "#4aa0e8",
     update: (t, T) => {
-      sea.update(T);
+      sea.update(T, (x, z, h) => { const k = Math.min(1, Math.max(0, (z - 19) / 4)); return h * (1 - k) + Math.min(h, -0.1) * k; });
       const st = ease(ramp(T, POWER, POWER + 0.5));
       (skyStorm.material as THREE.MeshBasicMaterial).opacity = st;
       d.intensity = lerp(2.4, 0.9, st); h.intensity = lerp(1.0, 0.6, st); d.color.set(st > 0.5 ? "#9ab0e0" : "#fff1d6");
@@ -178,7 +178,8 @@ export const boatSet = (): Set2 => {
   return {
     root, light: "day", bg: "#3a90e0",
     update: (t, T) => {
-      sea.update(T);
+      const bz = (T - 10.12) * 9, by = waveH(0, bz, T, 0.55) * 0.9 - 0.25;
+      sea.update(T, (x, z, h) => { const d = Math.hypot(x / 1.3, (z - bz) / 2.2); return d < 1 ? Math.min(h, by - 0.3) : d < 1.6 ? Math.min(h, by - 0.3 + (d - 1) * 2) : h; });
       const x = 0, z = (T - 10.12) * 9;
       const h = waveH(x, z, T, 0.55); boat.position.set(x, h * 0.9 - 0.25, z); boat.rotation.set(-0.12 + Math.sin(T * 3) * 0.05, 0, Math.sin(T * 2.3) * 0.06);
       drawYou(you_, T, { k: 0.8, opts: { expr: "laugh", look: -0.6, headTilt: -8, prop: ["hold", () => undefined, 0.95], wave: undefined } });
