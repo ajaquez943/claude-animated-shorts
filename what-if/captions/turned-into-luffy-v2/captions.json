@@ -1,36 +1,56 @@
 [
  {
   "i": 0,
-  "text": "You randomly just",
+  "text": "You fall asleep in math class...",
   "start": 0.0,
-  "end": 1.08,
+  "end": 1.86,
   "words": [
    {
     "t": "You",
     "hl": null
    },
    {
-    "t": "randomly",
+    "t": "fall",
     "hl": null
    },
    {
-    "t": "just",
+    "t": "asleep",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "math",
+    "hl": null
+   },
+   {
+    "t": "class...",
     "hl": null
    }
   ]
  },
  {
   "i": 1,
-  "text": "turned into Luffy.",
-  "start": 1.08,
-  "end": 2.16,
+  "text": "and wake up as Luffy.",
+  "start": 1.86,
+  "end": 3.76,
   "words": [
    {
-    "t": "turned",
+    "t": "and",
     "hl": null
    },
    {
-    "t": "into",
+    "t": "wake",
+    "hl": null
+   },
+   {
+    "t": "up",
+    "hl": null
+   },
+   {
+    "t": "as",
     "hl": null
    },
    {
@@ -41,50 +61,38 @@
  },
  {
   "i": 2,
-  "text": "In math class.",
-  "start": 2.16,
-  "end": 3.44,
+  "text": "You're on a beach",
+  "start": 4.06,
+  "end": 5.4,
   "words": [
    {
-    "t": "In",
+    "t": "You're",
     "hl": null
    },
    {
-    "t": "math",
+    "t": "on",
     "hl": null
    },
    {
-    "t": "class.",
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "beach",
     "hl": null
    }
   ]
  },
  {
   "i": 3,
-  "text": "Boom. You're in",
-  "start": 3.74,
-  "end": 4.82,
+  "text": "in the pirate world.",
+  "start": 5.4,
+  "end": 6.74,
   "words": [
-   {
-    "t": "Boom.",
-    "hl": "power"
-   },
-   {
-    "t": "You're",
-    "hl": null
-   },
    {
     "t": "in",
     "hl": null
-   }
-  ]
- },
- {
-  "i": 4,
-  "text": "the pirate world.",
-  "start": 4.82,
-  "end": 6.1,
-  "words": [
+   },
    {
     "t": "the",
     "hl": null
@@ -100,10 +108,10 @@
   ]
  },
  {
-  "i": 5,
+  "i": 4,
   "text": "No crew. No boat.",
-  "start": 6.4,
-  "end": 7.74,
+  "start": 7.04,
+  "end": 8.38,
   "words": [
    {
     "t": "No",
@@ -124,10 +132,10 @@
   ]
  },
  {
-  "i": 6,
+  "i": 5,
   "text": "Just the lunch",
-  "start": 7.74,
-  "end": 8.82,
+  "start": 8.38,
+  "end": 9.46,
   "words": [
    {
     "t": "Just",
@@ -144,10 +152,10 @@
   ]
  },
  {
-  "i": 7,
-  "text": "your mom packed.",
-  "start": 8.82,
-  "end": 9.9,
+  "i": 6,
+  "text": "your mom packed you.",
+  "start": 9.46,
+  "end": 10.8,
   "words": [
    {
     "t": "your",
@@ -158,33 +166,61 @@
     "hl": null
    },
    {
-    "t": "packed.",
+    "t": "packed",
+    "hl": null
+   },
+   {
+    "t": "you.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "text": "The only boat you can find",
+  "start": 11.1,
+  "end": 12.96,
+  "words": [
+   {
+    "t": "The",
+    "hl": null
+   },
+   {
+    "t": "only",
+    "hl": null
+   },
+   {
+    "t": "boat",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "can",
+    "hl": null
+   },
+   {
+    "t": "find",
     "hl": null
    }
   ]
  },
  {
   "i": 8,
-  "text": "It's literally",
-  "start": 10.2,
-  "end": 11.02,
+  "text": "is literally a little rowboat.",
+  "start": 12.96,
+  "end": 14.56,
   "words": [
    {
-    "t": "It's",
+    "t": "is",
     "hl": null
    },
    {
     "t": "literally",
     "hl": null
-   }
-  ]
- },
- {
-  "i": 9,
-  "text": "a little rowboat.",
-  "start": 11.02,
-  "end": 12.1,
-  "words": [
+   },
    {
     "t": "a",
     "hl": null
@@ -200,13 +236,17 @@
   ]
  },
  {
-  "i": 10,
-  "text": "You find a swordsman,",
-  "start": 12.4,
-  "end": 13.74,
+  "i": 9,
+  "text": "Then you find a swordsman,",
+  "start": 14.86,
+  "end": 16.46,
   "words": [
    {
-    "t": "You",
+    "t": "Then",
+    "hl": null
+   },
+   {
+    "t": "you",
     "hl": null
    },
    {
@@ -224,10 +264,10 @@
   ]
  },
  {
-  "i": 11,
+  "i": 10,
   "text": "a navigator, and like,",
-  "start": 13.74,
-  "end": 15.08,
+  "start": 16.46,
+  "end": 17.8,
   "words": [
    {
     "t": "a",
@@ -248,10 +288,10 @@
   ]
  },
  {
-  "i": 12,
+  "i": 11,
   "text": "a cook who keeps",
-  "start": 15.08,
-  "end": 16.42,
+  "start": 17.8,
+  "end": 19.14,
   "words": [
    {
     "t": "a",
@@ -272,10 +312,10 @@
   ]
  },
  {
-  "i": 13,
+  "i": 12,
   "text": "burning everything.",
-  "start": 16.42,
-  "end": 17.24,
+  "start": 19.14,
+  "end": 19.96,
   "words": [
    {
     "t": "burning",
@@ -288,10 +328,10 @@
   ]
  },
  {
-  "i": 14,
+  "i": 13,
   "text": "They argue every day.",
-  "start": 17.54,
-  "end": 18.88,
+  "start": 20.26,
+  "end": 21.6,
   "words": [
    {
     "t": "They",
@@ -312,10 +352,10 @@
   ]
  },
  {
-  "i": 15,
-  "text": "But they're your",
-  "start": 18.88,
-  "end": 19.96,
+  "i": 14,
+  "text": "But they're kind of",
+  "start": 21.6,
+  "end": 22.94,
   "words": [
    {
     "t": "But",
@@ -326,17 +366,25 @@
     "hl": null
    },
    {
-    "t": "your",
+    "t": "kind",
+    "hl": null
+   },
+   {
+    "t": "of",
     "hl": null
    }
   ]
  },
  {
-  "i": 16,
-  "text": "family now.",
-  "start": 19.96,
-  "end": 20.78,
+  "i": 15,
+  "text": "your family now.",
+  "start": 22.94,
+  "end": 24.02,
   "words": [
+   {
+    "t": "your",
+    "hl": null
+   },
    {
     "t": "family",
     "hl": "power"
@@ -348,10 +396,10 @@
   ]
  },
  {
-  "i": 17,
-  "text": "At night you read",
-  "start": 21.08,
-  "end": 22.42,
+  "i": 16,
+  "text": "At night you open your lunch.",
+  "start": 24.32,
+  "end": 26.18,
   "words": [
    {
     "t": "At",
@@ -366,27 +414,7 @@
     "hl": null
    },
    {
-    "t": "read",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 18,
-  "text": "Mom's note from your lunch.",
-  "start": 22.42,
-  "end": 24.02,
-  "words": [
-   {
-    "t": "Mom's",
-    "hl": null
-   },
-   {
-    "t": "note",
-    "hl": null
-   },
-   {
-    "t": "from",
+    "t": "open",
     "hl": null
    },
    {
@@ -400,10 +428,34 @@
   ]
  },
  {
-  "i": 19,
+  "i": 17,
+  "text": "Mom left a note.",
+  "start": 26.18,
+  "end": 27.52,
+  "words": [
+   {
+    "t": "Mom",
+    "hl": null
+   },
+   {
+    "t": "left",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "note.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 18,
   "text": "\"Proud of you.\"",
-  "start": 24.02,
-  "end": 25.5,
+  "start": 27.52,
+  "end": 29.0,
   "words": [
    {
     "t": "\"Proud",
@@ -420,10 +472,10 @@
   ]
  },
  {
-  "i": 20,
+  "i": 19,
   "text": "Then the enemies show up.",
-  "start": 25.8,
-  "end": 27.4,
+  "start": 29.3,
+  "end": 30.9,
   "words": [
    {
     "t": "Then",
@@ -448,10 +500,10 @@
   ]
  },
  {
-  "i": 21,
+  "i": 20,
   "text": "And you lose. Bad.",
-  "start": 27.4,
-  "end": 28.94,
+  "start": 30.9,
+  "end": 32.44,
   "words": [
    {
     "t": "And",
@@ -472,10 +524,10 @@
   ]
  },
  {
-  "i": 22,
+  "i": 21,
   "text": "Your crew drags you",
-  "start": 29.24,
-  "end": 30.58,
+  "start": 32.74,
+  "end": 34.08,
   "words": [
    {
     "t": "Your",
@@ -496,10 +548,10 @@
   ]
  },
  {
-  "i": 23,
+  "i": 22,
   "text": "out of the water.",
-  "start": 30.58,
-  "end": 31.92,
+  "start": 34.08,
+  "end": 35.42,
   "words": [
    {
     "t": "out",
@@ -520,10 +572,10 @@
   ]
  },
  {
-  "i": 24,
-  "text": "So you train. Every day.",
-  "start": 32.22,
-  "end": 33.82,
+  "i": 23,
+  "text": "So you train every day.",
+  "start": 35.72,
+  "end": 37.32,
   "words": [
    {
     "t": "So",
@@ -534,11 +586,11 @@
     "hl": null
    },
    {
-    "t": "train.",
+    "t": "train",
     "hl": null
    },
    {
-    "t": "Every",
+    "t": "every",
     "hl": null
    },
    {
@@ -548,10 +600,10 @@
   ]
  },
  {
-  "i": 25,
+  "i": 24,
   "text": "For them.",
-  "start": 33.82,
-  "end": 34.84,
+  "start": 37.32,
+  "end": 38.34,
   "words": [
    {
     "t": "For",
@@ -564,10 +616,10 @@
   ]
  },
  {
-  "i": 26,
+  "i": 25,
   "text": "You fight Kaido.",
-  "start": 35.14,
-  "end": 36.22,
+  "start": 38.64,
+  "end": 39.72,
   "words": [
    {
     "t": "You",
@@ -584,10 +636,10 @@
   ]
  },
  {
-  "i": 27,
+  "i": 26,
   "text": "You deal with Imu.",
-  "start": 36.22,
-  "end": 37.56,
+  "start": 39.72,
+  "end": 41.06,
   "words": [
    {
     "t": "You",
@@ -608,10 +660,10 @@
   ]
  },
  {
-  "i": 28,
+  "i": 27,
   "text": "And you just kind of",
-  "start": 37.86,
-  "end": 39.46,
+  "start": 41.36,
+  "end": 42.96,
   "words": [
    {
     "t": "And",
@@ -636,10 +688,10 @@
   ]
  },
  {
-  "i": 29,
+  "i": 28,
   "text": "take his place.",
-  "start": 39.46,
-  "end": 40.84,
+  "start": 42.96,
+  "end": 44.34,
   "words": [
    {
     "t": "take",
@@ -656,10 +708,10 @@
   ]
  },
  {
-  "i": 30,
+  "i": 29,
   "text": "But Mom's note is",
-  "start": 41.14,
-  "end": 42.48,
+  "start": 44.64,
+  "end": 45.98,
   "words": [
    {
     "t": "But",
@@ -680,10 +732,10 @@
   ]
  },
  {
-  "i": 31,
+  "i": 30,
   "text": "still in your pocket.",
-  "start": 42.48,
-  "end": 44.12,
+  "start": 45.98,
+  "end": 47.62,
   "words": [
    {
     "t": "still",
@@ -704,10 +756,10 @@
   ]
  },
  {
-  "i": 32,
+  "i": 31,
   "text": "So, would you",
-  "start": 44.42,
-  "end": 45.5,
+  "start": 47.92,
+  "end": 49.0,
   "words": [
    {
     "t": "So,",
@@ -724,10 +776,10 @@
   ]
  },
  {
-  "i": 33,
+  "i": 32,
   "text": "ever go home?",
-  "start": 45.5,
-  "end": 47.18,
+  "start": 49.0,
+  "end": 50.68,
   "words": [
    {
     "t": "ever",
