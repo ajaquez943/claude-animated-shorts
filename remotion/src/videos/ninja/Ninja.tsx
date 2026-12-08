@@ -1,0 +1,123 @@
+// "What If You Lived in a Ninja World?" (Crazy Theory #3): same engine as NoPain.tsx, blue ninja energy, a red rage grade.
+// Post chain as in the bridge template: ink -> lens blur (pre + main) -> bloom -> NEUTRAL tone map -> grade.
+// Captions are drawn last on a 2D canvas over the picture.
+import React, { useLayoutEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { EffectComposer } from "@react-three/postprocessing";
+import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
+import { InkPass, NOINK, noInkFallback } from "../no-pain/ink";
+import { LensBlur } from "../no-pain/lensblur";
+import { GradeEffect, GRADES } from "../no-pain/grade";
+import { CAPTIONS, FPS, SHOTS, Shot, shotAt } from "./story";
+import { captionAt, drawCaption } from "../no-pain/captions";
+import { POWER } from "../no-pain/mascot";
+import { Cam2 } from "./sets";
+
+type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number };
+const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+
+const makeBloom = () => {
+  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+  const mip = b.mipmapBlurPass;
+  const setSize = mip.setSize.bind(mip);
+  mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
+  return b;
+};
+
+const flashRef = { v: 0 };
+const fwd = new THREE.Vector3(), fpt = new THREE.Vector3(), up = new THREE.Vector3();
+
+const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
+  const f = useCurrentFrame();
+  const { camera, scene } = useThree();
+  const set = useMemo(() => shot.build(), [shot]);
+  const on = useMemo(toggles, []);
+  const fx = useMemo(() => ({
+    ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
+    lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
+    bloom: makeBloom(),
+    tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
+    grade: new GradeEffect(GRADES.day, 1),
+  }), [camera, scene]);
+  const post = useMemo(() => (
+    <EffectComposer multisampling={on.msaa}>
+      {on.ink ? <primitive object={fx.ink} dispose={null} /> : <></>}
+      {on.lens ? <primitive object={fx.lens.pre} dispose={null} /> : <></>}
+      {on.lens ? <primitive object={fx.lens.main} dispose={null} /> : <></>}
+      {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : <></>}
+      <primitive object={fx.tone} dispose={null} />
+      {on.grade ? <primitive object={fx.grade} dispose={null} /> : <></>}
+    </EffectComposer>
+  ), [fx, on]);
+  const T = f / FPS;
+  const c = set.update(T - shot.start, T);
+  const cam = camera as THREE.PerspectiveCamera;
+  cam.layers.enable(NOINK);
+  cam.fov = c.fov ?? 40; cam.near = 0.05; cam.far = 400; cam.updateProjectionMatrix();
+  cam.position.set(...c.pos);
+  up.set(Math.sin(((c.roll ?? 0) * Math.PI) / 180), Math.cos(((c.roll ?? 0) * Math.PI) / 180), 0);
+  cam.up.copy(up);
+  cam.lookAt(...c.look);
+  cam.updateMatrixWorld();
+  noInkFallback(set.root);
+  cam.getWorldDirection(fwd);
+  fpt.set(...c.look);
+  fx.lens.focus = Math.max(0.2, c.focus ?? fpt.sub(cam.position).dot(fwd));
+  fx.lens.cInf = c.cInf ?? 0;
+  // losing control to the wolf: the picture runs red
+  const base = GRADES[set.light], rg = (c as Cam2).rage ?? 0;
+  fx.grade.set({ ...base, tintS: [base.tintS[0] - 0.03 * rg, base.tintS[1] + 0.06 * rg], tintM: [base.tintM[0] - 0.02 * rg, base.tintM[1] + 0.04 * rg] });
+  fx.grade.amount = 1;
+  flashRef.v = (c as Cam2).flash ?? 0;
+  scene.background = new THREE.Color(set.bg);
+  return (
+    <>
+      <primitive object={set.root} dispose={null} />
+      {post}
+    </>
+  );
+};
+
+const CaptionLayer: React.FC = () => {
+  const f = useCurrentFrame();
+  const ref = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const cv = ref.current!, g = cv.getContext("2d")!;
+    g.clearRect(0, 0, cv.width, cv.height);
+    const T = f / FPS, c = captionAt(CAPTIONS, T);
+    if (c) drawCaption(g, c, T, cv.width, cv.height, POWER.size);
+  }, [f]);
+  return <canvas ref={ref} width={1080} height={1920} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />;
+};
+
+/** white camera flash (selfie), read from the shot's camera after the 3D frame is posed */
+const FlashLayer: React.FC = () => {
+  const f = useCurrentFrame();
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => { if (ref.current) ref.current.style.opacity = String(flashRef.v); }, [f]);
+  return <div ref={ref} style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0 }} />;
+};
+
+export const Ninja: React.FC = () => {
+  const f = useCurrentFrame();
+  const shot = shotAt(f / FPS);
+  const on = toggles();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Audio src={staticFile("ninja/sound.wav")} />
+      {shot && (
+        <ThreeCanvas key={shot.id} width={1080} height={1920} gl={{ antialias: false, stencil: false, preserveDrawingBuffer: true, toneMappingExposure: 1.0 }} camera={{ fov: 40, near: 0.05, far: 400 }}>
+          <Inner shot={shot} />
+        </ThreeCanvas>
+      )}
+      {/* the ending: fade to black after the question (captions stay on top) */}
+      <AbsoluteFill style={{ background: "#000", opacity: Math.min(1, Math.max(0, (f / FPS - 52.6) / 1.6)) }} />
+      <FlashLayer />
+      {on.captions && <CaptionLayer />}
+    </AbsoluteFill>
+  );
+};
+export { SHOTS };
