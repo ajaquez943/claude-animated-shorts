@@ -1,0 +1,4 @@
+[
+ {"i":0,"text":"A sea monster attacks?","start":0.2,"end":2.1,"words":[{"t":"A","hl":null},{"t":"sea","hl":null},{"t":"monster","hl":null},{"t":"attacks?","hl":"alarm"}]},
+ {"i":1,"text":"You blast it with LIGHTNING.","start":2.3,"end":4.85,"words":[{"t":"You","hl":null},{"t":"blast","hl":null},{"t":"it","hl":null},{"t":"with","hl":null},{"t":"LIGHTNING.","hl":"power"}]}
+]
