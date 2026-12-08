@@ -17,12 +17,15 @@ const noink = <T extends THREE.Object3D>(o: T) => { o.traverse((c) => c.layers.s
 const WAVES: [number, number, number, number, number][] = [ // dirX, dirZ, amplitude, wavelength, speed
   [1, 0.3, 0.55, 14, 1.0], [0.6, 1, 0.35, 9, 1.3], [-0.4, 1, 0.22, 5.5, 1.7], [1, -0.7, 0.12, 3.2, 2.2], [0.2, 1, 0.07, 1.7, 2.8],
 ];
-export const waveH = (x: number, z: number, t: number) => {
+export const waveH = (x: number, z: number, t: number, amp = 1) => {
   let h = 0;
   for (const [dx, dz, a, l, s] of WAVES) { const n = Math.hypot(dx, dz), k = (Math.PI * 2) / l; h += a * Math.sin(k * ((dx * x + dz * z) / n) - k * s * t * 1.6 + l); }
-  return h;
+  return h * amp;
 };
-const ocean = () => {
+export type SeaPal = { deep: string; mid: string; crest: string; foam: number };
+export const STORM_SEA: SeaPal = { deep: "#0f2f4e", mid: "#22608c", crest: "#5fa8cc", foam: 0.72 };
+export const DAY_SEA: SeaPal = { deep: "#1a5f9a", mid: "#2f8fc8", crest: "#6cc8e8", foam: 0.62 };
+export const ocean = (amp = 1, pal: SeaPal = STORM_SEA) => {
   const geo = new THREE.PlaneGeometry(160, 160, 220, 220); geo.rotateX(-Math.PI / 2);
   const n = geo.attributes.position.count;
   geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
@@ -33,15 +36,15 @@ const ocean = () => {
   }, 24, 24);
   const mesh = new THREE.Mesh(geo, toon("#ffffff", foam, { vertexColors: true }));
   const base = (geo.attributes.position.array as Float32Array).slice();
-  const deep = new THREE.Color("#0f2f4e"), mid = new THREE.Color("#22608c"), crest = new THREE.Color("#5fa8cc"), white = new THREE.Color("#eaf6ff"), c = new THREE.Color();
+  const deep = new THREE.Color(pal.deep), mid = new THREE.Color(pal.mid), crest = new THREE.Color(pal.crest), white = new THREE.Color("#eaf6ff"), c = new THREE.Color();
   const update = (t: number) => {
     const p = geo.attributes.position.array as Float32Array, col = geo.attributes.color.array as Float32Array;
     for (let i = 0; i < n; i++) {
-      const x = base[i * 3], z = base[i * 3 + 2], h = waveH(x, z, t);
+      const x = base[i * 3], z = base[i * 3 + 2], h = waveH(x, z, t, amp);
       p[i * 3 + 1] = h;
-      const k = (h + 1.0) / 2.0;
+      const k = (h / Math.max(amp, 0.05) + 1.0) / 2.0;
       if (k < 0.5) c.copy(deep).lerp(mid, k * 2); else c.copy(mid).lerp(crest, (k - 0.5) * 2);
-      if (h > 0.72) c.lerp(white, Math.min(1, (h - 0.72) * 3));
+      if (h > pal.foam * amp) c.lerp(white, Math.min(1, (h - pal.foam * amp) / Math.max(amp, 0.05) * 3));
       col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
     }
     geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals();
@@ -50,7 +53,7 @@ const ocean = () => {
 };
 
 // ---------------------------------------------------------------- the ship
-const L = 10, BEAM = 1.7, DECK = 1.5;
+export const L = 10, BEAM = 1.7, DECK = 1.5;
 const halfW = (z: number) => { const u = (z + L / 2) / L; return BEAM * (u < 0.15 ? 0.82 + u * 1.2 : u > 0.62 ? Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.62) / 0.38, 2))) : 1); };
 const sheer = (z: number) => { const u = (z + L / 2) / L; return DECK + 0.35 * Math.pow(Math.abs(u - 0.45) * 2, 2); };
 const planks = () => paint(1024, 512, (g, w, h) => {
@@ -68,13 +71,17 @@ const deckTex = () => paint(512, 512, (g, w, h) => {
   for (let i = 0; i < 20; i++) { g.fillStyle = i % 2 ? "#a88050" : "#b89262"; g.fillRect((i / 20) * w, 0, w / 20, h); g.fillStyle = "rgba(60,35,15,0.55)"; g.fillRect((i / 20) * w, 0, 2, h);
     for (let j = 0; j < 3; j++) g.fillRect((i / 20) * w, ((hash(i, j) + j) / 3) * h, w / 20, 2); }
 }, 2, 4);
-const sailTex = (emblem: boolean) => paint(512, 512, (g, w, h) => {
-  g.fillStyle = "#efe4c8"; g.fillRect(0, 0, w, h);
+const sailTex = (emblem: boolean, cloth = "#efe4c8", mark = "storm") => paint(512, 512, (g, w, h) => {
+  g.fillStyle = cloth; g.fillRect(0, 0, w, h);
   g.strokeStyle = "rgba(120,95,60,0.35)"; g.lineWidth = 3;
   for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo((i / 6) * w, 0); g.lineTo((i / 6) * w, h); g.stroke(); }
   g.fillStyle = "#e2d3b0"; g.fillRect(w * 0.12, h * 0.62, w * 0.18, h * 0.14); g.strokeRect(w * 0.12, h * 0.62, w * 0.18, h * 0.14); // patch
   g.fillStyle = "rgba(90,70,40,0.2)"; g.fillRect(0, h - 18, w, 18); g.fillRect(0, 0, w, 10);
-  if (emblem) { // our crew mark: a storm cloud with a lightning bolt in a ring
+  if (emblem && mark === "skull") { // a rival mark: a horned skull
+    g.fillStyle = "#e8e0d0"; g.beginPath(); g.ellipse(w / 2, h * 0.45, 90, 100, 0, 0, Math.PI * 2); g.fill(); g.fillRect(w / 2 - 55, h * 0.45 + 60, 110, 60);
+    g.fillStyle = "#1a1418"; g.beginPath(); g.ellipse(w / 2 - 38, h * 0.45, 26, 32, 0, 0, Math.PI * 2); g.ellipse(w / 2 + 38, h * 0.45, 26, 32, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#e8e0d0"; g.beginPath(); g.moveTo(w / 2 - 80, h * 0.4); g.lineTo(w / 2 - 150, h * 0.22); g.lineTo(w / 2 - 70, h * 0.32); g.fill(); g.beginPath(); g.moveTo(w / 2 + 80, h * 0.4); g.lineTo(w / 2 + 150, h * 0.22); g.lineTo(w / 2 + 70, h * 0.32); g.fill();
+  } else if (emblem) { // our crew mark: a storm cloud with a lightning bolt in a ring
     g.strokeStyle = "#2a2a3a"; g.lineWidth = 16; g.beginPath(); g.arc(w / 2, h * 0.45, 120, 0, Math.PI * 2); g.stroke();
     g.fillStyle = "#2a2a3a"; for (const [x, y, r] of [[-50, -20, 50], [10, -45, 60], [60, -15, 45], [0, 5, 55]]) { g.beginPath(); g.arc(w / 2 + x, h * 0.45 + y, r, 0, Math.PI * 2); g.fill(); }
     g.fillStyle = "#ffcf4d"; g.beginPath(); g.moveTo(w / 2 + 10, h * 0.45 + 20); g.lineTo(w / 2 - 30, h * 0.45 + 95); g.lineTo(w / 2 + 2, h * 0.45 + 90); g.lineTo(w / 2 - 20, h * 0.45 + 160); g.lineTo(w / 2 + 40, h * 0.45 + 70); g.lineTo(w / 2 + 8, h * 0.45 + 74); g.lineTo(w / 2 + 34, h * 0.45 + 20); g.fill();
@@ -94,9 +101,9 @@ const hull = () => {
   return new THREE.Mesh(geo, toon("#ffffff", planks(), { side: THREE.DoubleSide }));
 };
 const cyl = (r0: number, r1: number, h: number, mat: THREE.Material, seg = 10) => new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), mat);
-const sail = (w: number, h: number, emblem: boolean) => {
+const sail = (w: number, h: number, emblem: boolean, o: ShipOpts) => {
   const geo = new THREE.PlaneGeometry(w, h, 14, 14);
-  const m = new THREE.Mesh(geo, toon("#ffffff", sailTex(emblem), { side: THREE.DoubleSide }));
+  const m = new THREE.Mesh(geo, toon("#ffffff", sailTex(emblem, o.cloth, o.mark), { side: THREE.DoubleSide }));
   const base = (geo.attributes.position.array as Float32Array).slice();
   const update = (t: number, wind: number) => {
     const p = geo.attributes.position.array as Float32Array;
@@ -108,16 +115,18 @@ const sail = (w: number, h: number, emblem: boolean) => {
   };
   return { mesh: m, update };
 };
-const flag = () => {
+const flag = (mark = "storm") => {
   const geo = new THREE.PlaneGeometry(1.4, 0.9, 16, 6); geo.translate(0.7, 0, 0);
   const tex = paint(256, 160, (g, w, h) => { g.fillStyle = "#15151c"; g.fillRect(0, 0, w, h); g.fillStyle = "#ffcf4d";
+    if (mark === "skull") { g.fillStyle = "#e8e0d0"; g.beginPath(); g.arc(128, 70, 34, 0, Math.PI * 2); g.fill(); g.fillRect(108, 90, 40, 26); g.fillStyle = "#15151c"; g.beginPath(); g.arc(114, 68, 10, 0, Math.PI * 2); g.arc(142, 68, 10, 0, Math.PI * 2); g.fill(); return; }
     g.beginPath(); g.moveTo(140, 20); g.lineTo(100, 85); g.lineTo(128, 82); g.lineTo(108, 140); g.lineTo(165, 70); g.lineTo(136, 73); g.lineTo(160, 20); g.fill(); });
   const m = new THREE.Mesh(geo, new THREE.MeshToonMaterial({ map: tex, side: THREE.DoubleSide }));
   const base = (geo.attributes.position.array as Float32Array).slice();
   const update = (t: number) => { const p = geo.attributes.position.array as Float32Array; for (let i = 0; i < base.length / 3; i++) { const x = base[i * 3]; p[i * 3 + 2] = Math.sin(t * 9 - x * 4) * 0.12 * x; p[i * 3 + 1] = base[i * 3 + 1] - x * 0.05 * Math.sin(t * 7 - x * 3); } geo.attributes.position.needsUpdate = true; };
   return { mesh: m, update };
 };
-export const buildShip = () => {
+export type ShipOpts = { cloth?: string; mark?: "storm" | "skull" | "none"; hull?: string; lights?: boolean };
+export const buildShip = (o: ShipOpts = {}) => {
   const ship = new THREE.Group();
   const wood = toon("#5a3820"), dark = toon("#2a1a10"), brass = toon("#c9a04a"), iron = toon("#2a2c34");
   ship.add(hull());
@@ -158,7 +167,7 @@ export const buildShip = () => {
     const m = cyl(0.11, 0.16, h, wood, 12); m.position.set(0, DECK + h / 2, z); ship.add(m);
     for (const [y, w, sh] of [[0.42, sw, 0.36], [0.75, sw * 0.75, 0.26]] as [number, number, number][]) {
       const yard = cyl(0.06, 0.06, w + 0.4, wood, 8); yard.rotation.z = Math.PI / 2; yard.position.set(0, DECK + h * (y + sh), z + 0.12); ship.add(yard);
-      const s = sail(w, h * sh * 0.95, y < 0.5 && z > 0); s.mesh.position.set(0, DECK + h * (y + sh / 2), z + 0.16); ship.add(s.mesh); sails.push(s);
+      const s = sail(w, h * sh * 0.95, y < 0.5 && z > 0 && o.mark !== "none", o); s.mesh.position.set(0, DECK + h * (y + sh / 2), z + 0.16); ship.add(s.mesh); sails.push(s);
       for (const side of [-1, 1]) rig.push(side * w / 2, DECK + h * (y + sh), z + 0.12, side * halfW(z - 1.2), sheer(z - 1.2) + 0.5, z - 1.2);
     }
     const nest = cyl(0.42, 0.32, 0.4, wood, 14); nest.position.set(0, DECK + h * 0.72, z); ship.add(nest);
@@ -166,7 +175,7 @@ export const buildShip = () => {
     return DECK + h;
   };
   const top1 = mast(1.0, 8.5, 3.6); mast(-2.2, 7.2, 3.0);
-  const fl = flag(); fl.mesh.position.set(0, top1 + 0.35, 1.0); ship.add(fl.mesh);
+  const fl = flag(o.mark); fl.mesh.position.set(0, top1 + 0.35, 1.0); ship.add(fl.mesh);
   // bowsprit + jib
   const bs = cyl(0.06, 0.1, 3.4, wood, 8); bs.rotation.x = Math.PI / 2 - 0.35; bs.position.set(0, DECK + 0.9, L / 2 + 0.9); ship.add(bs);
   const jibG = new THREE.BufferGeometry(); jibG.setAttribute("position", new THREE.Float32BufferAttribute([0, DECK + 1.5, L / 2 + 2.4, 0, DECK + 7.0, 1.2, 0, DECK + 1.2, L / 2 - 0.6], 3)); jibG.setAttribute("uv", new THREE.Float32BufferAttribute([1, 0, 0, 1, 0, 0], 2)); jibG.computeVertexNormals();
@@ -175,11 +184,13 @@ export const buildShip = () => {
   const fh = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.7, 8), brass); fh.rotation.x = Math.PI / 2 + 0.4; fh.position.set(0, DECK + 0.25, L / 2 + 0.15); ship.add(fh);
   const lines = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(rig, 3)), new THREE.LineBasicMaterial({ color: "#1e140e" }));
   ship.add(noink(lines));
-  return { ship, update: (t: number) => { sails.forEach((s, i) => s.update(t + i, 0.9 + 0.1 * Math.sin(t * 2 + i))); fl.update(t); } };
+  if (o.hull) ship.children[0].traverse((m) => { const mm = (m as THREE.Mesh).material as THREE.MeshToonMaterial; if (mm && mm.color) mm.color.set(o.hull!); });
+  const setFlag = (mark: string) => { const nf = flag(mark); (fl.mesh.material as THREE.MeshToonMaterial).map = (nf.mesh.material as THREE.MeshToonMaterial).map; (fl.mesh.material as THREE.MeshToonMaterial).needsUpdate = true; };
+  return { ship, setFlag, sails, update: (t: number) => { sails.forEach((s, i) => s.update(t + i, 0.9 + 0.1 * Math.sin(t * 2 + i))); fl.update(t); } };
 };
 
 // ---------------------------------------------------------------- the sea monster: tapered animated tentacles + a head
-const tube = (seg: number, rad: number, r0: number, r1: number, mat: THREE.Material) => {
+export const tube = (seg: number, rad: number, r0: number, r1: number, mat: THREE.Material) => {
   const geo = new THREE.BufferGeometry(), n = (seg + 1) * (rad + 1);
   geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
   const uv: number[] = [], idx: number[] = [];
@@ -228,11 +239,11 @@ export const buildMonster = () => {
 };
 
 // ---------------------------------------------------------------- the whole shot
-const PIRATE: Outfit[] = [
+export const PIRATE: Outfit[] = [
   { jacket: "#7a2a2a", shirt: "#e8e0d0", pants: "#3a3046", boots: "#2a1a10", hat: "hair", hair: "#3a2a22", skin: SKINS[1] },
   { jacket: "#2f5a7a", pants: "#4a3a2a", boots: "#2a1a10", hat: "cap", cap: "#c0353a", skin: SKINS[3] },
 ];
-const drawBandana = (g: CanvasRenderingContext2D, cx: number, y: number, w: number, col: string) => {
+export const drawBandana = (g: CanvasRenderingContext2D, cx: number, y: number, w: number, col: string) => {
   const p = new Pen(g); p.ol = 5;
   p.poly([[cx - w / 2, y + 6], [cx - w / 2 + 20, y - 40], [cx + w / 2 - 20, y - 40], [cx + w / 2, y + 6]], col, 5);
   p.poly([[cx + w / 2 - 10, y - 4], [cx + w / 2 + 40, y + 30], [cx + w / 2 + 14, y + 40]], col, 4);

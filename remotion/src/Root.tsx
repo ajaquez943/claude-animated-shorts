@@ -5,6 +5,8 @@ import { FPS, TOTAL } from "./videos/no-pain/story";
 import { StopTime } from "./videos/stop-time/StopTime";
 import { TOTAL as ST_TOTAL } from "./videos/stop-time/story";
 import { PirateTest, PT_FPS, PT_H, PT_TOTAL, PT_W } from "./videos/pirate-test/PirateTest";
+import { Pirate } from "./videos/pirate/Pirate";
+import { TOTAL as PR_TOTAL } from "./videos/pirate/story";
 import { Ninja } from "./videos/ninja/Ninja";
 import { TOTAL as NJ_TOTAL } from "./videos/ninja/story";
 
@@ -14,5 +16,6 @@ export const Root: React.FC = () => (
     <Composition id="StopTime" component={StopTime} durationInFrames={ST_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Ninja" component={Ninja} durationInFrames={NJ_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="PirateTest" component={PirateTest} durationInFrames={PT_TOTAL} fps={PT_FPS} width={PT_W} height={PT_H} />
+    <Composition id="Pirate" component={Pirate} durationInFrames={PR_TOTAL} fps={FPS} width={1080} height={1920} />
   </>
 );

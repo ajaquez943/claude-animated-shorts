@@ -1,0 +1,790 @@
+[
+ {
+  "i": 0,
+  "text": "What would happen",
+  "start": 0.0,
+  "end": 1.08,
+  "words": [
+   {
+    "t": "What",
+    "hl": null
+   },
+   {
+    "t": "would",
+    "hl": null
+   },
+   {
+    "t": "happen",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "text": "if you were born in a",
+  "start": 1.08,
+  "end": 2.94,
+  "words": [
+   {
+    "t": "if",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "were",
+    "hl": null
+   },
+   {
+    "t": "born",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "text": "world of PIRATES?",
+  "start": 2.94,
+  "end": 4.42,
+  "words": [
+   {
+    "t": "world",
+    "hl": null
+   },
+   {
+    "t": "of",
+    "hl": null
+   },
+   {
+    "t": "PIRATES?",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "text": "You find a glowing pearl...",
+  "start": 4.72,
+  "end": 6.32,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "find",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "glowing",
+    "hl": null
+   },
+   {
+    "t": "pearl...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "text": "you touch it...",
+  "start": 6.32,
+  "end": 7.4,
+  "words": [
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "touch",
+    "hl": null
+   },
+   {
+    "t": "it...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "text": "and your body fills with storm power.",
+  "start": 7.4,
+  "end": 9.82,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "body",
+    "hl": null
+   },
+   {
+    "t": "fills",
+    "hl": null
+   },
+   {
+    "t": "with",
+    "hl": null
+   },
+   {
+    "t": "storm",
+    "hl": "power"
+   },
+   {
+    "t": "power.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "text": "You blast a tiny boat",
+  "start": 10.12,
+  "end": 11.72,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "blast",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "tiny",
+    "hl": null
+   },
+   {
+    "t": "boat",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "text": "across the ocean",
+  "start": 11.72,
+  "end": 12.8,
+  "words": [
+   {
+    "t": "across",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "ocean",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "text": "with your own wind.",
+  "start": 12.8,
+  "end": 14.14,
+  "words": [
+   {
+    "t": "with",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "own",
+    "hl": null
+   },
+   {
+    "t": "wind.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "text": "You beat a famous pirate captain...",
+  "start": 14.44,
+  "end": 16.3,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "beat",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "famous",
+    "hl": null
+   },
+   {
+    "t": "pirate",
+    "hl": null
+   },
+   {
+    "t": "captain...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "text": "and take his ship.",
+  "start": 16.3,
+  "end": 17.84,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "take",
+    "hl": null
+   },
+   {
+    "t": "his",
+    "hl": null
+   },
+   {
+    "t": "ship.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "text": "You build a crew:",
+  "start": 18.14,
+  "end": 19.48,
+  "words": [
+   {
+    "t": "You",
+    "hl": null
+   },
+   {
+    "t": "build",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "crew:",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "text": "a swordsman, a navigator...",
+  "start": 19.48,
+  "end": 20.82,
+  "words": [
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "swordsman,",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "navigator...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "text": "and a parrot who cooks.",
+  "start": 20.82,
+  "end": 22.42,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "parrot",
+    "hl": null
+   },
+   {
+    "t": "who",
+    "hl": null
+   },
+   {
+    "t": "cooks.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "text": "A sea monster attacks?",
+  "start": 22.72,
+  "end": 24.06,
+  "words": [
+   {
+    "t": "A",
+    "hl": null
+   },
+   {
+    "t": "sea",
+    "hl": null
+   },
+   {
+    "t": "monster",
+    "hl": null
+   },
+   {
+    "t": "attacks?",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "text": "One lightning punch.",
+  "start": 24.06,
+  "end": 25.44,
+  "words": [
+   {
+    "t": "One",
+    "hl": null
+   },
+   {
+    "t": "lightning",
+    "hl": "power"
+   },
+   {
+    "t": "punch.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "text": "Then you find a map...",
+  "start": 25.74,
+  "end": 27.34,
+  "words": [
+   {
+    "t": "Then",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "find",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "map...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "text": "to the biggest treasure in the world.",
+  "start": 27.34,
+  "end": 29.66,
+  "words": [
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "biggest",
+    "hl": null
+   },
+   {
+    "t": "treasure",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "world.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "text": "You're basically",
+  "start": 29.96,
+  "end": 30.78,
+  "words": [
+   {
+    "t": "You're",
+    "hl": null
+   },
+   {
+    "t": "basically",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "text": "KING of the seas.",
+  "start": 30.78,
+  "end": 32.52,
+  "words": [
+   {
+    "t": "KING",
+    "hl": "power"
+   },
+   {
+    "t": "of",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "seas.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "text": "Here's the catch.",
+  "start": 32.82,
+  "end": 34.4,
+  "words": [
+   {
+    "t": "Here's",
+    "hl": "alarm"
+   },
+   {
+    "t": "the",
+    "hl": "alarm"
+   },
+   {
+    "t": "catch.",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "text": "Every pirate wants that treasure...",
+  "start": 34.7,
+  "end": 36.3,
+  "words": [
+   {
+    "t": "Every",
+    "hl": null
+   },
+   {
+    "t": "pirate",
+    "hl": null
+   },
+   {
+    "t": "wants",
+    "hl": null
+   },
+   {
+    "t": "that",
+    "hl": null
+   },
+   {
+    "t": "treasure...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "text": "and now they know your face.",
+  "start": 36.3,
+  "end": 38.16,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "now",
+    "hl": null
+   },
+   {
+    "t": "they",
+    "hl": null
+   },
+   {
+    "t": "know",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "face.",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "text": "Your bounty:",
+  "start": 38.46,
+  "end": 39.28,
+  "words": [
+   {
+    "t": "Your",
+    "hl": null
+   },
+   {
+    "t": "bounty:",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "text": "500 MILLION coins.",
+  "start": 39.28,
+  "end": 40.66,
+  "words": [
+   {
+    "t": "500",
+    "hl": null
+   },
+   {
+    "t": "MILLION",
+    "hl": null
+   },
+   {
+    "t": "coins.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "text": "And your power has one weakness...",
+  "start": 40.96,
+  "end": 42.82,
+  "words": [
+   {
+    "t": "And",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "power",
+    "hl": null
+   },
+   {
+    "t": "has",
+    "hl": null
+   },
+   {
+    "t": "one",
+    "hl": null
+   },
+   {
+    "t": "weakness...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "text": "calm water drains it completely.",
+  "start": 42.82,
+  "end": 44.42,
+  "words": [
+   {
+    "t": "calm",
+    "hl": null
+   },
+   {
+    "t": "water",
+    "hl": null
+   },
+   {
+    "t": "drains",
+    "hl": null
+   },
+   {
+    "t": "it",
+    "hl": null
+   },
+   {
+    "t": "completely.",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "text": "One wrong step off the ship...",
+  "start": 44.72,
+  "end": 46.58,
+  "words": [
+   {
+    "t": "One",
+    "hl": null
+   },
+   {
+    "t": "wrong",
+    "hl": null
+   },
+   {
+    "t": "step",
+    "hl": null
+   },
+   {
+    "t": "off",
+    "hl": null
+   },
+   {
+    "t": "the",
+    "hl": null
+   },
+   {
+    "t": "ship...",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "text": "and you sink like a rock.",
+  "start": 46.58,
+  "end": 48.74,
+  "words": [
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "sink",
+    "hl": null
+   },
+   {
+    "t": "like",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "rock.",
+    "hl": "alarm"
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "text": "So... would you still",
+  "start": 49.04,
+  "end": 50.38,
+  "words": [
+   {
+    "t": "So...",
+    "hl": null
+   },
+   {
+    "t": "would",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "still",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "text": "set sail?",
+  "start": 50.38,
+  "end": 52.4,
+  "words": [
+   {
+    "t": "set",
+    "hl": null
+   },
+   {
+    "t": "sail?",
+    "hl": "power"
+   }
+  ]
+ }
+]
