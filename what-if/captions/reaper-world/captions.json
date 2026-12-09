@@ -1,0 +1,754 @@
+[
+ {
+  "i": 0,
+  "text": "It's 3 a.m. and there's",
+  "start": 0.0,
+  "end": 1.6,
+  "words": [
+   {
+    "t": "It's",
+    "hl": null
+   },
+   {
+    "t": "3",
+    "hl": null
+   },
+   {
+    "t": "a.m.",
+    "hl": null
+   },
+   {
+    "t": "and",
+    "hl": null
+   },
+   {
+    "t": "there's",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "text": "a ghost in your room.",
+  "start": 1.6,
+  "end": 3.4,
+  "words": [
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "ghost",
+    "hl": "power"
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "room.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "text": "Like, a real one.",
+  "start": 3.7,
+  "end": 5.04,
+  "words": [
+   {
+    "t": "Like,",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "real",
+    "hl": null
+   },
+   {
+    "t": "one.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "text": "Then a girl in a black robe",
+  "start": 5.34,
+  "end": 7.46,
+  "words": [
+   {
+    "t": "Then",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "girl",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "black",
+    "hl": null
+   },
+   {
+    "t": "robe",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "text": "kicks open your window.",
+  "start": 7.46,
+  "end": 8.8,
+  "words": [
+   {
+    "t": "kicks",
+    "hl": null
+   },
+   {
+    "t": "open",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "window.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "text": "\"You can see him?\"",
+  "start": 8.8,
+  "end": 10.44,
+  "words": [
+   {
+    "t": "\"You",
+    "hl": null
+   },
+   {
+    "t": "can",
+    "hl": null
+   },
+   {
+    "t": "see",
+    "hl": null
+   },
+   {
+    "t": "him?\"",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "text": "She hands you her sword.",
+  "start": 10.74,
+  "end": 12.34,
+  "words": [
+   {
+    "t": "She",
+    "hl": null
+   },
+   {
+    "t": "hands",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "her",
+    "hl": null
+   },
+   {
+    "t": "sword.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "text": "Now you're a reaper.",
+  "start": 12.34,
+  "end": 13.88,
+  "words": [
+   {
+    "t": "Now",
+    "hl": null
+   },
+   {
+    "t": "you're",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "reaper.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "text": "By day you're in school.",
+  "start": 14.18,
+  "end": 15.78,
+  "words": [
+   {
+    "t": "By",
+    "hl": null
+   },
+   {
+    "t": "day",
+    "hl": null
+   },
+   {
+    "t": "you're",
+    "hl": null
+   },
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "school.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "text": "At night you fight",
+  "start": 15.78,
+  "end": 17.12,
+  "words": [
+   {
+    "t": "At",
+    "hl": null
+   },
+   {
+    "t": "night",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "fight",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "text": "masked monsters.",
+  "start": 17.12,
+  "end": 17.94,
+  "words": [
+   {
+    "t": "masked",
+    "hl": null
+   },
+   {
+    "t": "monsters.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "text": "You're literally falling asleep",
+  "start": 18.24,
+  "end": 19.58,
+  "words": [
+   {
+    "t": "You're",
+    "hl": null
+   },
+   {
+    "t": "literally",
+    "hl": null
+   },
+   {
+    "t": "falling",
+    "hl": null
+   },
+   {
+    "t": "asleep",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "text": "in class every day.",
+  "start": 19.58,
+  "end": 20.92,
+  "words": [
+   {
+    "t": "in",
+    "hl": null
+   },
+   {
+    "t": "class",
+    "hl": null
+   },
+   {
+    "t": "every",
+    "hl": null
+   },
+   {
+    "t": "day.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "text": "Nobody knows.",
+  "start": 21.22,
+  "end": 22.04,
+  "words": [
+   {
+    "t": "Nobody",
+    "hl": null
+   },
+   {
+    "t": "knows.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "text": "Not even your little sister.",
+  "start": 22.04,
+  "end": 23.64,
+  "words": [
+   {
+    "t": "Not",
+    "hl": null
+   },
+   {
+    "t": "even",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "little",
+    "hl": null
+   },
+   {
+    "t": "sister.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "text": "She thinks you just",
+  "start": 23.64,
+  "end": 24.98,
+  "words": [
+   {
+    "t": "She",
+    "hl": null
+   },
+   {
+    "t": "thinks",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "just",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "text": "sleep a lot.",
+  "start": 24.98,
+  "end": 26.06,
+  "words": [
+   {
+    "t": "sleep",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "lot.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "text": "Then one night, a monster",
+  "start": 26.36,
+  "end": 27.96,
+  "words": [
+   {
+    "t": "Then",
+    "hl": null
+   },
+   {
+    "t": "one",
+    "hl": null
+   },
+   {
+    "t": "night,",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "monster",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "text": "shows up at your house.",
+  "start": 27.96,
+  "end": 29.56,
+  "words": [
+   {
+    "t": "shows",
+    "hl": null
+   },
+   {
+    "t": "up",
+    "hl": null
+   },
+   {
+    "t": "at",
+    "hl": null
+   },
+   {
+    "t": "your",
+    "hl": null
+   },
+   {
+    "t": "house.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "text": "In her room.",
+  "start": 29.56,
+  "end": 30.94,
+  "words": [
+   {
+    "t": "In",
+    "hl": null
+   },
+   {
+    "t": "her",
+    "hl": "power"
+   },
+   {
+    "t": "room.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "text": "Your sword turns black.",
+  "start": 31.24,
+  "end": 32.58,
+  "words": [
+   {
+    "t": "Your",
+    "hl": null
+   },
+   {
+    "t": "sword",
+    "hl": null
+   },
+   {
+    "t": "turns",
+    "hl": null
+   },
+   {
+    "t": "black.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "text": "Your eyes start glowing.",
+  "start": 32.58,
+  "end": 34.12,
+  "words": [
+   {
+    "t": "Your",
+    "hl": null
+   },
+   {
+    "t": "eyes",
+    "hl": null
+   },
+   {
+    "t": "start",
+    "hl": null
+   },
+   {
+    "t": "glowing.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "text": "One swing. It's gone.",
+  "start": 34.42,
+  "end": 35.96,
+  "words": [
+   {
+    "t": "One",
+    "hl": null
+   },
+   {
+    "t": "swing.",
+    "hl": null
+   },
+   {
+    "t": "It's",
+    "hl": null
+   },
+   {
+    "t": "gone.",
+    "hl": "power"
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "text": "She never even woke up.",
+  "start": 36.26,
+  "end": 37.86,
+  "words": [
+   {
+    "t": "She",
+    "hl": null
+   },
+   {
+    "t": "never",
+    "hl": null
+   },
+   {
+    "t": "even",
+    "hl": null
+   },
+   {
+    "t": "woke",
+    "hl": null
+   },
+   {
+    "t": "up.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "text": "Next morning she gives you",
+  "start": 38.16,
+  "end": 39.76,
+  "words": [
+   {
+    "t": "Next",
+    "hl": null
+   },
+   {
+    "t": "morning",
+    "hl": null
+   },
+   {
+    "t": "she",
+    "hl": null
+   },
+   {
+    "t": "gives",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "text": "a drawing. It's you,",
+  "start": 39.76,
+  "end": 41.1,
+  "words": [
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "drawing.",
+    "hl": null
+   },
+   {
+    "t": "It's",
+    "hl": null
+   },
+   {
+    "t": "you,",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "text": "with a sword.",
+  "start": 41.1,
+  "end": 42.18,
+  "words": [
+   {
+    "t": "with",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "sword.",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "text": "\"I had a dream you saved me.\"",
+  "start": 42.18,
+  "end": 44.7,
+  "words": [
+   {
+    "t": "\"I",
+    "hl": null
+   },
+   {
+    "t": "had",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "dream",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "saved",
+    "hl": null
+   },
+   {
+    "t": "me.\"",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "text": "So, would you want",
+  "start": 45.0,
+  "end": 46.34,
+  "words": [
+   {
+    "t": "So,",
+    "hl": null
+   },
+   {
+    "t": "would",
+    "hl": null
+   },
+   {
+    "t": "you",
+    "hl": null
+   },
+   {
+    "t": "want",
+    "hl": null
+   }
+  ]
+ },
+ {
+  "i": 29,
+  "text": "to be a reaper?",
+  "start": 46.34,
+  "end": 48.28,
+  "words": [
+   {
+    "t": "to",
+    "hl": null
+   },
+   {
+    "t": "be",
+    "hl": null
+   },
+   {
+    "t": "a",
+    "hl": null
+   },
+   {
+    "t": "reaper?",
+    "hl": "power"
+   }
+  ]
+ }
+]
