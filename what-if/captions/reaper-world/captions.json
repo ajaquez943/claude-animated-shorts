@@ -145,14 +145,10 @@
  },
  {
   "i": 5,
-  "text": "just jumps through your window.",
+  "text": "jumps through your window like,",
   "start": 9.06,
   "end": 10.66,
   "words": [
-   {
-    "t": "just",
-    "hl": null
-   },
    {
     "t": "jumps",
     "hl": null
@@ -166,23 +162,7 @@
     "hl": null
    },
    {
-    "t": "window.",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 6,
-  "text": "And she's like,",
-  "start": 10.66,
-  "end": 11.74,
-  "words": [
-   {
-    "t": "And",
-    "hl": null
-   },
-   {
-    "t": "she's",
+    "t": "window",
     "hl": null
    },
    {
@@ -192,10 +172,10 @@
   ]
  },
  {
-  "i": 7,
+  "i": 6,
   "text": "\"Wait, you can see him?\"",
-  "start": 11.74,
-  "end": 13.64,
+  "start": 10.66,
+  "end": 12.56,
   "words": [
    {
     "t": "\"Wait,",
@@ -220,10 +200,10 @@
   ]
  },
  {
-  "i": 8,
+  "i": 7,
   "text": "She gives you her sword,",
-  "start": 13.94,
-  "end": 15.54,
+  "start": 12.86,
+  "end": 14.46,
   "words": [
    {
     "t": "She",
@@ -248,10 +228,10 @@
   ]
  },
  {
-  "i": 9,
+  "i": 8,
   "text": "and now you're a reaper.",
-  "start": 15.54,
-  "end": 17.34,
+  "start": 14.46,
+  "end": 16.26,
   "words": [
    {
     "t": "and",
@@ -276,10 +256,10 @@
   ]
  },
  {
-  "i": 10,
+  "i": 9,
   "text": "So you got to go to school all day",
-  "start": 17.64,
-  "end": 20.28,
+  "start": 16.56,
+  "end": 19.2,
   "words": [
    {
     "t": "So",
@@ -320,10 +300,10 @@
   ]
  },
  {
-  "i": 11,
+  "i": 10,
   "text": "and fight monsters all night.",
-  "start": 20.28,
-  "end": 21.88,
+  "start": 19.2,
+  "end": 20.8,
   "words": [
    {
     "t": "and",
@@ -348,10 +328,10 @@
   ]
  },
  {
-  "i": 12,
-  "text": "You're literally falling asleep",
-  "start": 22.18,
-  "end": 23.52,
+  "i": 11,
+  "text": "You're literally",
+  "start": 21.1,
+  "end": 21.92,
   "words": [
    {
     "t": "You're",
@@ -360,7 +340,15 @@
    {
     "t": "literally",
     "hl": null
-   },
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "text": "falling asleep in class.",
+  "start": 21.92,
+  "end": 23.26,
+  "words": [
    {
     "t": "falling",
     "hl": null
@@ -368,38 +356,22 @@
    {
     "t": "asleep",
     "hl": null
-   }
-  ]
- },
- {
-  "i": 13,
-  "text": "in class every day.",
-  "start": 23.52,
-  "end": 24.86,
-  "words": [
+   },
    {
     "t": "in",
     "hl": null
    },
    {
-    "t": "class",
-    "hl": null
-   },
-   {
-    "t": "every",
-    "hl": null
-   },
-   {
-    "t": "day.",
+    "t": "class.",
     "hl": null
    }
   ]
  },
  {
-  "i": 14,
+  "i": 13,
   "text": "Nobody knows.",
-  "start": 25.16,
-  "end": 25.98,
+  "start": 23.56,
+  "end": 24.38,
   "words": [
    {
     "t": "Nobody",
@@ -412,10 +384,10 @@
   ]
  },
  {
-  "i": 15,
+  "i": 14,
   "text": "Not even your little sister.",
-  "start": 25.98,
-  "end": 27.58,
+  "start": 24.38,
+  "end": 25.98,
   "words": [
    {
     "t": "Not",
@@ -440,10 +412,10 @@
   ]
  },
  {
-  "i": 16,
+  "i": 15,
   "text": "She just thinks you're lazy.",
-  "start": 27.58,
-  "end": 29.18,
+  "start": 25.98,
+  "end": 27.58,
   "words": [
    {
     "t": "She",
@@ -468,10 +440,10 @@
   ]
  },
  {
-  "i": 17,
+  "i": 16,
   "text": "Then one night a monster",
-  "start": 29.48,
-  "end": 31.08,
+  "start": 27.88,
+  "end": 29.48,
   "words": [
    {
     "t": "Then",
@@ -496,10 +468,10 @@
   ]
  },
  {
-  "i": 18,
+  "i": 17,
   "text": "shows up at your house.",
-  "start": 31.08,
-  "end": 32.68,
+  "start": 29.48,
+  "end": 31.08,
   "words": [
    {
     "t": "shows",
@@ -524,10 +496,10 @@
   ]
  },
  {
-  "i": 19,
+  "i": 18,
   "text": "Like, in her room.",
-  "start": 32.68,
-  "end": 34.32,
+  "start": 31.08,
+  "end": 32.72,
   "words": [
    {
     "t": "Like,",
@@ -548,10 +520,10 @@
   ]
  },
  {
-  "i": 20,
+  "i": 19,
   "text": "And you just kind of lose it.",
-  "start": 34.62,
-  "end": 36.74,
+  "start": 33.02,
+  "end": 35.14,
   "words": [
    {
     "t": "And",
@@ -584,10 +556,10 @@
   ]
  },
  {
-  "i": 21,
+  "i": 20,
   "text": "Your sword turns black.",
-  "start": 36.74,
-  "end": 38.08,
+  "start": 35.14,
+  "end": 36.48,
   "words": [
    {
     "t": "Your",
@@ -608,10 +580,10 @@
   ]
  },
  {
-  "i": 22,
+  "i": 21,
   "text": "Your eyes start glowing.",
-  "start": 38.08,
-  "end": 39.62,
+  "start": 36.48,
+  "end": 38.02,
   "words": [
    {
     "t": "Your",
@@ -632,10 +604,10 @@
   ]
  },
  {
-  "i": 23,
+  "i": 22,
   "text": "One hit. It's gone.",
-  "start": 39.92,
-  "end": 41.46,
+  "start": 38.32,
+  "end": 39.86,
   "words": [
    {
     "t": "One",
@@ -656,10 +628,10 @@
   ]
  },
  {
-  "i": 24,
+  "i": 23,
   "text": "And she didn't even wake up.",
-  "start": 41.76,
-  "end": 43.62,
+  "start": 40.16,
+  "end": 42.02,
   "words": [
    {
     "t": "And",
@@ -688,31 +660,19 @@
   ]
  },
  {
-  "i": 25,
-  "text": "The next morning",
-  "start": 43.92,
-  "end": 45.0,
+  "i": 24,
+  "text": "Next morning she gives you",
+  "start": 42.32,
+  "end": 43.92,
   "words": [
    {
-    "t": "The",
-    "hl": null
-   },
-   {
-    "t": "next",
+    "t": "Next",
     "hl": null
    },
    {
     "t": "morning",
     "hl": null
-   }
-  ]
- },
- {
-  "i": 26,
-  "text": "she gives you a drawing.",
-  "start": 45.0,
-  "end": 46.6,
-  "words": [
+   },
    {
     "t": "she",
     "hl": null
@@ -724,29 +684,29 @@
    {
     "t": "you",
     "hl": null
-   },
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "text": "a drawing of you with a sword.",
+  "start": 43.92,
+  "end": 46.04,
+  "words": [
    {
     "t": "a",
     "hl": null
    },
    {
-    "t": "drawing.",
-    "hl": null
-   }
-  ]
- },
- {
-  "i": 27,
-  "text": "It's you, with a sword.",
-  "start": 46.6,
-  "end": 48.2,
-  "words": [
-   {
-    "t": "It's",
+    "t": "drawing",
     "hl": null
    },
    {
-    "t": "you,",
+    "t": "of",
+    "hl": null
+   },
+   {
+    "t": "you",
     "hl": null
    },
    {
@@ -764,10 +724,10 @@
   ]
  },
  {
-  "i": 28,
+  "i": 26,
   "text": "She's like, \"I had a dream",
-  "start": 48.2,
-  "end": 50.06,
+  "start": 46.04,
+  "end": 47.9,
   "words": [
    {
     "t": "She's",
@@ -796,10 +756,10 @@
   ]
  },
  {
-  "i": 29,
+  "i": 27,
   "text": "you saved me.\"",
-  "start": 50.06,
-  "end": 51.54,
+  "start": 47.9,
+  "end": 49.38,
   "words": [
    {
     "t": "you",
@@ -816,10 +776,10 @@
   ]
  },
  {
-  "i": 30,
+  "i": 28,
   "text": "So, would you want",
-  "start": 51.84,
-  "end": 53.18,
+  "start": 49.68,
+  "end": 51.02,
   "words": [
    {
     "t": "So,",
@@ -840,10 +800,10 @@
   ]
  },
  {
-  "i": 31,
+  "i": 29,
   "text": "to be a reaper?",
-  "start": 53.18,
-  "end": 55.12,
+  "start": 51.02,
+  "end": 52.96,
   "words": [
    {
     "t": "to",

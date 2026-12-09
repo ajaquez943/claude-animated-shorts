@@ -10,8 +10,7 @@ a *ghost* in your room. {hold=0.2}
 Like, a real one.
 ---
 Then this girl in a black robe
-just jumps through your window.
-And she's like,
+jumps through your window like,
 *"Wait, you can see him?"* {hold=0.3}
 ---
 She gives you her sword,
@@ -20,8 +19,8 @@ and now you're a *reaper.* {hold=0.2}
 So you got to go to school all day
 and fight *monsters* all night.
 ---
-You're literally falling asleep
-in class every day.
+You're literally
+falling asleep in class.
 ---
 Nobody knows.
 Not even your little sister.
@@ -39,9 +38,8 @@ One hit. It's *gone.* {hold=0.2}
 ---
 And she didn't even wake up.
 ---
-The next morning
-she gives you a drawing.
-It's you, with a sword.
+Next morning she gives you
+a drawing of you with a sword.
 She's like, *"I had a dream
 you saved me."* {hold=0.4}
 ---
