@@ -1,119 +1,127 @@
 1
-00:00:00,000 --> 00:00:01,600
-It's 3 a.m. and there's
+00:00:00,000 --> 00:00:02,120
+You randomly wake up at 3 a.m.
 
 2
-00:00:01,600 --> 00:00:03,400
-a ghost in your room.
+00:00:02,120 --> 00:00:03,200
+and there's literally
 
 3
-00:00:03,700 --> 00:00:05,040
-Like, a real one.
+00:00:03,200 --> 00:00:05,000
+a ghost in your room.
 
 4
-00:00:05,340 --> 00:00:07,460
-Then a girl in a black robe
+00:00:05,300 --> 00:00:06,640
+Like, a real one.
 
 5
-00:00:07,460 --> 00:00:08,800
-kicks open your window.
+00:00:06,940 --> 00:00:09,060
+Then this girl in a black robe
 
 6
-00:00:08,800 --> 00:00:10,440
-"You can see him?"
+00:00:09,060 --> 00:00:10,660
+just jumps through your window.
 
 7
-00:00:10,740 --> 00:00:12,340
-She hands you her sword.
+00:00:10,660 --> 00:00:11,740
+And she's like,
 
 8
-00:00:12,340 --> 00:00:13,880
-Now you're a reaper.
+00:00:11,740 --> 00:00:13,640
+"Wait, you can see him?"
 
 9
-00:00:14,180 --> 00:00:15,780
-By day you're in school.
+00:00:13,940 --> 00:00:15,540
+She gives you her sword,
 
 10
-00:00:15,780 --> 00:00:17,120
-At night you fight
+00:00:15,540 --> 00:00:17,340
+and now you're a reaper.
 
 11
-00:00:17,120 --> 00:00:17,940
-masked monsters.
+00:00:17,640 --> 00:00:20,280
+So you got to go to school all day
 
 12
-00:00:18,240 --> 00:00:19,580
-You're literally falling asleep
+00:00:20,280 --> 00:00:21,880
+and fight monsters all night.
 
 13
-00:00:19,580 --> 00:00:20,920
-in class every day.
+00:00:22,180 --> 00:00:23,520
+You're literally falling asleep
 
 14
-00:00:21,220 --> 00:00:22,040
-Nobody knows.
+00:00:23,520 --> 00:00:24,860
+in class every day.
 
 15
-00:00:22,040 --> 00:00:23,640
-Not even your little sister.
+00:00:25,160 --> 00:00:25,980
+Nobody knows.
 
 16
-00:00:23,640 --> 00:00:24,980
-She thinks you just
+00:00:25,980 --> 00:00:27,580
+Not even your little sister.
 
 17
-00:00:24,980 --> 00:00:26,060
-sleep a lot.
+00:00:27,580 --> 00:00:29,180
+She just thinks you're lazy.
 
 18
-00:00:26,360 --> 00:00:27,960
-Then one night, a monster
+00:00:29,480 --> 00:00:31,080
+Then one night a monster
 
 19
-00:00:27,960 --> 00:00:29,560
+00:00:31,080 --> 00:00:32,680
 shows up at your house.
 
 20
-00:00:29,560 --> 00:00:30,940
-In her room.
+00:00:32,680 --> 00:00:34,320
+Like, in her room.
 
 21
-00:00:31,240 --> 00:00:32,580
-Your sword turns black.
+00:00:34,620 --> 00:00:36,740
+And you just kind of lose it.
 
 22
-00:00:32,580 --> 00:00:34,120
-Your eyes start glowing.
+00:00:36,740 --> 00:00:38,080
+Your sword turns black.
 
 23
-00:00:34,420 --> 00:00:35,960
-One swing. It's gone.
+00:00:38,080 --> 00:00:39,620
+Your eyes start glowing.
 
 24
-00:00:36,260 --> 00:00:37,860
-She never even woke up.
+00:00:39,920 --> 00:00:41,460
+One hit. It's gone.
 
 25
-00:00:38,160 --> 00:00:39,760
-Next morning she gives you
+00:00:41,760 --> 00:00:43,620
+And she didn't even wake up.
 
 26
-00:00:39,760 --> 00:00:41,100
-a drawing. It's you,
+00:00:43,920 --> 00:00:45,000
+The next morning
 
 27
-00:00:41,100 --> 00:00:42,180
-with a sword.
+00:00:45,000 --> 00:00:46,600
+she gives you a drawing.
 
 28
-00:00:42,180 --> 00:00:44,700
-"I had a dream you saved me."
+00:00:46,600 --> 00:00:48,200
+It's you, with a sword.
 
 29
-00:00:45,000 --> 00:00:46,340
-So, would you want
+00:00:48,200 --> 00:00:50,060
+She's like, "I had a dream
 
 30
-00:00:46,340 --> 00:00:48,280
+00:00:50,060 --> 00:00:51,540
+you saved me."
+
+31
+00:00:51,840 --> 00:00:53,180
+So, would you want
+
+32
+00:00:53,180 --> 00:00:55,120
 to be a reaper?
