@@ -4,8 +4,8 @@ All original: no names, characters or designs from any existing series. Heart of
 
 ## Captions
 You randomly wake up at 3 a.m.
-and there's literally
-a *ghost* in your room. {hold=0.2}
+and there's a *ghost*
+in your room. {hold=0.2}
 ---
 Like, a real one.
 ---
@@ -16,11 +16,9 @@ jumps through your window like,
 She gives you her sword,
 and now you're a *reaper.* {hold=0.2}
 ---
-So you got to go to school all day
-and fight *monsters* all night.
----
-You're literally
-falling asleep in class.
+So now you fight *monsters* all night
+and you're literally
+asleep in class all day.
 ---
 Nobody knows.
 Not even your little sister.
