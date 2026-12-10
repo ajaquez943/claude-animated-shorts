@@ -145,7 +145,13 @@ export const aptSet = (mode: AptMode, T0: number, E1: number, T1: number): Set2 
   const me = charCard(), ak = charCard();
   root.add(me.mesh, ak.mesh);
   const note = new Card(0.36, { dw: 600, dh: 600, ax: 300, ay: 300, res: 1.0 }); note.mesh.rotation.y = -Math.PI / 2; note.mesh.position.set(2.62, 1.45, -1.05); root.add(note.mesh);
-  const big = new Card(1.0, { dw: 600, dh: 600, ax: 300, ay: 300, res: 1.4 }); big.mesh.position.set(0, 30, 40); root.add(big.mesh);
+  const big = new Card(0.9, { dw: 600, dh: 1000, ax: 300, ay: 500, res: 1.3 }); big.mesh.position.set(0, 30, 40); root.add(big.mesh);
+  const door = (g: CanvasRenderingContext2D, pts: number, dont: number) => {
+    const gr = g.createLinearGradient(0, 0, 600, 0); gr.addColorStop(0, "#dfe8ee"); gr.addColorStop(0.5, "#f4f8fa"); gr.addColorStop(1, "#d6e0e8"); g.fillStyle = gr; g.fillRect(0, 0, 600, 1000);
+    g.fillStyle = "#9aa8b4"; g.fillRect(540, 640, 26, 300);
+    [["#6ac0ff", 80, 880], ["#ffd04a", 200, 930], ["#7ae08a", 430, 900]].forEach(([c, x, y]) => { g.fillStyle = c as string; g.beginPath(); g.arc(x as number, y as number, 26, 0, Math.PI * 2); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); });
+    g.save(); g.translate(45, 70); g.rotate(-0.03); g.scale(0.85, 0.85); g.shadowColor = "rgba(0,0,0,0.25)"; g.shadowBlur = 30; g.shadowOffsetY = 12; drawNote(g, pts, dont); g.restore();
+  };
   const fxA = fx(root, 2.4), fxH = fx(root, 0.6);
   if (gold) lights(root, "#ffa860", 2.2, "#ffc8a0", "#6a3a3a", 1.0, [-5, 3, 3]); else lights(root, "#fff4e0", 2.0, "#ffffff", "#c0a080", 1.25, [-3, 6, 4]);
   const ptsAt = (T: number) => (mode === "note" ? 12 : mode === "final" ? Math.min(100, 60 + 40 * ramp(T, T0, E1 - 0.4)) : 0);
@@ -181,10 +187,9 @@ export const aptSet = (mode: AptMode, T0: number, E1: number, T1: number): Set2 
         if (mode === "note") { ak.mesh.position.set(2.05, 0, -0.45); me.mesh.position.set(0.9, 0, 0.6); drawChar(me, T, ME, { mode: "stand", expr: "neutral", look: 0.6 }, 0, "me"); drawChar(ak, T, AKARI_HOME, { mode: "stand", expr: "grin", look: 0.8, prop: ["hold", () => undefined, 0.75] }, 0, "ak"); }
         else drawChar(me, T, ME, { mode: "stand", expr: T > E1 ? "shock" : "neutral", look: 0.8 }, T > E1 ? 0.8 : 0, "me");
         if (insert) {
-          big.mesh.visible = true; big.draw(`${Math.round(ptsAt(T))}|${dont.toFixed(2)}`, (g) => drawNote(g, ptsAt(T), dont));
+          big.mesh.visible = true; big.draw(`${Math.round(ptsAt(T))}|${dont.toFixed(2)}`, (g) => door(g, ptsAt(T), dont));
           const k = ease(ramp(T, mode === "note" ? E1 : E1 - 1.4, T1));
-          c = { pos: [0, 30, 41.3 - k * 0.12], look: [0, 30, 40], fov: 40, focus: 1.6, cInf: 0 };
-          big.mesh.rotation.z = -0.04;
+          c = { pos: [0, 30, 41.95 - k * 0.15], look: [0, 30, 40], fov: 40, focus: 1.9, cInf: 0 };
           if (mode === "final") (c as CamM).pink = 0.35 * dont * (0.6 + 0.4 * Math.sin(T * 8));
         } else c = camLerp({ pos: [0.6, 1.45, 3.6], look: [2.0, 1.15, -0.8], fov: 46, focus: 3.4, cInf: 5 }, { pos: [1.0, 1.45, 2.8], look: [2.2, 1.2, -0.8], fov: 46, focus: 2.6, cInf: 6 }, ease(ramp(T, T0, mode === "note" ? E1 : E1 - 1.4)));
       } else {
@@ -230,7 +235,7 @@ export const rainSet = (T0: number, GRAB: number, T1: number): Set2 => {
   const me = charCard(), ak = charCard(); root.add(me.mesh, ak.mesh);
   const umb = umbrella("#ff8ab0"); root.add(umb);
   const fxA = fx(root, 2.6), fxH = fx(root, 1.0);
-  const big = new Card(1.0, { dw: 600, dh: 600, ax: 300, ay: 300, res: 1.4 }); big.mesh.position.set(0, 30, 40); root.add(big.mesh);
+  const big = new Card(0.9, { dw: 600, dh: 1000, ax: 300, ay: 500, res: 1.3 }); big.mesh.position.set(0, 30, 40); root.add(big.mesh);
   lights(root, "#a8b0ff", 1.0, "#6a6aa0", "#1a1a2a", 1.0, [-3, 6, 4]);
   return {
     root, light: "golden", bg: "#2a2a5a", fog: new THREE.Fog("#5a5080", 12, 48),
@@ -252,14 +257,15 @@ export const rainSet = (T0: number, GRAB: number, T1: number): Set2 => {
         // close-up insert: her hand finds yours, rain behind, sparkles
         big.mesh.visible = true;
         big.draw(`${fq(T)}`, (g) => {
-          const gr = g.createLinearGradient(0, 0, 0, 600); gr.addColorStop(0, "#3a2a6a"); gr.addColorStop(1, "#8a5a9a"); g.fillStyle = gr; g.fillRect(0, 0, 600, 600);
-          g.strokeStyle = "rgba(220,230,255,0.45)"; g.lineWidth = 3; for (let i = 0; i < 40; i++) { const ph = ((T * 1.4 + hash(i, 1)) % 1); const x = hash(i, 2) * 600, y = ph * 700 - 80; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y + 50); g.stroke(); }
+          const gr = g.createLinearGradient(0, 0, 0, 1000); gr.addColorStop(0, "#2a2060"); gr.addColorStop(1, "#8a5a9a"); g.fillStyle = gr; g.fillRect(0, 0, 600, 1000);
+          g.strokeStyle = "rgba(220,230,255,0.45)"; g.lineWidth = 3; for (let i = 0; i < 60; i++) { const ph = ((T * 1.4 + hash(i, 1)) % 1); const x = hash(i, 2) * 600, y = ph * 1100 - 80; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 6, y + 50); g.stroke(); }
+          g.translate(0, 120);
           const glo = g.createRadialGradient(300, 300, 0, 300, 300, 260); glo.addColorStop(0, `rgba(255,140,190,${0.55 * ramp(T, GRAB + 0.3, GRAB + 0.8)})`); glo.addColorStop(1, "rgba(255,140,190,0)"); g.fillStyle = glo; g.fillRect(0, 0, 600, 600);
-          g.save(); g.translate(300, 310); g.scale(1.6, 1.6); g.translate(-300, -300); hands(g, SKINS[0], SKINS[1], ease(ramp(T, GRAB, GRAB + 0.5))); g.restore();
+          g.save(); g.translate(300, 310); g.scale(1.15, 1.15); g.translate(-300, -300); hands(g, SKINS[0], SKINS[1], ease(ramp(T, GRAB, GRAB + 0.5))); g.restore();
           sparkles(g, T, ramp(T, GRAB + 0.3, GRAB + 0.7), 14, 300, 300, 260, 240);
         });
         const k = ease(ramp(T, GRAB, GRAB + 1.4));
-        c = { pos: [0, 30, 41.3 - k * 0.12], look: [0, 30, 40], fov: 40, focus: 1.6, cInf: 0 };
+        c = { pos: [0, 30, 41.95 - k * 0.15], look: [0, 30, 40], fov: 40, focus: 1.9, cInf: 0 };
         (c as CamM).pink = 0.25 * beat(T, GRAB + 0.2);
       } else {
         fxA.mesh.position.set(0, 1.4, z + 0.2); fxA.draw(`${fq(T)}`, (g) => { sparkles(g, T, 1, 16, 300, 240, 280, 240); heart(g, 300, 120 - 20 * Math.sin(T * 3), 60 * (1 + 0.15 * beat(T, GRAB + 1.4))); });
