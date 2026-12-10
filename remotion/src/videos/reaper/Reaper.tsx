@@ -11,7 +11,7 @@ import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "
 import { InkPass, NOINK, noInkFallback } from "../no-pain/ink";
 import { LensBlur } from "../no-pain/lensblur";
 import { GradeEffect, GRADES } from "../no-pain/grade";
-import { CAPTIONS, FADE_AT, FPS, SHOTS, Shot, shotAt } from "./story";
+import { CAPTIONS, FADE_AT, FPS, SHOTS, Shot, sceneTime, shotAt } from "./story";
 import { captionAt, drawCaption } from "../no-pain/captions";
 import { DAY_SEA, LOOK, STORM } from "../pirate-test/scene";
 import { Cam2 } from "../pirate/sets";
@@ -55,7 +55,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
       {on.grade ? <primitive object={fx.grade} dispose={null} /> : <></>}
     </EffectComposer>
   ), [fx, on]);
-  const T = f / FPS;
+  const T = sceneTime(f / FPS);
   const c = set.update(T - shot.start, T);
   const cam = camera as THREE.PerspectiveCamera;
   cam.layers.enable(NOINK);
@@ -111,7 +111,7 @@ const FlashLayer: React.FC = () => {
 
 export const Reaper: React.FC = () => {
   const f = useCurrentFrame();
-  const shot = shotAt(f / FPS);
+  const shot = shotAt(sceneTime(f / FPS));
   const on = toggles();
   return (
     <AbsoluteFill style={{ background: "#000" }}>

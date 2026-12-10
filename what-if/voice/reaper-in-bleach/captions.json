@@ -1,0 +1,1094 @@
+[
+{
+"i": 0,
+"text": "What if you randomly",
+"start": 0.0,
+"end": 0.84,
+"words": [
+{
+"t": "What",
+"hl": null
+},
+{
+"t": "if",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "randomly",
+"hl": null
+}
+]
+},
+{
+"i": 1,
+"text": "became the reaper in Bleach?",
+"start": 0.84,
+"end": 2.6,
+"words": [
+{
+"t": "became",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "reaper",
+"hl": "power"
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "Bleach?",
+"hl": "power"
+}
+]
+},
+{
+"i": 2,
+"text": "Your friend Rukia",
+"start": 2.7,
+"end": 3.37,
+"words": [
+{
+"t": "Your",
+"hl": null
+},
+{
+"t": "friend",
+"hl": null
+},
+{
+"t": "Rukia",
+"hl": "power"
+}
+]
+},
+{
+"i": 3,
+"text": "gave you her powers.",
+"start": 3.37,
+"end": 4.43,
+"words": [
+{
+"t": "gave",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "her",
+"hl": null
+},
+{
+"t": "powers.",
+"hl": null
+}
+]
+},
+{
+"i": 4,
+"text": "Now she's locked up,",
+"start": 4.43,
+"end": 5.33,
+"words": [
+{
+"t": "Now",
+"hl": null
+},
+{
+"t": "she's",
+"hl": null
+},
+{
+"t": "locked",
+"hl": null
+},
+{
+"t": "up,",
+"hl": null
+}
+]
+},
+{
+"i": 5,
+"text": "and they're literally",
+"start": 5.33,
+"end": 5.87,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "they're",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+}
+]
+},
+{
+"i": 6,
+"text": "gonna execute her.",
+"start": 5.87,
+"end": 7.12,
+"words": [
+{
+"t": "gonna",
+"hl": null
+},
+{
+"t": "execute",
+"hl": "alarm"
+},
+{
+"t": "her.",
+"hl": null
+}
+]
+},
+{
+"i": 7,
+"text": "“Don't come for me, idiot.”",
+"start": 7.14,
+"end": 8.48,
+"words": [
+{
+"t": "“Don't",
+"hl": "power"
+},
+{
+"t": "come",
+"hl": "power"
+},
+{
+"t": "for",
+"hl": "power"
+},
+{
+"t": "me,",
+"hl": "power"
+},
+{
+"t": "idiot.”",
+"hl": "power"
+}
+]
+},
+{
+"i": 8,
+"text": "So you go to",
+"start": 8.68,
+"end": 9.08,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "go",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+}
+]
+},
+{
+"i": 9,
+"text": "the Soul Society anyway.",
+"start": 9.08,
+"end": 10.51,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "Soul",
+"hl": "power"
+},
+{
+"t": "Society",
+"hl": null
+},
+{
+"t": "anyway.",
+"hl": null
+}
+]
+},
+{
+"i": 10,
+"text": "And Gin just blocks the gate.",
+"start": 10.51,
+"end": 12.02,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "Gin",
+"hl": "alarm"
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "blocks",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "gate.",
+"hl": null
+}
+]
+},
+{
+"i": 11,
+"text": "“Sorry. Nobody gets in.”",
+"start": 12.04,
+"end": 14.02,
+"words": [
+{
+"t": "“Sorry.",
+"hl": "power"
+},
+{
+"t": "Nobody",
+"hl": "power"
+},
+{
+"t": "gets",
+"hl": "power"
+},
+{
+"t": "in.”",
+"hl": "power"
+}
+]
+},
+{
+"i": 12,
+"text": "So Kukaku and Ganju",
+"start": 14.22,
+"end": 15.61,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "Kukaku",
+"hl": null
+},
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "Ganju",
+"hl": null
+}
+]
+},
+{
+"i": 13,
+"text": "literally load you",
+"start": 15.61,
+"end": 16.43,
+"words": [
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "load",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+}
+]
+},
+{
+"i": 14,
+"text": "into a cannon.",
+"start": 16.43,
+"end": 17.27,
+"words": [
+{
+"t": "into",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "cannon.",
+"hl": "power"
+}
+]
+},
+{
+"i": 15,
+"text": "“Fire!”",
+"start": 17.29,
+"end": 18.99,
+"words": [
+{
+"t": "“Fire!”",
+"hl": "power"
+}
+]
+},
+{
+"i": 16,
+"text": "And everybody gets split up.",
+"start": 19.09,
+"end": 20.39,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "everybody",
+"hl": null
+},
+{
+"t": "gets",
+"hl": null
+},
+{
+"t": "split",
+"hl": null
+},
+{
+"t": "up.",
+"hl": null
+}
+]
+},
+{
+"i": 17,
+"text": "You got to fight reaper",
+"start": 20.59,
+"end": 21.53,
+"words": [
+{
+"t": "You",
+"hl": null
+},
+{
+"t": "got",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "fight",
+"hl": null
+},
+{
+"t": "reaper",
+"hl": "power"
+}
+]
+},
+{
+"i": 18,
+"text": "after reaper after reaper.",
+"start": 21.53,
+"end": 23.07,
+"words": [
+{
+"t": "after",
+"hl": null
+},
+{
+"t": "reaper",
+"hl": "power"
+},
+{
+"t": "after",
+"hl": null
+},
+{
+"t": "reaper.",
+"hl": null
+}
+]
+},
+{
+"i": 19,
+"text": "Then Kenpachi shows up.",
+"start": 23.27,
+"end": 24.71,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "Kenpachi",
+"hl": "alarm"
+},
+{
+"t": "shows",
+"hl": null
+},
+{
+"t": "up.",
+"hl": null
+}
+]
+},
+{
+"i": 20,
+"text": "“Finally. Someone fun.”",
+"start": 24.73,
+"end": 26.66,
+"words": [
+{
+"t": "“Finally.",
+"hl": "power"
+},
+{
+"t": "Someone",
+"hl": "power"
+},
+{
+"t": "fun.”",
+"hl": "power"
+}
+]
+},
+{
+"i": 21,
+"text": "And you lose.",
+"start": 26.76,
+"end": 28.01,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "lose.",
+"hl": null
+}
+]
+},
+{
+"i": 22,
+"text": "Bad.",
+"start": 28.01,
+"end": 28.51,
+"words": [
+{
+"t": "Bad.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 23,
+"text": "Then you meet Zangetsu,",
+"start": 28.71,
+"end": 29.88,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "meet",
+"hl": null
+},
+{
+"t": "Zangetsu,",
+"hl": "power"
+}
+]
+},
+{
+"i": 24,
+"text": "like, your sword's spirit.",
+"start": 29.88,
+"end": 31.36,
+"words": [
+{
+"t": "like,",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "sword's",
+"hl": null
+},
+{
+"t": "spirit.",
+"hl": null
+}
+]
+},
+{
+"i": 25,
+"text": "“You were never fighting alone.”",
+"start": 31.38,
+"end": 33.17,
+"words": [
+{
+"t": "“You",
+"hl": "power"
+},
+{
+"t": "were",
+"hl": "power"
+},
+{
+"t": "never",
+"hl": "power"
+},
+{
+"t": "fighting",
+"hl": "power"
+},
+{
+"t": "alone.”",
+"hl": "power"
+}
+]
+},
+{
+"i": 26,
+"text": "So you train to get Bankai",
+"start": 33.37,
+"end": 34.64,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "train",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "get",
+"hl": null
+},
+{
+"t": "Bankai",
+"hl": "power"
+}
+]
+},
+{
+"i": 27,
+"text": "in like, three days.",
+"start": 34.64,
+"end": 36.2,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "like,",
+"hl": null
+},
+{
+"t": "three",
+"hl": null
+},
+{
+"t": "days.",
+"hl": null
+}
+]
+},
+{
+"i": 28,
+"text": "“Bankai!”",
+"start": 36.37,
+"end": 37.5,
+"words": [
+{
+"t": "“Bankai!”",
+"hl": "power"
+}
+]
+},
+{
+"i": 29,
+"text": "You go to save Rukia,",
+"start": 37.7,
+"end": 38.76,
+"words": [
+{
+"t": "You",
+"hl": null
+},
+{
+"t": "go",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "save",
+"hl": null
+},
+{
+"t": "Rukia,",
+"hl": null
+}
+]
+},
+{
+"i": 30,
+"text": "and it turns out",
+"start": 38.76,
+"end": 39.67,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "turns",
+"hl": null
+},
+{
+"t": "out",
+"hl": null
+}
+]
+},
+{
+"i": 31,
+"text": "the whole thing was Aizen.",
+"start": 39.67,
+"end": 40.88,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "whole",
+"hl": null
+},
+{
+"t": "thing",
+"hl": null
+},
+{
+"t": "was",
+"hl": null
+},
+{
+"t": "Aizen.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 32,
+"text": "He literally faked",
+"start": 41.08,
+"end": 42.27,
+"words": [
+{
+"t": "He",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "faked",
+"hl": null
+}
+]
+},
+{
+"i": 33,
+"text": "his own death,",
+"start": 42.27,
+"end": 42.91,
+"words": [
+{
+"t": "his",
+"hl": null
+},
+{
+"t": "own",
+"hl": null
+},
+{
+"t": "death,",
+"hl": null
+}
+]
+},
+{
+"i": 34,
+"text": "just to get the Hogyoku",
+"start": 42.91,
+"end": 44.11,
+"words": [
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "get",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "Hogyoku",
+"hl": "power"
+}
+]
+},
+{
+"i": 35,
+"text": "hidden inside her.",
+"start": 44.11,
+"end": 45.23,
+"words": [
+{
+"t": "hidden",
+"hl": null
+},
+{
+"t": "inside",
+"hl": null
+},
+{
+"t": "her.",
+"hl": null
+}
+]
+},
+{
+"i": 36,
+"text": "Then he takes off his glasses,",
+"start": 45.43,
+"end": 46.48,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "he",
+"hl": null
+},
+{
+"t": "takes",
+"hl": null
+},
+{
+"t": "off",
+"hl": null
+},
+{
+"t": "his",
+"hl": null
+},
+{
+"t": "glasses,",
+"hl": null
+}
+]
+},
+{
+"i": 37,
+"text": "and he's like,",
+"start": 46.48,
+"end": 47.74,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "he's",
+"hl": null
+},
+{
+"t": "like,",
+"hl": null
+}
+]
+},
+{
+"i": 38,
+"text": "a completely different person.",
+"start": 47.74,
+"end": 49.31,
+"words": [
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "completely",
+"hl": null
+},
+{
+"t": "different",
+"hl": "alarm"
+},
+{
+"t": "person.",
+"hl": null
+}
+]
+},
+{
+"i": 39,
+"text": "“You were all just pieces in my game.”",
+"start": 49.33,
+"end": 51.31,
+"words": [
+{
+"t": "“You",
+"hl": "power"
+},
+{
+"t": "were",
+"hl": "power"
+},
+{
+"t": "all",
+"hl": "power"
+},
+{
+"t": "just",
+"hl": "power"
+},
+{
+"t": "pieces",
+"hl": "power"
+},
+{
+"t": "in",
+"hl": "power"
+},
+{
+"t": "my",
+"hl": "power"
+},
+{
+"t": "game.”",
+"hl": "power"
+}
+]
+},
+{
+"i": 40,
+"text": "You save her.",
+"start": 51.51,
+"end": 52.25,
+"words": [
+{
+"t": "You",
+"hl": null
+},
+{
+"t": "save",
+"hl": null
+},
+{
+"t": "her.",
+"hl": null
+}
+]
+},
+{
+"i": 41,
+"text": "But you got to go back home.",
+"start": 52.25,
+"end": 53.4,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "got",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "go",
+"hl": null
+},
+{
+"t": "back",
+"hl": null
+},
+{
+"t": "home.",
+"hl": "power"
+}
+]
+},
+{
+"i": 42,
+"text": "“Go home. I'll be okay.”",
+"start": 53.42,
+"end": 55.16,
+"words": [
+{
+"t": "“Go",
+"hl": "power"
+},
+{
+"t": "home.",
+"hl": "power"
+},
+{
+"t": "I'll",
+"hl": "power"
+},
+{
+"t": "be",
+"hl": "power"
+},
+{
+"t": "okay.”",
+"hl": "power"
+}
+]
+},
+{
+"i": 43,
+"text": "So, would you want to stay",
+"start": 55.36,
+"end": 56.38,
+"words": [
+{
+"t": "So,",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "want",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "stay",
+"hl": null
+}
+]
+},
+{
+"i": 44,
+"text": "in the Soul Society?",
+"start": 56.38,
+"end": 57.5,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "Soul",
+"hl": "power"
+},
+{
+"t": "Society?",
+"hl": "power"
+}
+]
+}
+]
