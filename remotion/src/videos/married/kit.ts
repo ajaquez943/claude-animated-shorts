@@ -50,14 +50,22 @@ export const sweat = (g: CanvasRenderingContext2D, x: number, y: number, k: numb
   g.beginPath(); g.moveTo(0, -36); g.bezierCurveTo(18, -6, 22, 18, 0, 22); g.bezierCurveTo(-22, 18, -18, -6, 0, -36);
   g.fillStyle = "#9fd8ff"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.restore();
 };
-/** two hands clasped (for the hand-hold close-ups) */
+/** two hands holding: her hand comes in from the right and wraps its fingers over yours (k = 0 apart .. 1 holding) */
 export const hands = (g: CanvasRenderingContext2D, skinA: string, skinB: string, k: number) => {
-  g.save(); g.translate(300, 300);
-  g.lineWidth = 10; g.strokeStyle = INK; g.lineJoin = "round";
-  g.fillStyle = skinA; g.beginPath(); g.ellipse(-36 + 20 * k, 0, 62, 46, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
-  g.fillStyle = skinB; g.beginPath(); g.ellipse(36 - 20 * k, 8, 60, 44, -0.2, 0, Math.PI * 2); g.fill(); g.stroke();
-  g.strokeStyle = "rgba(36,23,38,0.6)"; g.lineWidth = 6;
-  for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-4 + i * 16 - 20 * (1 - k), -20 + i * 6); g.lineTo(14 + i * 16 - 20 * (1 - k), 18 + i * 4); g.stroke(); }
+  g.save(); g.translate(300, 300); g.lineJoin = "round"; g.lineCap = "round";
+  const off = (1 - k) * 90;
+  const sleeve = (x: number, col: string, dir: number) => { g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.roundRect(dir < 0 ? x - 200 : x, -48, 200, 96, 30); g.fill(); g.stroke(); };
+  sleeve(-150 - off, "#2c3552", -1); sleeve(150 + off, "#2c3552", 1);
+  // your hand (left): palm + fingers pointing right
+  g.fillStyle = skinA; g.strokeStyle = INK; g.lineWidth = 9;
+  g.beginPath(); g.ellipse(-95 - off, 0, 70, 52, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.roundRect(-50 - off, -40 + i * 22, 80, 24, 12); g.fill(); g.stroke(); }
+  g.beginPath(); g.roundRect(-90 - off, -66, 60, 26, 13); g.fill(); g.stroke(); // thumb
+  // her hand (right): palm + fingers wrapping over yours
+  g.fillStyle = skinB;
+  g.beginPath(); g.ellipse(95 + off, 6, 68, 50, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  for (let i = 0; i < 4; i++) { const w = 60 + 50 * k; g.beginPath(); g.roundRect(40 + off - w, -34 + i * 22, w + 20, 24, 12); g.fill(); g.stroke(); }
+  g.beginPath(); g.roundRect(30 + off, 48, 64, 26, 13); g.fill(); g.stroke(); // thumb under
   g.restore();
 };
 

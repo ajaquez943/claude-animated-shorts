@@ -71,12 +71,12 @@ export const yardSet = (mode: YardMode, T0: number, E1: number, T1: number): Set
         // the most popular girl in school: sparkles, admirers with hearts; you sweat on the side
         ak.mesh.position.set(0, 0, 0);
         drawChar(ak, T, AKARI, { mode: "stand", expr: "grin", look: 0.1, wave: Math.sin(T * 6) * 0.5 + 0.5 }, 0, "ak");
-        me.mesh.position.set(1.7, 0, 0.9);
+        me.mesh.position.set(0.95, 0, 1.1);
         drawChar(me, T, ME, { mode: "stand", expr: "nervous", look: -0.6 }, 0, "me");
         crowd.forEach((cc, i) => { const a = (i / 6) * Math.PI - Math.PI; cc.mesh.visible = true; cc.mesh.position.set(Math.cos(a) * 2.4, 0, -1.2 + Math.sin(a) * 1.2); drawChar(cc, T, STUDENT(i), { mode: "stand", expr: i % 2 ? "relief" : "smile_closed", look: -Math.cos(a) * 0.5 }, 0.6, `c${i}`); });
         fxA.mesh.position.set(0, 1.0, 0.1); fxA.draw(`${fq(T)}`, (g) => { sparkles(g, T, Math.min(1, (T - T0) * 2), 14, 300, 240, 260, 230); for (let i = 0; i < 6; i++) { const ph = ((T * 0.5 + i / 6) % 1); heart(g, 60 + i * 95, 420 - ph * 380, 40 * Math.sin(ph * Math.PI), PINK); } });
-        fxB.mesh.visible = true; fxB.mesh.position.set(1.7, 1.55, 1.0); fxB.draw(`${fq(T)}`, (g) => sweat(g, 380, 240, ramp(T, T0 + 0.8, T0 + 1.2)));
-        c = camLerp({ pos: [0.3, 1.3, 5.2], look: [0.2, 1.3, 0], fov: 44, focus: 5.2, cInf: 6 }, { pos: [0.5, 1.4, 3.8], look: [0.4, 1.35, 0], fov: 44, focus: 3.8, cInf: 7 }, ease(ramp(T, T0, T1)));
+        fxB.mesh.visible = true; fxB.mesh.position.set(0.95, 1.55, 1.2); fxB.draw(`${fq(T)}`, (g) => sweat(g, 380, 240, ramp(T, T0 + 0.8, T0 + 1.2)));
+        c = camLerp({ pos: [0.45, 1.3, 5.6], look: [0.45, 1.2, 0], fov: 46, focus: 5.0, cInf: 6 }, { pos: [0.45, 1.35, 4.6], look: [0.45, 1.25, 0], fov: 46, focus: 4.0, cInf: 7 }, ease(ramp(T, T0, T1)));
       } else if (mode === "crush") {
         // you like Shiori, Akari likes Minami, and those two walk by together
         const walk = ramp(T, T0, T1);
@@ -183,7 +183,7 @@ export const aptSet = (mode: AptMode, T0: number, E1: number, T1: number): Set2 
         if (insert) {
           big.mesh.visible = true; big.draw(`${Math.round(ptsAt(T))}|${dont.toFixed(2)}`, (g) => drawNote(g, ptsAt(T), dont));
           const k = ease(ramp(T, mode === "note" ? E1 : E1 - 1.4, T1));
-          c = { pos: [0, 30, 41.7 - k * 0.25], look: [0, 30, 40], fov: 40, focus: 1.6, cInf: 0 };
+          c = { pos: [0, 30, 41.3 - k * 0.12], look: [0, 30, 40], fov: 40, focus: 1.6, cInf: 0 };
           big.mesh.rotation.z = -0.04;
           if (mode === "final") (c as CamM).pink = 0.35 * dont * (0.6 + 0.4 * Math.sin(T * 8));
         } else c = camLerp({ pos: [0.6, 1.45, 3.6], look: [2.0, 1.15, -0.8], fov: 46, focus: 3.4, cInf: 5 }, { pos: [1.0, 1.45, 2.8], look: [2.2, 1.2, -0.8], fov: 46, focus: 2.6, cInf: 6 }, ease(ramp(T, T0, mode === "note" ? E1 : E1 - 1.4)));
@@ -259,7 +259,7 @@ export const rainSet = (T0: number, GRAB: number, T1: number): Set2 => {
           sparkles(g, T, ramp(T, GRAB + 0.3, GRAB + 0.7), 14, 300, 300, 260, 240);
         });
         const k = ease(ramp(T, GRAB, GRAB + 1.4));
-        c = { pos: [0, 30, 41.7 - k * 0.2], look: [0, 30, 40], fov: 40, focus: 1.6, cInf: 0 };
+        c = { pos: [0, 30, 41.3 - k * 0.12], look: [0, 30, 40], fov: 40, focus: 1.6, cInf: 0 };
         (c as CamM).pink = 0.25 * beat(T, GRAB + 0.2);
       } else {
         fxA.mesh.position.set(0, 1.4, z + 0.2); fxA.draw(`${fq(T)}`, (g) => { sparkles(g, T, 1, 16, 300, 240, 280, 240); heart(g, 300, 120 - 20 * Math.sin(T * 3), 60 * (1 + 0.15 * beat(T, GRAB + 1.4))); });
