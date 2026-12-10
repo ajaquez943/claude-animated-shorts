@@ -1,7 +1,8 @@
-# What If You Were in Attack on Titan? (Crazy Theory #8, voiced, DRAFT v2: whole story)
+# What If You Were in Attack on Titan? (Crazy Theory #8, voiced, APPROVED: whole story)
 Follows the beats of the reference short the user sent (whole series in about a minute), told as "you".
 
 NARRATOR: What if you randomly woke up in Attack on Titan?
+NARRATOR: Spoiler warning, by the way.
 NARRATOR: So you live inside these giant walls, because outside, there's literally titans that eat people.
 NARRATOR: And your dad gives you a key to the basement. And then he just disappears.
 NARRATOR: Then one day, lightning just starts striking outside the wall.
@@ -22,5 +23,6 @@ NARRATOR: So your own friends have to stop you.
 MIKASA: "See you later."
 NARRATOR: So, would you start the Rumbling to save your friends? Or let the world wipe out the island?
 
+On screen: a red SPOILER WARNING stamp slams in during the first 2 seconds and stays as a small corner tag.
 Callback object: dad's basement key (given at the start, opens the basement later). Lightning before the big titan.
 Mom scene uses silhouettes and a cutaway, no gore. All titans and characters are original designs.

@@ -11,6 +11,8 @@ import { Reaper } from "./videos/reaper/Reaper";
 import { TOTAL as RP_TOTAL } from "./videos/reaper/story";
 import { Married } from "./videos/married/Married";
 import { TOTAL as MC_TOTAL } from "./videos/married/story";
+import { Titan } from "./videos/titan/Titan";
+import { TOTAL as AT_TOTAL } from "./videos/titan/story";
 import { TOTAL as LF_TOTAL } from "./videos/luffy/story";
 import { TOTAL as PR_TOTAL } from "./videos/pirate/story";
 import { Ninja } from "./videos/ninja/Ninja";
@@ -25,6 +27,7 @@ export const Root: React.FC = () => (
     <Composition id="Pirate" component={Pirate} durationInFrames={PR_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Luffy" component={Luffy} durationInFrames={LF_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Reaper" component={Reaper} durationInFrames={RP_TOTAL} fps={FPS} width={1080} height={1920} />
+    <Composition id="Titan" component={Titan} durationInFrames={AT_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Married" component={Married} durationInFrames={MC_TOTAL} fps={FPS} width={1080} height={1920} />
   </>
 );

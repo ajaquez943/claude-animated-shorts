@@ -32,6 +32,9 @@ export type Outfit = {
   shirt?: string;
   /** eye glow colour; brightness = `glow` (0..1). Used with hat "spiky" (messy hair with swept bangs, colour = `hair`) */
   eyeGlow?: string;
+  /** titan-world extras: red neck scarf, gear harness straps (+ hip gear boxes), cloak behind the body, full beard,
+   *  bare titan body (muscle lines, no buttons; set jacket/pants/boots to the skin colour) */
+  scarf?: string; straps?: string; cape?: string; beard?: string; titan?: boolean;
 };
 type P2 = [number, number];
 
@@ -552,14 +555,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = o.legs ?? mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
-  const legW = 5.8 * u, footW = 7.5 * u;
+  const legCol = o.legs ?? mix(o.pants, INK, 0.55), armCol = o.titan ? mul(skin, [0.96, 0.92, 0.9]) : mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legW = (o.titan ? 26 : 5.8) * u, footW = (o.titan ? 17 : 7.5) * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
   const leg = (pts: P2[]) => {
     if (o.legs) p.stroke(pts, legW + 3 * u, INK);
     p.stroke(pts, legW, legCol);
     if (o.socks) { const q = pts.slice(Math.floor(pts.length * 0.5)); p.stroke(q, legW + 3.4 * u, INK); p.stroke(q, legW + 0.6 * u, o.socks); }
+    if (o.straps) for (const f of [0.18, 0.4]) { const i = Math.floor(pts.length * f), [x, y] = pts[i]; p.stroke([[x - legW * 0.62, y], [x + legW * 0.62, y + 1.2 * u]], 2.6 * u + 2 * u, INK); p.stroke([[x - legW * 0.6, y], [x + legW * 0.6, y + 1.2 * u]], 2.6 * u, o.straps); }
   };
   if (mode === "sit") {
     for (const side of [-1, 1]) {
@@ -602,6 +606,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.shadedFill(pts, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(pts, null, ow);
     for (const sd of [-1, 1]) p.stroke([[hx + sd * R0 * 0.75, hc + 0.6 * H.b], [hx + sd * R0 * 0.88, bot - 0.15 * HH]], 1.4 * u, mul(col, SH_FELT));
+  }
+  if (o.cape && mode !== "sit" && mode !== "fall") { // cloak behind the body: hood bunched behind the neck, sides peeking out past the arms down to the hips
+    const c = o.cape, sy = chin - 0.02 * HH, by = torsoBot + 0.08 * HH, sx = 0.4 * W, bx = 0.5 * W;
+    const cp: P2[] = [[300 - sx, sy], [300 + sx, sy], [300 + bx, by], [300 + bx * 0.3, by + 5 * u], [300 - bx * 0.3, by + 5 * u], [300 - bx, by]];
+    p.shadedFill(cp, c, mul(c, SH_CLOTH), light, W * 0.6, 0.3); p.poly(cp, null, ow);
+    const hood = ellPts(300, chin + 0.02 * HH, 0.44 * W, 0.12 * HH);
+    p.shadedFill(hood, shade(c, 0.9), mul(c, SH_CLOTH), light, W * 0.5, 0.3); p.poly(hood, null, ow * 0.8);
   }
   // ---- upper body: rotates about the hips (tilt + a small weight-shift sway on every step) ----
   const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : 0;
@@ -653,7 +664,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       arms.push({ pts: [S, E, Hd], front: true });
     } else arms.push({ pts: hang(1, sw), front: false });
   }
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+  const drawArm = (a: Arm) => { const aw = o.titan ? 15 : 5.2; if (o.titan) p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), (aw + 3) * u, INK); p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), aw * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], (o.titan ? 11 : 5.5) * u); };
   // behind the body: rifle, sword, arms
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
@@ -677,6 +688,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   } else {
     p.gradFill(tp, o.shirt ?? o.jacket, mul(o.shirt ?? o.jacket, SH_CLOTH), light);
     p.clip(tp, () => {
+      if (o.titan) { // bare titan torso: pecs, abs, collarbones
+        const mc = mul(skin, SH_SKIN);
+        for (const sd of [-1, 1]) {
+          p.stroke([[tcx + sd * 2 * u, chin + 0.3 * HH], [tcx + sd * 0.45 * T.a, chin + 0.36 * HH], [tcx + sd * 0.82 * T.a, chin + 0.22 * HH]], 2.4 * u, mc);
+          p.stroke([[tcx + sd * 6 * u, chin + 0.06 * HH], [tcx + sd * 0.7 * T.a, chin + 0.02 * HH]], 1.8 * u, mc);
+          for (let i = 0; i < 3; i++) p.stroke([[tcx + sd * 2.5 * u, chin + (0.5 + i * 0.16) * HH], [tcx + sd * 0.32 * T.a, chin + (0.49 + i * 0.16) * HH]], 1.8 * u, mc);
+        }
+        p.stroke([[tcx, chin + 0.38 * HH], [tcx, torsoBot - 0.12 * HH]], 1.8 * u, mc);
+        return;
+      }
       if (o.knit) { // sweater vest: knit body, V-neck showing the shirt, ribbed hem
         p.gradFill(tp, o.knit, mul(o.knit, SH_CLOTH), light);
         p.poly([[tcx - 13 * u, chin - 0.12 * HH], [tcx + 13 * u, chin - 0.12 * HH], [tcx, chin + 0.36 * HH]], o.jacket, 2 * u);
@@ -715,8 +736,21 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         }
       });
     }
+    if (o.straps) { // gear harness: two chest straps crossing down to the belt + a waist belt
+      const st = o.straps;
+      p.clip(tp, () => {
+        for (const sd of [-1, 1]) p.band([[tcx + sd * 0.55 * T.a, chin - 0.05 * HH], [tcx - sd * 0.25 * T.a, torsoBot - 0.18 * HH]], st, 3.2 * u, 1.2 * u);
+        p.band([[tcx - 1.3 * T.a, torsoBot - 0.14 * HH], [tcx + 1.3 * T.a, torsoBot - 0.14 * HH]], st, 4.5 * u, 1.4 * u);
+      });
+    }
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
+    if (o.straps && mode !== "fall") for (const sd of [-1, 1]) { // gear boxes on the hips
+      const gx = tcx + sd * 1.02 * T.a, gy = torsoBot - 0.04 * HH;
+      p.poly([[gx - 8 * u, gy - 10 * u], [gx + 8 * u, gy - 10 * u], [gx + 9 * u, gy + 16 * u], [gx - 9 * u, gy + 16 * u]], "#8a96a4", 2.2 * u);
+      p.stroke([[gx - 6 * u, gy - 2 * u], [gx + 6 * u, gy - 2 * u]], 1.4 * u, "#5a6470");
+      p.stroke([[gx, gy - 10 * u], [gx + sd * 4 * u, gy - 26 * u]], 3 * u, "#3a3a44");
+    }
     if (o.skirt && mode !== "fall") { // pleated skirt flaring from the waist
       const wy = torsoBot - 0.26 * HH, hy = torsoBot + (mode === "sit" ? 0.1 : 0.3) * HH, w0 = 0.98 * T.a, w1 = (mode === "sit" ? 1.35 : 1.22) * T.a, n = 7;
       const sk: P2[] = [[tcx - w0, wy], [tcx + w0, wy]];
@@ -777,6 +811,28 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         [300 + sd * 1.0 * H.a, chin + 0.42 * HH], [300 + sd * 0.86 * H.a, chin + 0.16 * HH], [300 + sd * 0.82 * H.a, hc + 0.3 * H.b]];
       p.shadedFill(lock, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(lock, null, ow);
     }
+  }
+  if (o.beard) { // beard over the lower face (clipped to the head) + sideburns, mouth left clear
+    const bc = o.beard, top = hc + 0.42 * H.b;
+    p.clip(hp, () => {
+      const pts: P2[] = [[300 - 1.2 * H.a, hc - 0.1 * H.b], [300 - 0.86 * H.a, hc - 0.1 * H.b], [300 - 0.8 * H.a, top]];
+      for (let i = 0; i <= 8; i++) { const t = i / 8; pts.push([300 - 0.8 * H.a + 1.6 * H.a * t, top + (i % 2 ? 4 * u : -2 * u) + Math.sin(t * Math.PI) * 0.08 * H.b]); }
+      pts.push([300 + 0.86 * H.a, hc - 0.1 * H.b], [300 + 1.2 * H.a, hc - 0.1 * H.b], [300 + 1.2 * H.a, hc + 1.3 * H.b], [300 - 1.2 * H.a, hc + 1.3 * H.b]);
+      p.shadedFill(pts, bc, mul(bc, SH_FELT), light, H.a, 0.35); p.poly(pts, null, ow * 0.6);
+      p.ell(300, top + 0.12 * H.b, 0.2 * H.a, 0.08 * H.b, "#5a2a2a", 1.6 * u);
+    });
+    p.inkRing(hp, ow, thick);
+  }
+  if (o.scarf) { // scarf wrapped up round the neck, one tail hanging over the chest
+    const sc = o.scarf, y = chin + 0.02 * HH;
+    const tail: P2[] = [[300 - 0.32 * W, y], [300 - 0.16 * W, y], [300 - 0.2 * W, y + 0.5 * HH], [300 - 0.34 * W, y + 0.46 * HH]];
+    p.gradFill(tail, sc, mul(sc, SH_CLOTH), light); p.poly(tail, null, ow * 0.8);
+    p.stroke([[300 - 0.26 * W, y + 0.42 * HH], [300 - 0.3 * W, y + 0.48 * HH]], 1.4 * u, shade(sc, 0.6));
+    const wrap: P2[] = [];
+    for (let i = 0; i <= 12; i++) { const t = i / 12; wrap.push([300 - 0.42 * W + 0.84 * W * t, y - 0.1 * HH + Math.sin(t * Math.PI) * 0.04 * HH]); }
+    for (let i = 12; i >= 0; i--) { const t = i / 12; wrap.push([300 - 0.44 * W + 0.88 * W * t, y + 0.12 * HH + Math.sin(t * Math.PI) * 0.06 * HH]); }
+    p.gradFill(wrap, sc, mul(sc, SH_CLOTH), light); p.poly(wrap, null, ow * 0.8);
+    p.stroke([[300 - 0.3 * W, y + 0.02 * HH], [300 + 0.3 * W, y + 0.03 * HH]], 1.4 * u, shade(sc, 0.65));
   }
   if (o.blush && o.blush > 0) { // romcom blush: soft pink ovals + three tiny hatch marks per cheek
     const g = p.g; g.save(); g.globalAlpha = 0.75 * Math.min(1, o.blush);
