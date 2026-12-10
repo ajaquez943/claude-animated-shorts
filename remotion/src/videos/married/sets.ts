@@ -7,7 +7,7 @@ import { drawBang, drawQuestion, drawWord } from "../no-pain/props";
 import { Cam2, Set2, fxCard, lights, noink } from "../pirate/sets";
 import { puffyClouds } from "../luffy/sets";
 import {
-  AKARI, AKARI_HOME, INK, ME, MINAMI, PINK, SHIORI, STUDENT, WARM, box, charCard, drawChar, floorWood, fq, fridge, glowDisc, hands, hash, heart,
+  AKARI, AKARI_HOME, AKARI_PJ, INK, ME, MINAMI, PINK, SHIORI, STUDENT, WARM, box, charCard, drawChar, floorWood, fq, fridge, glowDisc, hands, hash, heart,
   paint, sparkles, sweat, toon, umbrella, wallMat, win,
 } from "./kit";
 
@@ -297,7 +297,7 @@ export const sickSet = (T0: number, ASK: number, KNOW: number, REAL: number, T1:
     root, light: "golden", bg: "#0a1030",
     update: (t, T) => {
       const asking = T > ASK && T < KNOW, real = T > REAL;
-      drawChar(ak, T, AKARI_HOME, { mode: "sit", expr: asking ? "smile" : T < ASK ? "pained" : "smile_closed", look: asking || real ? 0.6 : 0.2, headTilt: 8 }, T < ASK ? 0.7 : 0.9, "ak");
+      drawChar(ak, T, AKARI_PJ, { mode: "sit", expr: asking ? "smile" : T < ASK ? "pained" : "smile_closed", look: asking || real ? 0.6 : 0.2, headTilt: 8 }, T < ASK ? 0.7 : 0.9, "ak");
       // towel rests on her forehead (head is ~1.45 m up when sitting in bed)
       towel.mesh.position.set(-0.6, 0.38 + 0.86, -1.18); towel.mesh.visible = T < ASK + 0.3;
       drawChar(me, T, ME, { mode: "sit", expr: real ? "smile_closed" : T > KNOW ? "neutral" : T < ASK ? "nervous" : "shock", look: -0.6, headTilt: real ? -6 : 0 }, real ? 0.4 + 0.6 * ramp(T, REAL, REAL + 0.8) : 0, "me");

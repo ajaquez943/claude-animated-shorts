@@ -25,6 +25,9 @@ export type Outfit = {
   blush?: number;
   /** long hair (with hat "hair"): a back layer down past the shoulders + two side locks framing the face */
   longHair?: boolean;
+  /** school uniform bits: pleated skirt, sweater vest (V-neck over the shirt colour = jacket), collar bow, necktie,
+   *  bare-leg colour, knee socks, hair buns (with longHair) */
+  skirt?: string; knit?: string; bow?: string; tie?: string; legs?: string; socks?: string; buns?: boolean;
   /** open jacket look: torso shows `shirt`, plain front panels + collar in `jacket` (sleeves stay `jacket`) */
   shirt?: string;
   /** eye glow colour; brightness = `glow` (0..1). Used with hat "spiky" (messy hair with swept bangs, colour = `hair`) */
@@ -549,14 +552,19 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
+  const legCol = o.legs ?? mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
   const legW = 5.8 * u, footW = 7.5 * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
+  const leg = (pts: P2[]) => {
+    if (o.legs) p.stroke(pts, legW + 3 * u, INK);
+    p.stroke(pts, legW, legCol);
+    if (o.socks) { const q = pts.slice(Math.floor(pts.length * 0.5)); p.stroke(q, legW + 3.4 * u, INK); p.stroke(q, legW + 0.6 * u, o.socks); }
+  };
   if (mode === "sit") {
     for (const side of [-1, 1]) {
       const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
-      p.stroke(curve(h, k, f), legW, legCol);
+      leg(curve(h, k, f));
       footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
     }
   } else if (mode === "fall") {
@@ -580,7 +588,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
       const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
       const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
-      p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
+      leg(curve([hx, hipY], k, [fx, fy]));
       footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
     }
   }
@@ -590,6 +598,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     pts.push([hx + R0 * 1.04, hc + 0.5 * H.b], [hx + R0 * 1.12, bot - 0.2 * HH]);
     for (let i = 0; i <= 8; i++) { const t = i / 8, x = hx + R0 * 1.12 * (1 - 2 * t); pts.push([x, bot + (i % 2 ? -7 * u : 5 * u) + 6 * u * Math.sin(t * Math.PI)]); }
     pts.push([hx - R0 * 1.12, bot - 0.2 * HH], [hx - R0 * 1.04, hc + 0.5 * H.b]);
+    if (o.buns) for (const sd of [-1, 1]) { const bp = ellPts(hx + sd * 0.58 * H.a, top - 0.02 * H.b, 0.25 * H.a, 0.23 * H.a); p.shadedFill(bp, col, mul(col, SH_FELT), light, 0.25 * H.a, 0.35); p.poly(bp, null, ow); p.arc(hx + sd * 0.58 * H.a, top - 0.02 * H.b, 0.13 * H.a, 0.11 * H.a, 200, 470, 1.6 * u, mul(col, SH_FELT)); }
     p.shadedFill(pts, col, mul(col, SH_FELT), light, H.a, 0.35);
     p.poly(pts, null, ow);
     for (const sd of [-1, 1]) p.stroke([[hx + sd * R0 * 0.75, hc + 0.6 * H.b], [hx + sd * R0 * 0.88, bot - 0.15 * HH]], 1.4 * u, mul(col, SH_FELT));
@@ -668,6 +677,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   } else {
     p.gradFill(tp, o.shirt ?? o.jacket, mul(o.shirt ?? o.jacket, SH_CLOTH), light);
     p.clip(tp, () => {
+      if (o.knit) { // sweater vest: knit body, V-neck showing the shirt, ribbed hem
+        p.gradFill(tp, o.knit, mul(o.knit, SH_CLOTH), light);
+        p.poly([[tcx - 13 * u, chin - 0.12 * HH], [tcx + 13 * u, chin - 0.12 * HH], [tcx, chin + 0.36 * HH]], o.jacket, 2 * u);
+        p.band([[tcx - 1.3 * T.a, torsoBot - 0.06 * HH], [tcx + 1.3 * T.a, torsoBot - 0.06 * HH]], shade(o.knit, 0.9), 0.08 * HH, 1.4 * u);
+        for (let i = -6; i <= 6; i++) p.stroke([[tcx + i * 7 * u, torsoBot - 0.1 * HH], [tcx + i * 7 * u, torsoBot - 0.02 * HH]], 1 * u, shade(o.knit, 0.75));
+        return;
+      }
       if (o.shirt) { // open jacket: plain panels, lapel V at the collar
         for (const s of [-1, 1]) {
           const panel: P2[] = [[tcx + s * 4 * u, chin - 0.1 * HH], [tcx + s * 1.3 * T.a, chin - 0.1 * HH], [tcx + s * 1.3 * T.a, torsoBot + 0.1 * HH], [tcx + s * 13 * u, torsoBot + 0.1 * HH], [tcx + s * 12 * u, chin + 0.35 * HH]];
@@ -701,6 +717,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
+    if (o.skirt && mode !== "fall") { // pleated skirt flaring from the waist
+      const wy = torsoBot - 0.26 * HH, hy = torsoBot + (mode === "sit" ? 0.1 : 0.3) * HH, w0 = 0.98 * T.a, w1 = (mode === "sit" ? 1.35 : 1.22) * T.a, n = 7;
+      const sk: P2[] = [[tcx - w0, wy], [tcx + w0, wy]];
+      for (let i = n; i >= 0; i--) { const t = i / n; sk.push([tcx - w1 + 2 * w1 * t, hy + (i % 2 ? 4 * u : 0)]); }
+      p.gradFill(sk, o.skirt, mul(o.skirt, SH_CLOTH), light);
+      for (let i = 1; i < n; i++) { const t = i / n; p.stroke([[tcx - w0 + 2 * w0 * t, wy + 4 * u], [tcx - w1 + 2 * w1 * t, hy + (i % 2 ? 4 * u : 0)]], 1.6 * u, shade(o.skirt, 0.62)); }
+      p.poly(sk, null, ow);
+    }
+    if (o.tie) { const ty = chin - 0.06 * HH; p.poly([[tcx - 5 * u, ty], [tcx + 5 * u, ty], [tcx + 3 * u, ty + 7 * u], [tcx + 7 * u, ty + 0.62 * HH], [tcx, ty + 0.7 * HH], [tcx - 7 * u, ty + 0.62 * HH], [tcx - 3 * u, ty + 7 * u]], o.tie, 1.8 * u); }
+    if (o.bow) { // big collar bow: two loops, knot, two tails
+      const bx = tcx, by = chin + 0.04 * HH;
+      for (const sd of [-1, 1]) {
+        p.poly([[bx + sd * 26 * u, by + 30 * u], [bx + sd * 8 * u, by + 4 * u], [bx + sd * 4 * u, by + 34 * u]], o.bow, 1.8 * u);
+        p.poly([[bx, by], [bx + sd * 30 * u, by - 12 * u], [bx + sd * 33 * u, by + 4 * u], [bx + sd * 28 * u, by + 14 * u]], o.bow, 1.8 * u);
+      }
+      p.ell(bx, by + 1 * u, 7 * u, 7 * u, shade(o.bow, 0.85), 1.8 * u);
+    }
   }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {

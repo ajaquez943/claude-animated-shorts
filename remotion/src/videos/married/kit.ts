@@ -8,15 +8,20 @@ import { FrontOpts, Outfit, Pen, SKINS, bodyFront } from "../no-pain/toon";
 export const INK = "#241726";
 export const PINK = "#ff7aa8", WARM = "#ffd08a";
 const NAVY = "#2c3552", WHITE = "#f4f1ea";
-export const ME: Outfit = { ...YOU, jacket: NAVY, shirt: WHITE, pants: "#3a3f52" };
-export const AKARI: Outfit = { jacket: NAVY, shirt: WHITE, pants: "#e0506e", dress: "#ec5a78", boots: "#2a1a22", hat: "hair", hair: "#f2c46a", skin: SKINS[1], longHair: true };
-export const AKARI_HOME: Outfit = { ...AKARI, jacket: "#ffb8c8", shirt: "#fff0f4", dress: "#ffb8c8", pants: "#ffb8c8" };
-export const SHIORI: Outfit = { jacket: NAVY, shirt: WHITE, pants: "#2a3a6a", dress: "#3a4a7a", boots: "#2a1a22", hat: "hair", hair: "#16141f", skin: SKINS[0], longHair: true };
-export const MINAMI: Outfit = { jacket: NAVY, shirt: WHITE, pants: "#3a3f52", boots: "#2a1a22", hat: "hair", hair: "#e8d48a", skin: SKINS[2] };
-export const STUDENT = (i: number): Outfit => ({
-  jacket: NAVY, shirt: WHITE, pants: i % 2 ? "#3a3f52" : "#8a3a52", dress: i % 2 ? undefined : "#8a3a52", boots: "#2a1a22",
-  hat: "hair", hair: ["#1a1a22", "#5a3a22", "#8a5a2a", "#2a2a3a", "#c08a4a"][i % 5], skin: SKINS[i % 4], longHair: i % 2 === 0,
-});
+const SHIRT = "#cfe6ff", LOAFER = "#6a3a22";
+export const ME: Outfit = { ...YOU, jacket: NAVY, shirt: WHITE, pants: "#3a3f52", tie: "#c0304a" };
+const GIRL = (hair: string, knit: string, bow: string, skirt: string, socks: string, skin: string): Outfit =>
+  ({ jacket: SHIRT, knit, bow, skirt, pants: skirt, legs: skin, socks, boots: LOAFER, hat: "hair", hair, skin, longHair: true });
+export const AKARI: Outfit = { ...GIRL("#ff8ad8", "#fbf8f2", "#2c3a8a", "#2c3a7a", "#3a2a2a", SKINS[1]), buns: true };
+/** at home: white sweater, navy ribbon, navy skirt, warm socks */
+export const AKARI_HOME: Outfit = { ...AKARI, jacket: "#fbf8f2", knit: undefined, socks: "#8a5a3a", boots: "#8a5a3a" };
+/** sick night: pink pajamas */
+export const AKARI_PJ: Outfit = { jacket: "#ffc0d4", pants: "#ffc0d4", boots: "#ffc0d4", hat: "hair", hair: "#ff8ad8", skin: SKINS[1], longHair: true, buns: false };
+export const SHIORI: Outfit = GIRL("#8a5230", "#f2dd96", "#5a5ad0", "#4a4ab0", "#f6f6f6", SKINS[0]);
+export const MINAMI: Outfit = { jacket: NAVY, shirt: WHITE, pants: "#3a3f52", boots: "#2a1a22", hat: "hair", hair: "#e8d48a", skin: SKINS[2], tie: "#2c3a8a" };
+export const STUDENT = (i: number): Outfit => i % 2
+  ? { jacket: NAVY, shirt: WHITE, pants: "#3a3f52", boots: "#2a1a22", hat: "hair", hair: ["#1a1a22", "#5a3a22", "#8a5a2a"][i % 3], skin: SKINS[i % 4], tie: ["#c0304a", "#2c3a8a"][i % 2 === 1 ? (i >> 1) % 2 : 0] }
+  : GIRL(["#1a1a22", "#c08a4a", "#5a3a22", "#2a2a3a"][(i >> 1) % 4], ["#f2dd96", "#fbf8f2", "#cfe0f0"][(i >> 1) % 3], "#c0304a", "#3a3a7a", "#f6f6f6", SKINS[i % 4]);
 
 export const charCard = (w = 1.05) => new Card(w, { res: 1.3 });
 export const fq = (T: number) => Math.round(T * 30);
