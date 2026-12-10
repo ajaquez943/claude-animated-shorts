@@ -37,16 +37,16 @@ export const roofSet = (mode: "night" | "sunset", T0: number, TURN: number, FRIE
     update: (t, T) => {
       if (night) {
         const on = T > TURN;
-        drawChar(you_, T, on ? REAPER : YOU, { mode: "stand", expr: on ? (T < TURN + 0.6 ? "shock" : "grin") : "neutral", headTilt: -4, look: T > FRIEND_AT ? 0.5 : 0, prop: on ? ["hold", holdBlade(), 0.9] : null }, on ? { color: BLUE, k: 0.25 + 0.75 * Math.exp(-(T - TURN) * 1.5) } : undefined);
+        drawChar(you_, T, on ? REAPER : YOU, { mode: "stand", expr: on ? (T < TURN + 0.6 ? "shock" : "grin") : "neutral", headTilt: -4, look: T > FRIEND_AT ? 0.5 : 0, prop: on ? ["hold", holdBlade(), 0.9] : null }, on ? { color: BLUE, k: Math.exp(-(T - TURN) * 1.6) } : undefined);
         fr.mesh.visible = T > FRIEND_AT - 0.1;
-        drawChar(fr, T, FRIEND, { mode: "stand", expr: "smile", look: -0.5, prop: ["hold", () => undefined, 0.75] }, { color: BLUE, k: 0.35 }, "f");
+        drawChar(fr, T, FRIEND, { mode: "stand", expr: "smile", look: -0.5, prop: ["hold", () => undefined, 0.75] }, undefined, "f");
         pulse(r, T, TURN);
         let c: Cam2;
         if (T < FRIEND_AT) c = camLerp({ pos: [0.4, 0.7, 4.6], look: [0, 1.5, 1.2], fov: 48, focus: 3.4, cInf: 4 }, { pos: [0.3, 0.8, 3.4], look: [0, 1.4, 1.2], fov: 48, focus: 2.2, cInf: 5 }, ease((T - T0) / (FRIEND_AT - T0)));
         else c = camLerp({ pos: [0.0, 1.0, 4.6], look: [-0.5, 1.2, 0.9], fov: 48, focus: 3.7, cInf: 4 }, { pos: [-0.2, 1.0, 4.0], look: [-0.5, 1.2, 0.9], fov: 48, focus: 3.1, cInf: 4 }, ease((T - FRIEND_AT) / 2.4));
         return shake(c, T, TURN, 0.06);
       }
-      drawChar(you_, T, REAPER, { mode: "sit", expr: "smile_closed", headTilt: -10, look: -0.3 }, { color: BLUE, k: 0.15 });
+      drawChar(you_, T, REAPER, { mode: "sit", expr: "smile_closed", headTilt: -10, look: -0.3 });
       return camLerp({ pos: [0.6, 1.0, 3.8], look: [0, 0.9, 1.2], fov: 46, focus: 2.7, cInf: 5 }, { pos: [2.5, 2.2, 7.5], look: [0, 3.0, -10], fov: 52, focus: 6.5, cInf: 2 }, ease((T - T0) / 4.4));
     },
   };
@@ -96,7 +96,7 @@ export const gateSet = (T0: number, BLOCK: number): Set2 => {
     update: (t, T) => {
       const b = T > BLOCK, close = ease(ramp(T, BLOCK + 0.5, BLOCK + 1.1));
       gl.position.x = lerp(-3.6, -1.2, close); gr.position.x = lerp(3.6, 1.2, close);
-      crew.forEach((c, i) => drawChar(c, T, CREW[i], { mode: b ? "stand" : "stroll", phase: T * 2 + i, expr: b ? "shock" : i === 0 ? "stern" : "neutral", look: 0 }, i === 0 ? { color: BLUE, k: 0.2 } : undefined, `${i}`));
+      crew.forEach((c, i) => drawChar(c, T, CREW[i], { mode: b ? "stand" : "stroll", phase: T * 2 + i, expr: b ? "shock" : i === 0 ? "stern" : "neutral", look: 0 }, undefined, `${i}`));
       crew.forEach((c, i) => { c.mesh.position.z = [0, -0.5, -0.6, -1.2][i] + (b ? 0 : (T - BLOCK) * 0.6); });
       fox.mesh.visible = b; drawChar(fox, T, FOX, { mode: "stand", expr: "smile_closed", headTilt: 6, prop: ["hold", holdBlade(true), 0.5] }, undefined, "fox");
       puff.draw(`${fq(T)}`, (g) => { const k = (T - BLOCK) / 0.6; if (k > 0 && k < 1) fxPuff(new Pen(g), k); });
@@ -162,7 +162,7 @@ export const streetSet = (T0: number, BRUTE_AT: number, HIT: number): Set2 => {
     update: (t, T) => {
       const b = T > BRUTE_AT, down = T > HIT;
       const sw = HITS.some((h) => T > h - 0.15 && T < h + 0.1);
-      drawChar(you_, T, REAPER, { mode: down ? "fall" : "stand", expr: down ? "dazed" : b ? "shock" : "stern", look: -0.2, prop: down ? null : ["hold", holdBlade(), sw ? 0.95 : 0.45] }, { color: BLUE, k: down ? 0 : 0.35 }, "y");
+      drawChar(you_, T, REAPER, { mode: down ? "fall" : "stand", expr: down ? "dazed" : b ? "shock" : "stern", look: -0.2, prop: down ? null : ["hold", holdBlade(), sw ? 0.95 : 0.45] }, { color: BLUE, k: down ? 0 : Math.max(0, ...HITS.map((h) => 0.45 * Math.exp(-Math.abs(T - h) * 5))) }, "y");
       you_.mesh.position.set(b ? -0.55 : 0, 0, down ? 0.9 * ease(ramp(T, HIT, HIT + 0.4)) : 0); you_.mesh.rotation.z = down ? -0.25 * ease(ramp(T, HIT, HIT + 0.4)) : 0;
       grunts.forEach((g, i) => {
         const h = HITS[i], k = ease(ramp(T, h, h + 0.8)), app = ramp(T, h - 0.9, h - 0.1);
@@ -210,7 +210,7 @@ export const innerSet = (T0: number, RISE: number, BOND: number): Set2 => {
       swords.children.forEach((s, i) => { s.position.y = 1 + hash(i, 2) * 12 + Math.sin(T * 0.8 + i) * 0.3; });
       const sk = ramp(T, T0 + 0.3, T0 + 1.3), up = T > RISE, bond = ramp(T, BOND, BOND + 0.6);
       spirit.draw(`${fq(T) % 30}|${sk.toFixed(2)}`, (g) => drawSpirit(g, T, sk));
-      drawChar(you_, T, REAPER, { mode: up ? "stand" : "sit", expr: up ? (T > BOND ? "smile" : "neutral") : "pained", headTilt: up ? -4 : 14, look: up ? 0.2 : 0, prop: up ? ["hold", holdBlade(), 0.45 + 0.5 * bond] : null }, { color: BLUE, k: 0.1 + 0.9 * bond }, "y");
+      drawChar(you_, T, REAPER, { mode: up ? "stand" : "sit", expr: up ? (T > BOND ? "smile" : "neutral") : "pained", headTilt: up ? -4 : 14, look: up ? 0.2 : 0, prop: up ? ["hold", holdBlade(), 0.45 + 0.5 * bond] : null }, { color: BLUE, k: 0.9 * bond }, "y");
       pulse(r, T, BOND, 0.7);
       const c: Cam2 = camLerp({ pos: [2.6, 1.2, 5.2], look: [0, 1.4, -0.4], fov: 48, focus: 5, cInf: 3 }, { pos: [-1.4, 1.0, 3.8], look: [0, 1.5, -0.4], fov: 48, focus: 3.8, cInf: 3 }, ease((T - T0) / 5.6));
       return shake(c, T, BOND, 0.04);
@@ -233,7 +233,7 @@ export const caveSet = (T0: number, FORM: number): Set2 => {
     root, light: "day", bg: "#3a2416",
     update: (t, T) => {
       const f = T > FORM, beat = (T - T0) * 3.4, hit = beat % 1, day = Math.min(3, 1 + Math.floor((T - T0) / ((FORM - T0) / 3)));
-      drawChar(you_, T, f ? FINAL : REAPER, { mode: "stand", expr: f ? "stern" : "pained", look: -0.2, prop: ["hold", holdBlade(f), f ? 0.6 : hit < 0.35 ? 0.95 : 0.4] }, { color: f ? RED : BLUE, k: f ? 0.6 + 0.4 * Math.exp(-(T - FORM) * 2) : 0.2 + 0.2 * (T - T0) / (FORM - T0) }, "y");
+      drawChar(you_, T, f ? FINAL : REAPER, { mode: "stand", expr: f ? "stern" : "pained", look: -0.2, prop: ["hold", holdBlade(f), f ? 0.6 : hit < 0.35 ? 0.95 : 0.4] }, { color: f ? RED : BLUE, k: f ? 0.6 + 0.4 * Math.exp(-(T - FORM) * 2) : 0 }, "y");
       counter.mesh.visible = !f; counter.draw(`${day}`, (g) => { g.clearRect(0, 0, 600, 300); g.font = "900 120px Arial Black, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 26; g.strokeStyle = INK; g.strokeText(`DAY ${day}`, 300, 150); g.fillStyle = "#ffcf4d"; g.fillText(`DAY ${day}`, 300, 150); });
       dust.draw(`${fq(T)}`, (g) => { if (!f && hit < 0.5) fxPuff(new Pen(g), hit / 0.5); });
       pulse(r, T, FORM, 0.6, [2.6, 0.5, 0.6]);
@@ -265,9 +265,9 @@ export const hillSet = (LAND: number, TWIST: number, FAKE: number, ORB: number):
     update: (t, T) => {
       const land = ease(ramp(T, LAND, LAND + 0.7)), tw = T > TWIST, orbOn = T > ORB;
       you_.mesh.position.set(0, lerp(9, 0, land), lerp(4, 0.4, land));
-      drawChar(you_, T, FINAL, { mode: land < 1 ? "fall" : "stand", expr: tw ? "shock" : "stern", look: tw ? 0.6 : 0, prop: ["hold", holdBlade(true), tw ? 0.4 : 0.7] }, { color: RED, k: 0.5 }, "y");
+      drawChar(you_, T, FINAL, { mode: land < 1 ? "fall" : "stand", expr: tw ? "shock" : "stern", look: tw ? 0.6 : 0, prop: ["hold", holdBlade(true), tw ? 0.4 : 0.7] }, { color: RED, k: land > 0 && land < 1 ? 0.6 : T < LAND + 1.6 ? 0.6 * Math.exp(-(T - LAND - 0.7) * 2.5) : 0 }, "y");
       fr.mesh.position.set(orbOn ? 0.9 : 0, orbOn ? 0 : 6.4, orbOn ? -0.6 : -2.6);
-      drawChar(fr, T, { ...FRIEND, jacket: "#f4f4f4", dress: "#f4f4f4", pants: "#f4f4f4" }, { mode: "stand", expr: orbOn ? "shock" : "nervous", look: -0.2 }, orbOn ? { color: VIOLET, k: 0.4 } : undefined, "f");
+      drawChar(fr, T, { ...FRIEND, jacket: "#f4f4f4", dress: "#f4f4f4", pants: "#f4f4f4" }, { mode: "stand", expr: orbOn ? "shock" : "nervous", look: -0.2 }, undefined, "f");
       calm.mesh.visible = tw; calm.mesh.position.set(orbOn ? -1.0 : 1.4, 0, orbOn ? -0.4 : -1.4);
       drawChar(calm, T, CALM, { mode: "stand", expr: "smile", look: orbOn ? 0.6 : -0.4, prop: orbOn ? ["hold", () => undefined, 0.85] : null }, orbOn ? { color: VIOLET, k: 0.35 } : undefined, "c");
       crowd.forEach((c, i) => drawChar(c, T, GRUNT(i), { mode: "stand", expr: tw ? "shock" : "stern", look: (i - 2.5) * -0.2 }, undefined, `cr${i}`));
@@ -323,7 +323,7 @@ export const homeGateSet = (T0: number, GO: number): Set2 => {
       const go = ease(ramp(T, GO + 0.4, GO + 2.4));
       you_.mesh.position.set(lerp(0.4, 0.6, go), 0, lerp(0.4, -2.0, go));
       fr.mesh.position.set(-0.6, 0, 0.7);
-      drawChar(you_, T, REAPER, { mode: go > 0 && go < 1 ? "stroll" : "stand", phase: T * 2, expr: T > GO ? "smile_closed" : "smile", look: T > GO ? -0.4 : -0.5 }, { color: BLUE, k: 0.15 }, "y");
+      drawChar(you_, T, REAPER, { mode: go > 0 && go < 1 ? "stroll" : "stand", phase: T * 2, expr: T > GO ? "smile_closed" : "smile", look: T > GO ? -0.4 : -0.5 }, undefined, "y");
       drawChar(fr, T, FRIEND, { mode: "stand", expr: T > GO ? "smile_closed" : "laugh", look: 0.5, wave: T > GO + 0.6 ? T * 6 : undefined }, undefined, "f");
       return camLerp({ pos: [0.1, 1.4, 6.0], look: [0, 1.6, -0.5], fov: 48, focus: 5.6, cInf: 3 }, { pos: [-0.6, 1.5, 5.4], look: [0.3, 1.6, -1.6], fov: 48, focus: 6.4, cInf: 3 }, ease((T - T0) / 3.5));
     },
