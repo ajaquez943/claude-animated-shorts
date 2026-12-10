@@ -353,6 +353,53 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
 
+/** titan faces. creepy (plain titans): too-wide staring eyes with pinprick pupils, sunken sockets, a huge stretched grin full of
+ *  teeth. angry (shifters, eyeGlow set): heavy V brow, shadowed glowing slit eyes, clenched bared teeth, nose ridges. */
+const titanFace = (p: Pen, cx: number, cy: number, W: number, look: number, angry: boolean, expr: Expr, skin: string, eyeGlow?: string, glow = 0) => {
+  const u = W / 100, sock = mul(skin, [0.62, 0.5, 0.5]), gum = "#7a1a22", tooth = "#f4ecd8";
+  if (!angry) {
+    for (const side of [-1, 1]) { // sunken sockets, bulging eyes (one a bit bigger), pinprick pupils
+      const x = cx + side * 17 * u, r = side < 0 ? 12.5 : 11;
+      { const g = p.g; g.save(); g.globalAlpha = 0.55; p.ell(x, cy - 1 * u, (r + 6) * u, (r + 4) * u, "#3a1424", 0); g.globalAlpha = 0.6; p.ell(x, cy, (r + 3) * u, (r + 1.5) * u, "#2a0a18", 0); g.restore(); }
+      p.ell(x, cy - 1 * u, r * u, (r - 1.5) * u, "#fffaf0", 2.6 * u);
+      for (let v = 0; v < 3; v++) { const a0 = (side * 0.4 + v * 0.9) % 6.28; p.stroke([[x + Math.cos(a0) * r * 0.95 * u, cy - u + Math.sin(a0) * r * 0.8 * u], [x + Math.cos(a0) * r * 0.55 * u, cy - u + Math.sin(a0) * r * 0.45 * u]], 0.8 * u, "#d04040"); }
+      p.ell(x + look * 4 * u + side * 1.2 * u, cy - 1.5 * u, 2.2 * u, 2.2 * u, "#120808", 0);
+      p.stroke([[x - 9 * u, cy + (r + 2) * u], [x + 9 * u, cy + (r + 3.5) * u]], 1.6 * u, mul(skin, [0.55, 0.45, 0.45]));
+    }
+    p.stroke([[cx - 2 * u, cy + 4 * u], [cx - 5 * u, cy + 12 * u], [cx + 1 * u, cy + 13 * u]], 2.4 * u);
+    // the grin: a wide crescent from cheek to cheek, two rows of square teeth
+    const L = 38 * u, top = cy + 16 * u, open = expr === "shock" ? 16 * u : 11 * u, pts: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const t = i / 16, x = cx - L + 2 * L * t; pts.push([x, top + Math.pow(Math.abs(t - 0.5) * 2, 2) * -9 * u + 3 * u * Math.sin(t * Math.PI)]); }
+    for (let i = 16; i >= 0; i--) { const t = i / 16, x = cx - L + 2 * L * t; pts.push([x, top + Math.pow(Math.abs(t - 0.5) * 2, 2) * -9 * u + (3 * u + open) * Math.sin(t * Math.PI)]); }
+    p.poly(pts, gum, 0);
+    p.g.save(); p.clip(pts, () => {
+      for (let i = 0; i < 14; i++) { const t = (i + 0.5) / 14, x = cx - L + 2 * L * t, y0 = top + Math.pow(Math.abs(t - 0.5) * 2, 2) * -9 * u + 3 * u * Math.sin(t * Math.PI), h = open * 0.42 * Math.sin(t * Math.PI) + 2 * u;
+        p.poly([[x - 2.4 * u, y0 - u], [x + 2.4 * u, y0 - u], [x + 2.4 * u, y0 + h], [x - 2.4 * u, y0 + h]], tooth, 1 * u);
+        const yb = top + Math.pow(Math.abs(t - 0.5) * 2, 2) * -9 * u + (3 * u + open) * Math.sin(t * Math.PI);
+        p.poly([[x - 2.4 * u, yb + u], [x + 2.4 * u, yb + u], [x + 2.4 * u, yb - h * 0.8], [x - 2.4 * u, yb - h * 0.8]], tooth, 1 * u); }
+    }); p.g.restore();
+    p.poly(pts, null, 2.6 * u);
+    for (const side of [-1, 1]) p.stroke([[cx + side * (L + 1 * u), top - 10 * u], [cx + side * (L + 5 * u), top - 2 * u]], 1.8 * u, mul(skin, [0.55, 0.45, 0.45]));
+    return;
+  }
+  for (const side of [-1, 1]) { // shadowed sockets, glowing slits, heavy brow
+    const x = cx + side * 15 * u;
+    p.ell(x, cy, 14 * u, 9 * u, sock, 0);
+    p.poly([[x - 9 * u, cy - side * 0 * u + 1 * u], [x + 9 * u, cy + 1 * u], [x + side * 6 * u, cy + 4 * u], [x - side * 6 * u, cy + 4 * u]], "#fff8e0", 1.6 * u);
+    p.poly([[cx + side * 3 * u, cy - 6 * u], [cx + side * 29 * u, cy - 14 * u], [cx + side * 30 * u, cy - 9 * u], [cx + side * 5 * u, cy - 1 * u]], mul(skin, [0.5, 0.4, 0.4]), 2 * u);
+  }
+  if (eyeGlow && glow > 0) for (const side of [-1, 1]) glowEye(p, cx + side * 15 * u, cy + 1 * u, u, eyeGlow, glow);
+  for (const side of [-1, 1]) p.stroke([[cx + side * 3 * u, cy + 3 * u], [cx + side * 6 * u, cy + 12 * u]], 1.8 * u, mul(skin, [0.55, 0.45, 0.45]));
+  const mw = 24 * u, my = cy + 20 * u, mh = expr === "pained" || expr === "shock" ? 12 * u : 8 * u;
+  const mp: P2[] = [[cx - mw, my - 2 * u], [cx + mw, my - 2 * u], [cx + mw * 0.9, my + mh], [cx - mw * 0.9, my + mh]];
+  p.poly(mp, gum, 0);
+  p.clip(mp, () => { p.poly([[cx - mw, my - 3 * u], [cx + mw, my - 3 * u], [cx + mw, my + mh + u], [cx - mw, my + mh + u]], tooth, 0);
+    for (let i = -5; i <= 5; i++) p.stroke([[cx + i * 4.4 * u, my - 2 * u], [cx + i * 4.4 * u, my + mh]], 1.2 * u, "#8a7a6a");
+    p.stroke([[cx - mw, my + mh * 0.48], [cx + mw, my + mh * 0.48]], 1.6 * u, "#5a2a2a"); });
+  p.poly(mp, null, 2.6 * u);
+  for (const side of [-1, 1]) p.stroke([[cx + side * (mw + 2 * u), my - 8 * u], [cx + side * (mw + 4 * u), my + mh + 2 * u]], 1.8 * u, mul(skin, [0.55, 0.45, 0.45]));
+};
+
 /** glowing eye: additive halo + bright core over whatever eye shape is drawn */
 const glowEye = (p: Pen, x: number, y: number, u: number, col: string, k: number) => {
   const g = p.g, M = g.getTransform(), [qx, qy] = p.P(x, y + 1.5 * u), sc = Math.hypot(M.a, M.b), R = 20 * u * sc;
@@ -803,7 +850,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie" && o.hat !== "spiky";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.eyeGlow, o.glow ?? 0);
+  if (o.titan) titanFace(p, 300, hc, W, look, !!o.eyeGlow, expr, skin, o.eyeGlow, o.glow ?? 0);
+  else faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.eyeGlow, o.glow ?? 0);
   if (o.longHair && o.hair) { // side locks framing the face, over the cheeks' outer edge
     const col = o.hair;
     for (const sd of [-1, 1]) {

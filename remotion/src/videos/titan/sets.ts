@@ -35,7 +35,7 @@ export const hookSet = (T0: number, T1: number): Set2 => {
     update: (t, T) => {
       const up = ease(ramp(T, T0 + 1.1, T0 + 2.4));
       drawChar(you, T, HERO, { mode: "sit", expr: T < T0 + 0.9 ? "dazed" : "shock", look: 0, headTilt: T < T0 + 0.9 ? 12 : -6 }, undefined, "y");
-      drawChar(peek, T, TITAN(0), { mode: "stand", expr: "grin", look: 0.3, headTilt: -8 }, undefined, "p");
+      drawChar(peek, T, TITAN(0), { mode: "stand", expr: "grin", look: 0.6, headTilt: -14 }, undefined, "p");
       peek.mesh.position.y = lerp(-6, 6.5, ease(ramp(T, T0 + 0.8, T0 + 2.6)));
       q.draw(`${fq(T)}`, (g) => drawWord(g, "!?", 300, 300, (T - T0 - 0.9) / 0.9, 150, "#ffffff"));
       const c: CamT = camLerp({ pos: [0.3, 0.75, 2.6], look: [0, 0.8, 0.6], fov: 44, focus: 2.0, cInf: 5 }, { pos: [0.6, 0.9, 4.4], look: [-0.5, 7.5, -20], fov: 52, focus: 3.8, cInf: 1 }, up);
@@ -50,17 +50,22 @@ export const wallsSet = (T0: number, T1: number): Set2 => {
   ground(root, "#ffffff", 300, 60, cobbles()); town(root, 40, 4, 2.6, 6);
   const out = ground(root, "#ffffff", 300, -150, grassTex()); out.position.z = -150;
   bigWall(root, 0, 18, 400);
-  const ts = [0, 1, 2, 3, 4, 5].map((i) => { const c = bigCard(7 + hash(i, 1) * 5); c.mesh.position.set(-14 + i * 6 + hash(i, 2) * 3, 0, -14 - hash(i, 3) * 22); root.add(c.mesh); return c; });
+  const N = 7, ts = Array.from({ length: N }, (_, i) => { const c = bigCard(12 + hash(i, 1) * 6, 0.8); root.add(c.mesh); return c; });
+  const POS: [number, number][] = [[-7, -4], [5, -3.5], [-1, -11], [10, -14], [-12, -16], [3, -22], [-6, -28]];
   for (let i = 0; i < 10; i++) tree(root, -40 + i * 9, -60 - hash(i, 5) * 20, 1.6);
-  const me = charCard(); me.mesh.position.set(0, 18.6, -0.8); root.add(me.mesh);
+  const me = charCard(); me.mesh.position.set(0, 18.6, -0.9); root.add(me.mesh);
   lights(root, "#fff1d6", 2.3, "#dcecff", "#7a9a5a", 1.1, [4, 9, 6]);
   return {
     root, light: "day", bg: "#2a7ae8",
     update: (t, T) => {
-      ts.forEach((c, i) => { drawChar(c, T, TITAN(i), { mode: "stroll", phase: T * 0.5 + i * 0.3, expr: i % 2 ? "grin" : "smile_closed", look: 0.3 }, undefined, `t${i}`); c.mesh.position.z += 0; c.mesh.position.x = -14 + i * 6 + hash(i, 2) * 3 + Math.sin(T * 0.3 + i) * 0.5; });
+      ts.forEach((c, i) => {
+        const [x, z] = POS[i], up = i < 2; // the two at the wall reach up it
+        c.mesh.position.set(x + (up ? 0 : Math.sin(T * 0.3 + i) * 0.8), 0, z);
+        drawChar(c, T, TITAN(i), { mode: up ? "stand" : "stroll", phase: T * 0.45 + i * 0.3, expr: i % 3 === 0 ? "shock" : "grin", look: (i % 2 ? -1 : 1) * 0.2, headTilt: up ? -10 : (i % 2 ? 9 : -7), wave: up ? 0.7 + 0.3 * Math.sin(T * 2 + i) : undefined }, undefined, `t${i}`);
+      });
       drawChar(me, T, HERO, { mode: "stand", expr: "nervous", look: -0.4 }, undefined, "me");
-      const k = ease(ramp(T, T0, T1));
-      return camLerp({ pos: [0.5, 19.7, 2.4], look: [0, 19.5, -0.8], fov: 46, focus: 3.2, cInf: 4 }, { pos: [0.9, 22.5, 5.5], look: [0, 12, -25], fov: 54, focus: 6.4, cInf: 1.5 }, k);
+      const k = ease(ramp(T, T0 + 1.2, T1 - 0.2));
+      return camLerp({ pos: [0.4, 19.9, 2.2], look: [0, 19.5, -0.9], fov: 46, focus: 3.1, cInf: 4 }, { pos: [0.5, 31, 7], look: [0, 6, -20], fov: 56, focus: 26, cInf: 1 }, k);
     },
   };
 };
