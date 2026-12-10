@@ -47,8 +47,8 @@ export const hookSet = (T0: number, T1: number): Set2 => {
 // ================================================================ 2. on top of the wall: the town inside, titans walking outside
 export const wallsSet = (T0: number, T1: number): Set2 => {
   const root = new THREE.Group(); day(root);
-  ground(root, "#ffffff", 300, 60, cobbles()); town(root, 40, 4, 2.6, 6);
-  const out = ground(root, "#ffffff", 300, -150, grassTex()); out.position.z = -150;
+  ground(root, "#ffffff", 300, 151, cobbles()); town(root, 40, 4, 2.6, 6);
+  const out = ground(root, "#ffffff", 300, -151, grassTex()); out.position.y = 0.005;
   bigWall(root, 0, 18, 400);
   const N = 7, ts = Array.from({ length: N }, (_, i) => { const c = bigCard(12 + hash(i, 1) * 6, 0.8); root.add(c.mesh); return c; });
   const POS: [number, number][] = [[-7, -4], [5, -3.5], [-1, -11], [10, -14], [-12, -16], [3, -22], [-6, -28]];
