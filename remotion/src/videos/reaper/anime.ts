@@ -115,3 +115,80 @@ export const animeShadows = (root: THREE.Object3D) => {
     }
   });
 };
+
+/** key light direction in view space (xy), updated each frame by the comp; shared by every character card */
+export const CARD_LIGHT = { value: new THREE.Vector2(-0.6, 0.8) };
+
+const CARD_PARS = /* glsl */ `
+uniform vec2 uKey;
+uniform sampler2D uBlur;
+uniform vec3 uCardShadow;
+uniform vec3 uCardRim;
+float bA( vec2 uv ) { return texture2D( uBlur, uv ).a; }
+`;
+// 2.5D volume: a blurred copy of the silhouette acts as a soft height field, lit from the key light direction
+const CARD_SHADE = /* glsl */ `
+#include <map_fragment>
+{
+  vec2 L = normalize( uKey ) * vec2( 1.0, 0.6 );
+  float b = bA( vMapUv );
+  float d = bA( vMapUv + L * 0.05 ) - bA( vMapUv - L * 0.05 );
+  float edge = clamp( 1.0 - b, 0.0, 1.0 );
+  float lum = dot( diffuseColor.rgb, vec3( 0.299, 0.587, 0.114 ) );
+  float body = smoothstep( 0.07, 0.14, lum );
+  float away = smoothstep( 0.02, 0.22, d ), toward = smoothstep( 0.02, 0.22, -d );
+  diffuseColor.rgb *= mix( vec3( 1.0 ), uCardShadow * 0.92, away * body );
+  diffuseColor.rgb *= mix( 0.92, 1.05, clamp( vMapUv.y * 1.4 - 0.2, 0.0, 1.0 ) );
+  diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * 1.15 + 0.03, toward * ( 1.0 - smoothstep( 0.35, 0.6, edge ) ) * body );
+  diffuseColor.rgb += uCardRim * toward * smoothstep( 0.3, 0.55, edge ) * body * ( 0.5 + 0.5 * lum );
+}
+`;
+
+type CardShade = { src: THREE.Texture; cv: HTMLCanvasElement; g: CanvasRenderingContext2D; tmp: HTMLCanvasElement; tg: CanvasRenderingContext2D; tex: THREE.CanvasTexture; ver: number };
+const SHADED: CardShade[] = [];
+
+/** volume shading for character cards (opaque canvas cards that cast shadows) */
+export const animeCards = (root: THREE.Object3D, look: AnimeLook) => {
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const mat = m.material as THREE.MeshBasicMaterial;
+    if (!(mat.isMeshBasicMaterial && mat.map && (mat.map as THREE.CanvasTexture).isCanvasTexture && mat.alphaTest > 0 && mat.blending === THREE.NormalBlending && mat.depthWrite && m.geometry.type === "PlaneGeometry")) return;
+    if (mat.userData.animeCard) return;
+    mat.userData.animeCard = true;
+    const img = mat.map!.image as HTMLCanvasElement;
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.width / 4); cv.height = Math.round(img.height / 4);
+    const tex = new THREE.CanvasTexture(cv);
+    const tmp = document.createElement("canvas"); tmp.width = cv.width; tmp.height = cv.height;
+    const cs: CardShade = { src: mat.map!, cv, g: cv.getContext("2d")!, tmp, tg: tmp.getContext("2d", { willReadFrequently: true })!, tex, ver: -1 };
+    SHADED.push(cs);
+    const sh = new THREE.Color(look.shadow).lerp(new THREE.Color("#ffffff"), 0.1), rim = new THREE.Color(look.rim).lerp(new THREE.Color("#fff2c0"), 0.4).multiplyScalar(0.8);
+    mat.onBeforeCompile = (s) => {
+      s.uniforms.uKey = CARD_LIGHT; s.uniforms.uBlur = { value: tex };
+      s.uniforms.uCardShadow = { value: sh }; s.uniforms.uCardRim = { value: rim };
+      s.fragmentShader = s.fragmentShader.replace("void main() {", CARD_PARS + "\nvoid main() {").replace("#include <map_fragment>", CARD_SHADE);
+    };
+    mat.customProgramCacheKey = () => "animeCard4";
+    mat.needsUpdate = true;
+  });
+};
+
+/** refresh the blurred silhouettes of cards that were redrawn this frame */
+export const updateCardShading = () => {
+  for (const c of SHADED) {
+    if (c.src.version === c.ver) continue;
+    c.ver = c.src.version;
+    const w = c.cv.width, h = c.cv.height;
+    // solid silhouette only (auras and glows are semi-transparent), then blurred into a soft height field
+    c.tg.clearRect(0, 0, w, h);
+    c.tg.drawImage(c.src.image as HTMLCanvasElement, 0, 0, w, h);
+    const id = c.tg.getImageData(0, 0, w, h), px = id.data;
+    for (let i = 3; i < px.length; i += 4) px[i] = px[i] > 235 ? 255 : 0;
+    c.tg.putImageData(id, 0, 0);
+    c.g.clearRect(0, 0, w, h);
+    c.g.filter = `blur(${Math.round(w * 0.07)}px)`;
+    c.g.drawImage(c.tmp, 0, 0);
+    c.g.filter = "none";
+    c.tex.needsUpdate = true;
+  }
+};

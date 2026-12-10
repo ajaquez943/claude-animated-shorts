@@ -15,7 +15,7 @@ import { CAPTIONS, FADE_AT, FPS, SHOTS, Shot, sceneTime, shotAt } from "./story"
 import { captionAt, drawCaption } from "../no-pain/captions";
 import { DAY_SEA, LOOK, STORM } from "../pirate-test/scene";
 import { Cam2 } from "../pirate/sets";
-import { ANIME_DAY, ANIME_NIGHT, animeShade, animeShadows } from "./anime";
+import { ANIME_DAY, ANIME_NIGHT, CARD_LIGHT, animeCards, updateCardShading, animeShade, animeShadows } from "./anime";
 
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number; anime: number };
 const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 1, anime: 1, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
@@ -44,6 +44,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
     if (on.anime > 0) {
       animeShade(s.root, night ? ANIME_NIGHT : ANIME_DAY);
       animeShadows(s.root);
+      animeCards(s.root, night ? ANIME_NIGHT : ANIME_DAY);
       // aerial perspective: distant buildings fade toward the horizon colour
       if (s.fog === undefined) s.fog = night ? new THREE.Fog("#2a2058", 45, 190) : new THREE.Fog("#a6dcff", 38, 175);
     }
@@ -76,6 +77,12 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   cam.up.copy(up);
   cam.lookAt(...c.look);
   cam.updateMatrixWorld();
+  updateCardShading();
+  // key light direction for the character card shading, in view space
+  set.root.traverse((o) => {
+    const d = o as THREE.DirectionalLight;
+    if (d.isDirectionalLight) { const v = d.position.clone().normalize().transformDirection(cam.matrixWorldInverse); if (Math.hypot(v.x, v.y) > 0.05) CARD_LIGHT.value.set(v.x, v.y); }
+  });
   noInkFallback(set.root);
   cam.getWorldDirection(fwd);
   fpt.set(...c.look);
