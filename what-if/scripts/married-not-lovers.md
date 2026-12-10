@@ -11,7 +11,8 @@ NARRATOR: But then you get stuck in the rain with one umbrella, and you're both 
 NARRATOR: And she grabs your hand. And nobody's even watching.
 NARRATOR: Then she gets sick, and you take care of her all night.
 AKARI: "Why are you being so nice to me?"
-NARRATOR: And you realize, you don't even know.
+NARRATOR: And you don't even know.
+NARRATOR: Then you realize, you might like her a little.
 NARRATOR: Then you finally get enough points. And the note on the fridge just says...
 AKARI: "Don't switch."
 NARRATOR: So, would you switch? Or would you stay with Akari?
