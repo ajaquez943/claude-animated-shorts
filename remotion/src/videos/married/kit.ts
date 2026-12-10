@@ -12,7 +12,7 @@ const SHIRT = "#cfe6ff", LOAFER = "#6a3a22";
 export const ME: Outfit = { ...YOU, jacket: NAVY, shirt: WHITE, pants: "#3a3f52", tie: "#c0304a" };
 const GIRL = (hair: string, knit: string, bow: string, skirt: string, socks: string, skin: string): Outfit =>
   ({ jacket: SHIRT, knit, bow, skirt, pants: skirt, legs: skin, socks, boots: LOAFER, hat: "hair", hair, skin, longHair: true });
-export const AKARI: Outfit = { ...GIRL("#ff8ad8", "#fbf8f2", "#2c3a8a", "#2c3a7a", "#3a2a2a", SKINS[1]), buns: true };
+export const AKARI: Outfit = GIRL("#ff8ad8", "#fbf8f2", "#2c3a8a", "#2c3a7a", "#3a2a2a", SKINS[1]);
 /** at home: white sweater, navy ribbon, navy skirt, warm socks */
 export const AKARI_HOME: Outfit = { ...AKARI, jacket: "#fbf8f2", knit: undefined, socks: "#8a5a3a", boots: "#8a5a3a" };
 /** sick night: pink pajamas */
