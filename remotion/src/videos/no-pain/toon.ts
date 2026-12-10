@@ -21,6 +21,10 @@ export type Outfit = {
   /** what-if mascot extras (all optional; unset = bridge cast unchanged): beanie pom colour + glow 0..1,
    *  round glasses frame colour, puffer vest colour (worn over `jacket`, which then reads as the shirt/sleeves) */
   pom?: string; glow?: number; glasses?: string; vest?: string;
+  /** romcom blush on the cheeks 0..1 */
+  blush?: number;
+  /** long hair (with hat "hair"): a back layer down past the shoulders + two side locks framing the face */
+  longHair?: boolean;
   /** open jacket look: torso shows `shirt`, plain front panels + collar in `jacket` (sleeves stay `jacket`) */
   shirt?: string;
   /** eye glow colour; brightness = `glow` (0..1). Used with hat "spiky" (messy hair with swept bangs, colour = `hair`) */
@@ -452,7 +456,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       p.shadedFill(pom, lit, o.glow ? lit : mul(pc, SH_FELT), light, 15 * u, 0.4);
       p.poly(pom, null, ow * 0.85);
     } else p.poly(arc, null, ow);
-    if (o.hat === "hair") {
+    if (o.hat === "hair" && !o.longHair) {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
     }
@@ -579,6 +583,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
       footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
     }
+  }
+  if (o.longHair && o.hair) { // back layer of long hair, behind the torso and head
+    const col = o.hair, hx = 300, R0 = H.a * 1.1, bot = chin + 0.62 * HH, top = hc - H.b * 1.02, pts: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const a = Math.PI + (i / 16) * Math.PI; pts.push([hx + Math.cos(a) * R0, hc + Math.sin(a) * (hc - top)]); }
+    pts.push([hx + R0 * 1.04, hc + 0.5 * H.b], [hx + R0 * 1.12, bot - 0.2 * HH]);
+    for (let i = 0; i <= 8; i++) { const t = i / 8, x = hx + R0 * 1.12 * (1 - 2 * t); pts.push([x, bot + (i % 2 ? -7 * u : 5 * u) + 6 * u * Math.sin(t * Math.PI)]); }
+    pts.push([hx - R0 * 1.12, bot - 0.2 * HH], [hx - R0 * 1.04, hc + 0.5 * H.b]);
+    p.shadedFill(pts, col, mul(col, SH_FELT), light, H.a, 0.35);
+    p.poly(pts, null, ow);
+    for (const sd of [-1, 1]) p.stroke([[hx + sd * R0 * 0.75, hc + 0.6 * H.b], [hx + sd * R0 * 0.88, bot - 0.15 * HH]], 1.4 * u, mul(col, SH_FELT));
   }
   // ---- upper body: rotates about the hips (tilt + a small weight-shift sway on every step) ----
   const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : 0;
@@ -723,6 +737,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie" && o.hat !== "spiky";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.eyeGlow, o.glow ?? 0);
+  if (o.longHair && o.hair) { // side locks framing the face, over the cheeks' outer edge
+    const col = o.hair;
+    for (const sd of [-1, 1]) {
+      const lock: P2[] = [[300 + sd * 0.7 * H.a, hc - 0.62 * H.b], [300 + sd * 1.08 * H.a, hc - 0.2 * H.b], [300 + sd * 1.1 * H.a, chin + 0.2 * HH],
+        [300 + sd * 1.0 * H.a, chin + 0.42 * HH], [300 + sd * 0.86 * H.a, chin + 0.16 * HH], [300 + sd * 0.82 * H.a, hc + 0.3 * H.b]];
+      p.shadedFill(lock, col, mul(col, SH_FELT), light, H.a, 0.35); p.poly(lock, null, ow);
+    }
+  }
+  if (o.blush && o.blush > 0) { // romcom blush: soft pink ovals + three tiny hatch marks per cheek
+    const g = p.g; g.save(); g.globalAlpha = 0.75 * Math.min(1, o.blush);
+    for (const side of [-1, 1]) {
+      const bx = 300 + side * 27 * u + facing * 6 * u, by = hc + 11 * u;
+      p.ell(bx, by, 11 * u, 6 * u, "#ff7a9a", 0);
+      for (let i = -1; i <= 1; i++) p.stroke([[bx + i * 5 * u + 2 * u, by - 3 * u], [bx + i * 5 * u - 2 * u, by + 3 * u]], 1.6 * u, "#e0406a");
+    }
+    g.restore();
+  }
   p.rot = null;
 };
 
