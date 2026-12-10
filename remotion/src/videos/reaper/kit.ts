@@ -1,3 +1,4 @@
+import { AuraRig } from "./aurafx";
 // Kit for "What If You Became the Reaper in Bleach?" (Crazy Theory #6). Everything here is an original design:
 // black robes, a giant cleaver sword, a white walled spirit city. Built on the shared engine (../no-pain).
 import * as THREE from "three";
@@ -33,7 +34,18 @@ export const holdBlade = (final = false) => (p: Pen, hx: number, hy: number, u: 
 export const charCard = (w = 1.05) => new Card(w, { res: 1.3 });
 export const fq = (T: number) => Math.round(T * 30);
 /** a character with an aura (k > 0) or plain */
-export const drawChar = (c: Card, T: number, o: Outfit, opts: FrontOpts, aura?: { color: string; k: number }, key = "") =>
+const RIGS = new WeakMap<Card, AuraRig>();
+export const drawChar = (c: Card, T: number, o: Outfit, opts: FrontOpts, aura?: { color: string; k: number }, key = "") => {
+  const k = aura?.k ?? 0;
+  let rig = RIGS.get(c);
+  if (!rig && k > 0.02) {
+    const w = (c.mesh.geometry as THREE.PlaneGeometry).parameters.width;
+    rig = new AuraRig(aura!.color, w * 1.5); RIGS.set(c, rig); c.mesh.add(rig.group);
+  }
+  rig?.update(T, opts.mode === "sit" ? k * 0.6 : k);
+  drawCard(c, T, o, opts, aura, key);
+};
+const drawCard = (c: Card, T: number, o: Outfit, opts: FrontOpts, aura?: { color: string; k: number }, key = "") =>
   c.draw(`${fq(T)}|${key}|${JSON.stringify(opts)}|${aura?.k.toFixed(2)}`, (g) => {
     if (aura && aura.k > 0.01) drawYouAura(g, { ...o, eyeGlow: aura.color, glow: aura.k }, { seed: 42, ...opts }, { color: aura.color, t: T, k: aura.k });
     else bodyFront(new Pen(g), o, { seed: 42, ...opts });
