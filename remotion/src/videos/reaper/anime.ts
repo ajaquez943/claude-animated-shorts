@@ -4,14 +4,39 @@
 // - a soft sky-coloured rim on surfaces that turn away from the camera
 import * as THREE from "three";
 
-export type AnimeLook = { shadow: string; core: number; rim: string; rimK: number; edge: number };
-export const ANIME_DAY: AnimeLook = { shadow: "#9a90d8", core: 0.8, rim: "#bfe8ff", rimK: 0.22, edge: 0.02 };
-export const ANIME_NIGHT: AnimeLook = { shadow: "#6e62b8", core: 0.75, rim: "#9a8cff", rimK: 0.3, edge: 0.02 };
+export type AnimeLook = { shadow: string; core: number; rim: string; rimK: number; edge: number; grain: number };
+export const ANIME_DAY: AnimeLook = { shadow: "#9a90d8", core: 0.8, rim: "#bfe8ff", rimK: 0.3, edge: 0.03, grain: 0.14 };
+export const ANIME_NIGHT: AnimeLook = { shadow: "#6e62b8", core: 0.75, rim: "#9a8cff", rimK: 0.35, edge: 0.03, grain: 0.12 };
 
 const GRADIENT = /* glsl */ `
 uniform vec3 uShadowTint;
 uniform float uCore;
 uniform float uEdge;
+uniform float uGrain;
+uniform float uWood;
+varying vec3 vWPos;
+float h3( vec3 p ) { p = fract( p * 0.3183099 + 0.1 ); p *= 17.0; return fract( p.x * p.y * p.z * ( p.x + p.y + p.z ) ); }
+float vnoise( vec3 x ) {
+  vec3 i = floor( x ), f = fract( x ); f = f * f * ( 3.0 - 2.0 * f );
+  return mix( mix( mix( h3( i ), h3( i + vec3( 1, 0, 0 ) ), f.x ), mix( h3( i + vec3( 0, 1, 0 ) ), h3( i + vec3( 1, 1, 0 ) ), f.x ), f.y ),
+              mix( mix( h3( i + vec3( 0, 0, 1 ) ), h3( i + vec3( 1, 0, 1 ) ), f.x ), mix( h3( i + vec3( 0, 1, 1 ) ), h3( i + vec3( 1, 1, 1 ) ), f.x ), f.y ), f.z );
+}
+// painted surface: soft blotches + fine brush streaks; wood: warped grain rings and plank seams
+vec3 paintTex( vec3 c ) {
+  vec3 p = vWPos;
+  float blot = vnoise( p * 0.9 ) * 0.6 + vnoise( p * 2.7 ) * 0.4;
+  float streak = vnoise( vec3( p.x * 9.0, p.y * 1.2, p.z * 9.0 ) );
+  float k = ( blot - 0.5 ) * 1.0 + ( streak - 0.5 ) * 0.5;
+  c *= 1.0 + k * uGrain;
+  if ( uWood > 0.5 ) {
+    float along = abs( p.x ) > 0.0 ? p.x : 0.0;
+    float g = sin( ( p.y * 14.0 + p.z * 3.0 + vnoise( p * vec3( 0.6, 3.0, 3.0 ) ) * 6.0 ) ) * 0.5 + 0.5;
+    float seam = smoothstep( 0.04, 0.0, abs( fract( p.y * 2.2 + p.z * 0.0 ) - 0.5 ) - 0.46 );
+    c *= 0.86 + 0.2 * g;
+    c *= 1.0 - 0.35 * seam;
+  }
+  return c;
+}
 vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) {
   float d = dot( normal, lightDirection );
   float aa = max( fwidth( d ), 1e-4 ) + uEdge;
@@ -34,18 +59,26 @@ const RIM = /* glsl */ `
 const patch = (m: THREE.MeshToonMaterial, look: AnimeLook) => {
   if (m.userData.anime) return;
   m.userData.anime = true;
+  const hsl = m.color.getHSL({ h: 0, s: 0, l: 0 });
+  const wood = !m.map && hsl.h > 0.02 && hsl.h < 0.11 && hsl.s > 0.3 && hsl.l > 0.12 && hsl.l < 0.42;
   const shadow = new THREE.Color(look.shadow), rim = new THREE.Color(look.rim).multiplyScalar(look.rimK);
   m.onBeforeCompile = (s) => {
     s.uniforms.uShadowTint = { value: shadow };
     s.uniforms.uCore = { value: look.core };
     s.uniforms.uEdge = { value: look.edge };
     s.uniforms.uRim = { value: rim };
+    s.uniforms.uGrain = { value: look.grain };
+    s.uniforms.uWood = { value: wood ? 1 : 0 };
+    s.vertexShader = s.vertexShader
+      .replace("void main() {", "varying vec3 vWPos;\nvoid main() {")
+      .replace("#include <project_vertex>", "#include <project_vertex>\n  vWPos = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;");
     s.fragmentShader = s.fragmentShader
       .replace("#include <gradientmap_pars_fragment>", GRADIENT)
       .replace("void main() {", "uniform vec3 uRim;\nvoid main() {")
+      .replace("#include <color_fragment>", "#include <color_fragment>\n  diffuseColor.rgb = paintTex( diffuseColor.rgb );")
       .replace("#include <opaque_fragment>", RIM);
   };
-  m.customProgramCacheKey = () => `anime-${look.shadow}-${look.rim}`;
+  m.customProgramCacheKey = () => `anime2-${wood ? 1 : 0}`;
   m.needsUpdate = true;
 };
 
@@ -55,5 +88,30 @@ export const animeShade = (root: THREE.Object3D, look: AnimeLook) => {
     const mats = (o as THREE.Mesh).material;
     if (!mats) return;
     (Array.isArray(mats) ? mats : [mats]).forEach((m) => { if ((m as THREE.MeshToonMaterial).isMeshToonMaterial) patch(m as THREE.MeshToonMaterial, look); });
+  });
+};
+
+/** soft cast shadows from the set's key light: toon meshes cast and receive, character cards cast their silhouettes */
+export const animeShadows = (root: THREE.Object3D) => {
+  let key: THREE.DirectionalLight | null = null;
+  root.traverse((o) => { if (!key && (o as THREE.DirectionalLight).isDirectionalLight) key = o as THREE.DirectionalLight; });
+  if (!key) return;
+  const d = key as THREE.DirectionalLight;
+  d.position.normalize().multiplyScalar(40);
+  d.castShadow = true;
+  d.shadow.mapSize.set(4096, 4096);
+  const sc = d.shadow.camera as THREE.OrthographicCamera;
+  sc.left = sc.bottom = -24; sc.right = sc.top = 24; sc.near = 1; sc.far = 100; sc.updateProjectionMatrix();
+  d.shadow.bias = -0.0006; d.shadow.normalBias = 0.03; d.shadow.radius = 5;
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const mat = m.material as THREE.Material & { map?: THREE.Texture | null; alphaTest?: number };
+    if ((mat as THREE.MeshToonMaterial).isMeshToonMaterial) { m.castShadow = true; m.receiveShadow = true; return; }
+    const basic = mat as THREE.MeshBasicMaterial;
+    if (basic.isMeshBasicMaterial && basic.map && (basic.map as THREE.CanvasTexture).isCanvasTexture && basic.alphaTest > 0 && basic.blending === THREE.NormalBlending && basic.depthWrite && m.geometry.type === "PlaneGeometry") {
+      m.castShadow = true;
+      m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: basic.map, alphaTest: 0.5, side: THREE.DoubleSide });
+    }
   });
 };

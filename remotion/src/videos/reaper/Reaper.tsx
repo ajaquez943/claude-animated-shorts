@@ -15,7 +15,7 @@ import { CAPTIONS, FADE_AT, FPS, SHOTS, Shot, sceneTime, shotAt } from "./story"
 import { captionAt, drawCaption } from "../no-pain/captions";
 import { DAY_SEA, LOOK, STORM } from "../pirate-test/scene";
 import { Cam2 } from "../pirate/sets";
-import { ANIME_DAY, ANIME_NIGHT, animeShade } from "./anime";
+import { ANIME_DAY, ANIME_NIGHT, animeShade, animeShadows } from "./anime";
 
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number; anime: number };
 const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 1, anime: 1, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
@@ -33,7 +33,7 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3(), up = new THREE.Vecto
 
 const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   const f = useCurrentFrame();
-  const { camera, scene } = useThree();
+  const { camera, scene, gl } = useThree();
   const on = useMemo(toggles, []);
   // anime "vivid" look: saturated sea before the sets are built
   LOOK.vivid = on.vivid;
@@ -43,6 +43,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
     const night = new THREE.Color(s.bg).getHSL({ h: 0, s: 0, l: 0 }).l < 0.12;
     if (on.anime > 0) {
       animeShade(s.root, night ? ANIME_NIGHT : ANIME_DAY);
+      animeShadows(s.root);
       // aerial perspective: distant buildings fade toward the horizon colour
       if (s.fog === undefined) s.fog = night ? new THREE.Fog("#2a2058", 45, 190) : new THREE.Fog("#a6dcff", 38, 175);
     }
@@ -79,7 +80,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   cam.getWorldDirection(fwd);
   fpt.set(...c.look);
   fx.lens.focus = Math.max(0.2, c.focus ?? fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = (c.cInf ?? 0) * (1 - 0.75 * on.vivid);
+  fx.lens.cInf = (c.cInf ?? 0) * (on.anime > 0 ? 1.1 : 1 - 0.75 * on.vivid);
   const g = GRADES[set.light], v = on.vivid;
   fx.grade.set(v > 0 ? {
     ...g,
@@ -91,6 +92,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   flashRef.v = (c as Cam2).flash ?? 0;
   scene.background = new THREE.Color(set.bg);
   scene.fog = set.fog ?? null;
+  if (on.anime > 0 && !gl.shadowMap.enabled) { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; }
   return (
     <>
       <primitive object={set.root} dispose={null} />
