@@ -15,9 +15,10 @@ import { CAPTIONS, FADE_AT, FPS, SHOTS, Shot, sceneTime, shotAt } from "./story"
 import { captionAt, drawCaption } from "../no-pain/captions";
 import { DAY_SEA, LOOK, STORM } from "../pirate-test/scene";
 import { Cam2 } from "../pirate/sets";
+import { ANIME_DAY, ANIME_NIGHT, animeShade } from "./anime";
 
-type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 1, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number; anime: number };
+const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 1, anime: 1, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -37,7 +38,16 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   // anime "vivid" look: saturated sea before the sets are built
   LOOK.vivid = on.vivid;
   if (on.vivid > 0) Object.assign(DAY_SEA, { deep: "#0656c8", mid: "#0a9ee8", crest: "#48d8ff", foam: 0.8 });
-  const set = useMemo(() => shot.build(), [shot]);
+  const set = useMemo(() => {
+    const s = shot.build();
+    const night = new THREE.Color(s.bg).getHSL({ h: 0, s: 0, l: 0 }).l < 0.12;
+    if (on.anime > 0) {
+      animeShade(s.root, night ? ANIME_NIGHT : ANIME_DAY);
+      // aerial perspective: distant buildings fade toward the horizon colour
+      if (s.fog === undefined) s.fog = night ? new THREE.Fog("#2a2058", 45, 190) : new THREE.Fog("#a6dcff", 38, 175);
+    }
+    return s;
+  }, [shot, on]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
