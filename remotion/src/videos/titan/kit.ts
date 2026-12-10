@@ -146,7 +146,6 @@ export const bigWall = (root: THREE.Object3D, z: number, h = 18, w = 260, gate =
   if (gate) { const gw = 5; g.add(box((w - gw) / 2, h, 3, m, -(w + gw) / 4, 0, 0), box((w - gw) / 2, h, 3, m, (w + gw) / 4, 0, 0), box(gw, h - 7, 3, m, 0, 7, 0)); }
   else g.add(box(w, h, 3, m, 0, 0, 0));
   g.add(box(w, 0.6, 3.6, cap, 0, h, 0));
-  for (let i = -20; i <= 20; i++) g.add(box(0.8, 0.8, 0.6, cap, i * 6, h + 0.6, 1.4));
   g.position.z = z; root.add(g); return g;
 };
 const roofM = [toon("#c0503a"), toon("#a8402e"), toon("#b8603e")], plasterMs = ["#f0e2c4", "#e8cca8", "#f4e8d8", "#dcc0a0"].map((c) => toon(c)), timberM = toon("#5a3a22");

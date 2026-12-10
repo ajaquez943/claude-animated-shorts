@@ -25,7 +25,7 @@ const flick = (T: number, hits: number[]) => Math.max(0, ...hits.map((h) => spik
 // ================================================================ 1. you wake up in the town; a giant face peeks over the wall
 export const hookSet = (T0: number, T1: number): Set2 => {
   const root = new THREE.Group(); day(root); streetTown(root); bigWall(root, -40, 18, 260, true);
-  const peek = bigCard(16); peek.mesh.position.set(-9, -3.5, -45); root.add(peek.mesh);
+  const peek = bigCard(16); peek.mesh.position.set(-4.5, -3.5, -45); root.add(peek.mesh);
   const you = charCard(); you.mesh.position.set(0, 0, 0.6); root.add(you.mesh);
   tree(root, -1.8, -1.2, 0.7);
   const q = fx(root, 1.4); q.mesh.position.set(0.25, 1.7, 0.7);
@@ -36,7 +36,7 @@ export const hookSet = (T0: number, T1: number): Set2 => {
       const up = ease(ramp(T, T0 + 1.1, T0 + 2.4));
       drawChar(you, T, HERO, { mode: "sit", expr: T < T0 + 0.9 ? "dazed" : "shock", look: 0, headTilt: T < T0 + 0.9 ? 12 : -6 }, undefined, "y");
       drawChar(peek, T, TITAN(0), { mode: "stand", expr: "grin", look: 0.3, headTilt: -8 }, undefined, "p");
-      peek.mesh.position.y = lerp(-8, -3.5, ease(ramp(T, T0 + 0.8, T0 + 2.6)));
+      peek.mesh.position.y = lerp(-6, 6.5, ease(ramp(T, T0 + 0.8, T0 + 2.6)));
       q.draw(`${fq(T)}`, (g) => drawWord(g, "!?", 300, 300, (T - T0 - 0.9) / 0.9, 150, "#ffffff"));
       const c: CamT = camLerp({ pos: [0.3, 0.75, 2.6], look: [0, 0.8, 0.6], fov: 44, focus: 2.0, cInf: 5 }, { pos: [0.6, 0.9, 4.4], look: [-0.5, 7.5, -20], fov: 52, focus: 3.8, cInf: 1 }, up);
       return c;
@@ -52,7 +52,7 @@ export const wallsSet = (T0: number, T1: number): Set2 => {
   bigWall(root, 0, 18, 400);
   const ts = [0, 1, 2, 3, 4, 5].map((i) => { const c = bigCard(7 + hash(i, 1) * 5); c.mesh.position.set(-14 + i * 6 + hash(i, 2) * 3, 0, -14 - hash(i, 3) * 22); root.add(c.mesh); return c; });
   for (let i = 0; i < 10; i++) tree(root, -40 + i * 9, -60 - hash(i, 5) * 20, 1.6);
-  const me = charCard(); me.mesh.position.set(0.4, 18.6, 0.6); root.add(me.mesh);
+  const me = charCard(); me.mesh.position.set(0, 18.6, -0.8); root.add(me.mesh);
   lights(root, "#fff1d6", 2.3, "#dcecff", "#7a9a5a", 1.1, [4, 9, 6]);
   return {
     root, light: "day", bg: "#2a7ae8",
@@ -60,7 +60,7 @@ export const wallsSet = (T0: number, T1: number): Set2 => {
       ts.forEach((c, i) => { drawChar(c, T, TITAN(i), { mode: "stroll", phase: T * 0.5 + i * 0.3, expr: i % 2 ? "grin" : "smile_closed", look: 0.3 }, undefined, `t${i}`); c.mesh.position.z += 0; c.mesh.position.x = -14 + i * 6 + hash(i, 2) * 3 + Math.sin(T * 0.3 + i) * 0.5; });
       drawChar(me, T, HERO, { mode: "stand", expr: "nervous", look: -0.4 }, undefined, "me");
       const k = ease(ramp(T, T0, T1));
-      return camLerp({ pos: [2.2, 20.2, 4.2], look: [-0.5, 17.6, 30], fov: 50, focus: 4, cInf: 1 }, { pos: [1.6, 20.0, 3.4], look: [-1, 10, -20], fov: 54, focus: 3.2, cInf: 1.5 }, ease(ramp(T, T0 + 0.3, T0 + 2.0)) * 0.6 + k * 0.4);
+      return camLerp({ pos: [0.5, 19.7, 2.4], look: [0, 19.5, -0.8], fov: 46, focus: 3.2, cInf: 4 }, { pos: [0.9, 22.5, 5.5], look: [0, 12, -25], fov: 54, focus: 6.4, cInf: 1.5 }, k);
     },
   };
 };
@@ -85,7 +85,7 @@ export const keySet = (T0: number, GIVE: number, GONE: number, T1: number): Set2
       key.mesh.position.set(lerp(-0.25, 0.4, kk), lerp(1.25, 0.9, kk), 0.9);
       key.draw(`${fq(T)}`, (g) => keyArt(g, Math.sin(T * 3) * 0.25, 0.6 + 0.4 * Math.sin(T * 5)));
       sp.draw(`${fq(T)}`, (g) => { for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + T; const r = 120 + 40 * Math.sin(T * 4 + i); g.fillStyle = "#fff6c0"; g.beginPath(); g.arc(300 + Math.cos(a) * r, 300 + Math.sin(a) * r, 6 * ramp(T, GIVE, GIVE + 0.3), 0, Math.PI * 2); g.fill(); } });
-      return camLerp({ pos: [0.1, 1.05, 3.6], look: [0, 1.0, 0.4], fov: 44, focus: 3.0, cInf: 6 }, { pos: [0.3, 1.0, 2.8], look: [0.2, 0.95, 0.5], fov: 44, focus: 2.2, cInf: 7 }, ease(ramp(T, T0, T1)));
+      return camLerp({ pos: [0.1, 1.25, 5.4], look: [0, 1.15, 0.4], fov: 44, focus: 5.0, cInf: 5 }, { pos: [0.2, 1.2, 4.4], look: [0.1, 1.1, 0.5], fov: 44, focus: 4.0, cInf: 6 }, ease(ramp(T, T0, T1)));
     },
   };
 };
@@ -102,7 +102,7 @@ export const stormSet = (T0: number, RISE: number, KICK: number, T1: number): Se
   const dust = fx(root, 30); dust.mesh.position.set(0, 2, -30);
   const folk = [0, 1, 2, 3, 4].map((i) => { const c = charCard(); c.mesh.position.set(-2 + i * 1.0, 0, 2 - (i % 2) * 1.2); root.add(c.mesh); return c; });
   const you = charCard(0.9); you.mesh.position.set(0.3, 0, 4.2); root.add(you.mesh);
-  const boom = fx(root, 3); boom.mesh.position.set(0, 3.2, 3.5);
+  const boom = fx(root, 3); boom.mesh.position.set(0, 1.6, 3.5);
   const { d, h } = lights(root, "#b8c0ff", 1.0, "#5a5a9a", "#2a2030", 0.9, [4, 7, 5]);
   return {
     root, light: "golden", bg: "#14102a", fog: new THREE.Fog("#2a2048", 40, 160),
@@ -123,7 +123,7 @@ export const stormSet = (T0: number, RISE: number, KICK: number, T1: number): Se
       boom.draw(`${fq(T)}`, (g) => drawWord(g, "BOOM!", 300, 300, kt / 0.8, 140, "#ffcf4d"));
       let c: CamT;
       if (T < RISE) c = camLerp({ pos: [0.6, 1.4, 9], look: [0, 6, -40], fov: 50, focus: 40, cInf: 1 }, { pos: [0.4, 1.3, 7.5], look: [0, 8, -40], fov: 50, focus: 40, cInf: 1 }, ease(ramp(T, T0, RISE)));
-      else c = camLerp({ pos: [0.4, 1.2, 7.2], look: [0, 12, -40], fov: 54, focus: 40, cInf: 1 }, { pos: [0.3, 1.1, 8.4], look: [0, 14, -40], fov: 60, focus: 40, cInf: 1 }, ease(ramp(T, RISE, T1)));
+      else c = camLerp({ pos: [0.4, 1.2, 7.2], look: [0, 16, -40], fov: 60, focus: 40, cInf: 1 }, { pos: [0.3, 1.1, 8.4], look: [0, 19, -40], fov: 64, focus: 40, cInf: 1 }, ease(ramp(T, RISE, T1)));
       c = shake(c, T, KICK, 0.22, 1.0); c.flash = fl * 0.55;
       return c;
     },
@@ -134,11 +134,12 @@ export const stormSet = (T0: number, RISE: number, KICK: number, T1: number): Se
 export const momSet = (T0: number, LINE: number, EAT: number, T1: number): Set2 => {
   const root = new THREE.Group(); storm(root); streetTown(root); bigWall(root, -40, 18, 260, true);
   const wreck = new THREE.Group(), wood = toon("#6a4428"), roofM = toon("#a8402e");
-  wreck.add(box(3.4, 0.25, 2.6, roofM, 0, 0.9, 0)); wreck.children[0].rotation.z = 0.18;
-  for (let i = 0; i < 4; i++) { const b = box(3.2, 0.18, 0.2, wood, 0, 0.6 + i * 0.12, -0.6 + i * 0.4); b.rotation.set(0.1 * i, 0.3 * (i % 2 ? 1 : -1), 0.25 - i * 0.12); wreck.add(b); }
-  wreck.position.set(0, 0, -1.2); root.add(wreck);
-  const mom = charCard(); mom.mesh.position.set(0.4, -0.55, -0.6); root.add(mom.mesh);
-  const you = charCard(0.9); you.mesh.position.set(-0.7, 0, 0.5); root.add(you.mesh);
+  const slab = box(3.6, 0.25, 2.4, roofM, 0, 0, 0); slab.position.set(0.3, 1.0, -2.8); slab.rotation.set(-0.9, 0.2, 0.25); wreck.add(slab);
+  for (let i = 0; i < 3; i++) { const b = box(2.6, 0.12, 0.12, wood, 0, 0, 0); b.position.set(0.4, 0.4 + i * 0.3, -2.0 - i * 0.2); b.rotation.set(0, 0.2, 0.5 - i * 0.4); wreck.add(b); }
+  const beam = box(2.4, 0.3, 0.3, wood, 0, 0, 0); beam.position.set(0.3, 0.32, -0.25); beam.rotation.z = 0.12; wreck.add(beam);
+  root.add(wreck);
+  const mom = charCard(); mom.mesh.position.set(0.3, -0.15, -0.6); root.add(mom.mesh);
+  const you = charCard(0.9); you.mesh.position.set(-0.75, 0, 0.3); root.add(you.mesh);
   const big = bigCard(11); big.mesh.position.set(1.5, 0, -7); root.add(big.mesh);
   const fire = fx(root, 14); fire.mesh.position.set(0, 1, -10);
   lights(root, "#ff9a6a", 1.6, "#5a4a7a", "#2a1a1a", 1.0, [-4, 6, 5]);
@@ -153,8 +154,8 @@ export const momSet = (T0: number, LINE: number, EAT: number, T1: number): Set2 
       drawChar(big, T, TITAN(3), { mode: come < 1 ? "stroll" : "stand", phase: T * 0.6, expr: "grin", look: -0.4, headTilt: 14, tilt: come * 10 }, undefined, "b");
       fire.draw(`${fq(T)}`, (g) => puffs(g, T, 0.7, 12, 300, 500, 300, 260, "255,140,90"));
       let c: CamT;
-      if (!grab) c = camLerp({ pos: [0.0, 1.0, 3.4], look: [0.1, 0.6, -0.6], fov: 46, focus: 3.6, cInf: 5 }, { pos: [0.4, 1.4, 4.4], look: [0.6, 2.6, -3], fov: 52, focus: 4.4, cInf: 3 }, ease(ramp(T, LINE + 0.6, EAT + 0.5)));
-      else c = camLerp({ pos: [-0.62, 1.3, 1.5], look: [-0.68, 1.28, 0.5], fov: 40, focus: 1.0, cInf: 9 }, { pos: [-0.66, 1.28, 1.25], look: [-0.68, 1.28, 0.5], fov: 40, focus: 0.75, cInf: 10 }, ease(ramp(T, EAT + 0.55, T1)));
+      if (!grab) c = camLerp({ pos: [-0.1, 0.95, 2.9], look: [-0.05, 0.7, -0.4], fov: 46, focus: 3.3, cInf: 5 }, { pos: [0.4, 1.4, 4.4], look: [0.6, 2.6, -3], fov: 52, focus: 4.4, cInf: 3 }, ease(ramp(T, LINE + 0.6, EAT + 0.5)));
+      else c = camLerp({ pos: [-0.75, 1.0, 2.3], look: [-0.75, 1.0, 0.3], fov: 40, focus: 2.0, cInf: 8 }, { pos: [-0.75, 1.0, 1.9], look: [-0.75, 1.0, 0.3], fov: 40, focus: 1.6, cInf: 9 }, ease(ramp(T, EAT + 0.55, T1)));
       if (grab) c = shake(c, T, EAT + 0.55, 0.03, 0.5);
       c.red = grab ? 0.55 + 0.35 * Math.exp(-(T - EAT - 0.55) * 2) : T > LINE ? 0.25 : 0;
       c.flash = spike(T, EAT + 0.55, 0.2) * 0.8;
@@ -259,7 +260,7 @@ export const basementSet = (T0: number, OPEN: number, T1: number): Set2 => {
   const glow = glowDisc(5, "#ffd890"); glow.position.set(0, 1.2, -7.0); root.add(glow);
   const shelf = new THREE.Group(); for (let r = 0; r < 4; r++) { shelf.add(box(2.2, 0.08, 0.5, toon("#6a4428"), 0, 0.4 + r * 0.55, 0)); for (let i = 0; i < 9; i++) shelf.add(box(0.18, 0.4, 0.3, toon(["#8a2a2a", "#2a4a6a", "#6a5a2a", "#3a5a3a"][(i + r) % 4]), -0.9 + i * 0.22, 0.62 + r * 0.55, 0)); }
   shelf.position.set(0, 0, -8.2); root.add(shelf);
-  const you = charCard(); you.mesh.position.set(0.15, 0, -4.4); root.add(you.mesh);
+  const you = charCard(); you.mesh.position.set(-0.6, 0, -5.0); root.add(you.mesh);
   const key = fx(root, 1.0); key.mesh.position.set(0.0, 1.0, -6.0);
   const lamp = new THREE.PointLight("#ffc070", 6, 9, 1.5); lamp.position.set(0.8, 2.2, -4); root.add(lamp);
   lights(root, "#ffd8a0", 0.6, "#5a4a3a", "#1a1410", 0.6, [2, 5, 4]);
@@ -270,7 +271,7 @@ export const basementSet = (T0: number, OPEN: number, T1: number): Set2 => {
       door.rotation.y = -o * 1.7; glow.visible = o > 0.05; (glow.material as THREE.MeshBasicMaterial).opacity = o;
       key.mesh.visible = T < OPEN + 0.4; key.draw(`${fq(T)}`, (g) => keyArt(g, -1.4 * ease(ramp(T, OPEN - 0.6, OPEN)), 1));
       drawChar(you, T, SOLDIER, { mode: "stand", expr: T > OPEN + 0.6 ? "shock" : "stern", look: 0 }, undefined, "y");
-      return camLerp({ pos: [0.6, 1.3, -3.1], look: [0, 1.1, -6.6], fov: 46, focus: 3.2, cInf: 5 }, { pos: [0.3, 1.25, -3.6], look: [0, 1.2, -8], fov: 46, focus: 3.0, cInf: 5 }, ease(ramp(T, T0, T1)));
+      return camLerp({ pos: [0.4, 1.35, -1.6], look: [-0.3, 1.15, -6.6], fov: 48, focus: 4.4, cInf: 3 }, { pos: [0.2, 1.3, -2.6], look: [-0.2, 1.2, -7.5], fov: 48, focus: 3.6, cInf: 3 }, ease(ramp(T, T0, T1)));
     },
   };
 };
@@ -298,7 +299,7 @@ export const worldSet = (T0: number, T1: number): Set2 => {
 // ================================================================ 11. the whole world hates you: warships and soldiers across the sea
 export const hateSet = (T0: number, T1: number): Set2 => {
   const root = new THREE.Group(); root.add(backdrop("#3a2a4a", "#e88a6a", 300));
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), toon("#2a4a8a")); sea.rotation.x = -Math.PI / 2; root.add(sea);
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), toon("#2a4a8a")); sea.rotation.x = -Math.PI / 2; sea.position.y = -0.6; root.add(sea);
   for (let i = 0; i < 7; i++) {
     const s = new THREE.Group(), hull = toon("#4a4a58"), x = -30 + i * 10 + hash(i, 1) * 4, z = -30 - hash(i, 2) * 40;
     s.add(box(9, 1.6, 2.4, hull, 0, 0, 0), box(4, 1.6, 1.8, toon("#5a5a68"), -0.5, 1.6, 0), box(0.6, 2.4, 0.6, toon("#2a2a30"), 0.5, 3.2, 0), box(0.6, 2.0, 0.6, toon("#2a2a30"), -1.5, 3.2, 0), box(3, 0.3, 0.3, toon("#2a2a30"), 4, 1.9, 0));
@@ -428,7 +429,7 @@ export const endSet = (T0: number, T1: number): Set2 => {
     root, light: "golden", bg: "#3a2a6a",
     update: (t, T) => {
       drawChar(mk, T, MIKASA_NC, { mode: "sit", expr: "smile_closed", headTilt: -6, look: -0.3 }, undefined, "m");
-      return camLerp({ pos: [0.5, 1.6, 3.6], look: [0, 1.4, 0], fov: 46, focus: 3.4, cInf: 5 }, { pos: [1.5, 3.0, 9], look: [0, 3.2, -30], fov: 52, focus: 8, cInf: 2 }, ease(ramp(T, T0 + 0.5, T1)));
+      return camLerp({ pos: [0.5, 1.6, 3.6], look: [0, 1.4, 0], fov: 46, focus: 3.4, cInf: 5 }, { pos: [1.2, 2.0, 6.0], look: [0, 2.4, -30], fov: 50, focus: 5.8, cInf: 2 }, ease(ramp(T, T0 + 0.5, T1)));
     },
   };
 };
