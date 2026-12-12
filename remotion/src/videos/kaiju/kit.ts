@@ -111,8 +111,99 @@ const winTex = (base: string, lit: string) => paint(128, 256, (g, w, h) => {
 const BLD = [["#c8ccd4", "#ffe6a0"], ["#8a9ab0", "#fff0c0"], ["#d8c0a8", "#ffd890"], ["#a8b8c8", "#e8f4ff"], ["#b09080", "#ffe0a0"]];
 export const tower = (root: THREE.Object3D, x: number, z: number, w: number, d: number, h: number, i: number) => {
   const [b, l] = BLD[i % BLD.length];
-  const t = winTex(b, l); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(w / 4)), Math.max(1, Math.round(h / 8)));
+  const t = winTex(b, l); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(w / 7)), Math.max(1, Math.round(h / 13)));
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toon("#ffffff", t)); m.position.set(x, h / 2, z); root.add(m);
   const roof = new THREE.Mesh(new THREE.BoxGeometry(w * 0.4, 1.5, d * 0.4), toon("#6a6a72")); roof.position.set(x + w * 0.15, h + 0.75, z); root.add(roof);
   return m;
+};
+
+// ================================================================ 3D monster (replaces the flat card): ~1 unit tall, feet on y = 0, faces +z
+export type KaijuRig = { root: THREE.Group; mouth: THREE.Object3D; pose: (p: KPose & { look?: number; T: number }) => void };
+const scaleTex = (base: string, line: string) => paint(256, 256, (g, w, h) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h); g.strokeStyle = line; g.lineWidth = 3;
+  for (let y = 0; y < h + 20; y += 18) for (let x = (y / 18) % 2 ? 0 : 11; x < w + 22; x += 22) { g.beginPath(); g.arc(x, y, 11, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+}, 2.5, 2.5);
+const taperTube = (pts: THREE.Vector3[], r0: number, r1: number, mat: THREE.Material) => {
+  const curve = new THREE.CatmullRomCurve3(pts), seg = 40, rad = 16;
+  const geo = new THREE.TubeGeometry(curve, seg, 1, rad, false), pos = geo.attributes.position;
+  const v = new THREE.Vector3();
+  for (let i = 0; i <= seg; i++) {
+    const c = curve.getPointAt(i / seg), r = lerpN(r0, r1, Math.pow(i / seg, 0.8));
+    for (let j = 0; j <= rad; j++) { const k = i * (rad + 1) + j; v.fromBufferAttribute(pos, k).sub(c).multiplyScalar(r).add(c); pos.setXYZ(k, v.x, v.y, v.z); }
+  }
+  geo.computeVertexNormals();
+  return { mesh: new THREE.Mesh(geo, mat), curve };
+};
+const lerpN = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export const makeKaiju = (): KaijuRig => {
+  const hide = toon("#ffffff", scaleTex("#2e4c50", "#14262a")), dark = toon("#24403f"), belly = toon("#ffffff", paint(64, 256, (g, w, h) => { g.fillStyle = "#7a8c6a"; g.fillRect(0, 0, w, h); g.fillStyle = "#56664c"; for (let y = 0; y < h; y += 32) g.fillRect(0, y, w, 6); }));
+  const bone = toon("#e2d6b8"), mouthM = toon("#5a1a22");
+  const sph = (r: number, m: THREE.Material, s: number[], p: number[], seg = 28) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.7)), m); o.scale.set(s[0], s[1], s[2]); o.position.set(p[0], p[1], p[2]); return o; };
+  const cone = (r: number, h: number, m: THREE.Material, p: number[], rx = 0, rz = 0, seg = 8) => { const o = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg), m); o.position.set(p[0], p[1], p[2]); o.rotation.set(rx, 0, rz); return o; };
+  const root = new THREE.Group();
+  const hips = new THREE.Group(); hips.position.y = 0.4; root.add(hips);
+  const torso = new THREE.Group(); hips.add(torso); torso.rotation.x = 0.22;
+  torso.add(sph(0.2, hide, [1.05, 0.95, 1.0], [0, 0.02, -0.02]), sph(0.165, hide, [1, 1.3, 0.95], [0, 0.22, 0.02]), sph(0.15, belly, [0.62, 1.4, 0.55], [0, 0.13, 0.115]));
+  // plates: three rows of crystal shards down the back and the tail
+  const plates: { m: THREE.Mesh; mat: THREE.MeshBasicMaterial; order: number }[] = [];
+  const plate = (parent: THREE.Object3D, p: THREE.Vector3, h: number, tilt: number, side: number, order: number) => {
+    const mat = new THREE.MeshBasicMaterial({ color: "#7ac8d8" });
+    h *= side === 0 ? 2.3 : 1.6; const m = new THREE.Mesh(new THREE.ConeGeometry(h * 0.32, h, 4), mat); m.scale.set(0.35, 1, 1);
+    m.position.copy(p); m.rotation.set(-tilt, 0, side * 0.35); parent.add(m); plates.push({ m, mat, order });
+  };
+  const back = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.44, -0.04), new THREE.Vector3(0, 0.3, -0.15), new THREE.Vector3(0, 0.1, -0.2), new THREE.Vector3(0, -0.04, -0.19)]);
+  for (let i = 0; i < 7; i++) { const t = i / 6, p = back.getPointAt(t), h = 0.1 + 0.07 * Math.sin(Math.PI * (0.25 + t * 0.6)); plate(torso, p, h, 0.5 + t * 0.6, 0, i); for (const s of [-1, 1]) plate(torso, p.clone().add(new THREE.Vector3(s * 0.045, -0.02, 0.01)), h * 0.65, 0.5 + t * 0.6, s, i + 0.3); }
+  // neck + head
+  const neck = new THREE.Group(); neck.position.set(0, 0.4, 0.06); torso.add(neck);
+  neck.add(sph(0.1, hide, [1, 1.35, 1.1], [0, 0.03, 0.02]));
+  const head = new THREE.Group(); head.position.set(0, 0.09, 0.08); head.scale.setScalar(1.4); neck.add(head);
+  head.add(sph(0.085, hide, [1.0, 0.85, 1.05], [0, 0.02, 0]), sph(0.07, hide, [0.82, 0.55, 1.45], [0, 0.005, 0.1]), sph(0.05, dark, [1.75, 0.38, 0.9], [0, 0.058, 0.06]));
+  for (const s of [-1, 1]) {
+    const eye = sph(0.016, new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffb52e").multiplyScalar(1.8) }), [1, 0.6, 0.6], [s * 0.05, 0.04, 0.085], 12); head.add(eye);
+    head.add(cone(0.016, 0.085, bone, [s * 0.045, 0.085, -0.02], -0.7, -s * 0.25));
+    head.add(cone(0.01, 0.05, bone, [s * 0.07, 0.065, -0.04], -0.9, -s * 0.6));
+  }
+  for (let k = 0; k < 6; k++) for (const s of [-1, 1]) head.add(cone(0.006, 0.02, bone, [s * (0.045 - k * 0.002), -0.025, 0.06 + k * 0.022], Math.PI, 0, 5));
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.02, 0.0); head.add(jaw);
+  jaw.add(sph(0.06, dark, [0.75, 0.32, 1.45], [0, -0.02, 0.095]), sph(0.05, mouthM, [0.65, 0.15, 1.3], [0, -0.005, 0.1]));
+  for (let k = 0; k < 5; k++) for (const s of [-1, 1]) jaw.add(cone(0.006, 0.02, bone, [s * (0.04 - k * 0.002), -0.005, 0.07 + k * 0.022], 0, 0, 5));
+  const mouth = new THREE.Object3D(); mouth.position.set(0, -0.01, 0.2); head.add(mouth);
+  // arms
+  const arms = [-1, 1].map((s) => {
+    const a = new THREE.Group(); a.position.set(s * 0.15, 0.27, 0.1); torso.add(a);
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.034, 0.14, 12), hide); up.position.set(0, -0.06, 0.02); up.rotation.x = -0.5; a.add(up);
+    const hand = sph(0.03, hide, [1, 0.8, 1.2], [0, -0.12, 0.06]); a.add(hand);
+    for (let k = 0; k < 3; k++) a.add(cone(0.007, 0.035, bone, [(k - 1) * 0.015, -0.14, 0.085], 1.9, 0, 6));
+    return a;
+  });
+  // legs (pivot at the hip)
+  const legs = [-1, 1].map((s) => {
+    const l = new THREE.Group(); l.position.set(s * 0.14, 0, 0.0); hips.add(l);
+    l.add(sph(0.12, hide, [0.95, 1.35, 1.15], [0, -0.07, 0.01]));
+    const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.095, 0.24, 16), hide); shin.position.set(0, -0.26, -0.01); l.add(shin);
+    l.add(sph(0.085, hide, [1.15, 0.45, 1.55], [0, -0.38, 0.04]));
+    for (let k = 0; k < 3; k++) l.add(cone(0.014, 0.05, bone, [(k - 1) * 0.05, -0.39, 0.16], Math.PI / 2, 0, 6));
+    return l;
+  });
+  // tail
+  const tailG = new THREE.Group(); tailG.position.set(0, -0.02, -0.12); hips.add(tailG);
+  const tail = taperTube([new THREE.Vector3(0, 0.03, 0.04), new THREE.Vector3(0, -0.12, -0.25), new THREE.Vector3(0.04, -0.33, -0.55), new THREE.Vector3(0.14, -0.38, -0.85), new THREE.Vector3(0.3, -0.37, -1.08)], 0.15, 0.012, hide);
+  tailG.add(tail.mesh);
+  for (let i = 0; i < 8; i++) { const t = 0.08 + i * 0.1, p = tail.curve.getPointAt(t), r = lerpN(0.15, 0.012, Math.pow(t, 0.8)); plate(tailG, p.clone().add(new THREE.Vector3(0, r * 0.9, 0)), 0.09 * (1 - t * 0.8), 1.2, 0, 7 + i); }
+  const N = 16;
+  return {
+    root, mouth,
+    pose: ({ walk, roar, charge, look = 0, T }) => {
+      const ph = walk * Math.PI * 2;
+      legs.forEach((l, i) => { const s = i ? 1 : -1; l.rotation.x = Math.sin(ph) * 0.32 * s; l.position.y = Math.max(0, Math.sin(ph) * s) * 0.03; });
+      hips.position.y = 0.4 - Math.abs(Math.cos(ph)) * 0.018; hips.rotation.z = Math.sin(ph) * 0.04; hips.rotation.y = Math.sin(ph) * 0.05;
+      tailG.rotation.y = Math.sin(ph + 1) * 0.18 + Math.sin(T * 0.8) * 0.05;
+      arms.forEach((a, i) => { a.rotation.x = -0.3 + Math.sin(ph + i * Math.PI) * 0.12 - roar * 0.5; });
+      neck.rotation.x = -roar * 0.45 + 0.1; head.rotation.x = -roar * 0.25; head.rotation.y = look; neck.rotation.y = look * 0.5;
+      jaw.rotation.x = roar * 0.75 + Math.sin(T * 30) * 0.02 * roar;
+      const lit = charge * (N + 3);
+      plates.forEach(({ mat, order }) => { const k = Math.min(1, Math.max(0, lit - (N - order))); mat.color.set("#7ac8d8").lerp(new THREE.Color("#c8ffff"), k).multiplyScalar(1 + 1.8 * k); });
+    },
+  };
 };
