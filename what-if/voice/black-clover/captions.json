@@ -1,0 +1,1722 @@
+[
+{
+"i": 0,
+"text": "What if you randomly woke up",
+"start": 0.0,
+"end": 1.44,
+"words": [
+{
+"t": "What",
+"hl": null
+},
+{
+"t": "if",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "randomly",
+"hl": "power"
+},
+{
+"t": "woke",
+"hl": null
+},
+{
+"t": "up",
+"hl": "power"
+}
+]
+},
+{
+"i": 1,
+"text": "in Black Clover?",
+"start": 1.44,
+"end": 2.44,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "Black",
+"hl": "power"
+},
+{
+"t": "Clover?",
+"hl": "power"
+}
+]
+},
+{
+"i": 2,
+"text": "Spoiler warning,",
+"start": 2.64,
+"end": 3.58,
+"words": [
+{
+"t": "Spoiler",
+"hl": "alarm"
+},
+{
+"t": "warning,",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 3,
+"text": "by the way.",
+"start": 3.58,
+"end": 4.26,
+"words": [
+{
+"t": "by",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "way.",
+"hl": null
+}
+]
+},
+{
+"i": 4,
+"text": "So you're Asta,",
+"start": 4.61,
+"end": 5.61,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you're",
+"hl": null
+},
+{
+"t": "Asta,",
+"hl": "power"
+}
+]
+},
+{
+"i": 5,
+"text": "and you got left at a church",
+"start": 5.61,
+"end": 6.75,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "got",
+"hl": null
+},
+{
+"t": "left",
+"hl": null
+},
+{
+"t": "at",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "church",
+"hl": null
+}
+]
+},
+{
+"i": 6,
+"text": "as a baby,",
+"start": 6.75,
+"end": 7.51,
+"words": [
+{
+"t": "as",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "baby,",
+"hl": null
+}
+]
+},
+{
+"i": 7,
+"text": "on the same night",
+"start": 7.51,
+"end": 8.21,
+"words": [
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "same",
+"hl": null
+},
+{
+"t": "night",
+"hl": null
+}
+]
+},
+{
+"i": 8,
+"text": "as another kid, Yuno.",
+"start": 8.21,
+"end": 9.47,
+"words": [
+{
+"t": "as",
+"hl": null
+},
+{
+"t": "another",
+"hl": null
+},
+{
+"t": "kid,",
+"hl": null
+},
+{
+"t": "Yuno.",
+"hl": "power"
+}
+]
+},
+{
+"i": 9,
+"text": "And in this world,",
+"start": 9.82,
+"end": 10.88,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "this",
+"hl": null
+},
+{
+"t": "world,",
+"hl": null
+}
+]
+},
+{
+"i": 10,
+"text": "literally everybody has magic.",
+"start": 10.88,
+"end": 12.84,
+"words": [
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "everybody",
+"hl": "power"
+},
+{
+"t": "has",
+"hl": null
+},
+{
+"t": "magic.",
+"hl": "power"
+}
+]
+},
+{
+"i": 11,
+"text": "Except you.",
+"start": 12.84,
+"end": 13.69,
+"words": [
+{
+"t": "Except",
+"hl": "alarm"
+},
+{
+"t": "you.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 12,
+"text": "But you both want to become",
+"start": 14.04,
+"end": 15.1,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "both",
+"hl": null
+},
+{
+"t": "want",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "become",
+"hl": null
+}
+]
+},
+{
+"i": 13,
+"text": "the Wizard King,",
+"start": 15.1,
+"end": 15.96,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "Wizard",
+"hl": "power"
+},
+{
+"t": "King,",
+"hl": "power"
+}
+]
+},
+{
+"i": 14,
+"text": "the strongest wizard",
+"start": 15.96,
+"end": 16.66,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "strongest",
+"hl": null
+},
+{
+"t": "wizard",
+"hl": null
+}
+]
+},
+{
+"i": 15,
+"text": "in the whole kingdom.",
+"start": 16.66,
+"end": 17.83,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "whole",
+"hl": "power"
+},
+{
+"t": "kingdom.",
+"hl": null
+}
+]
+},
+{
+"i": 16,
+"text": "So at fifteen,",
+"start": 18.18,
+"end": 19.38,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "at",
+"hl": null
+},
+{
+"t": "fifteen,",
+"hl": null
+}
+]
+},
+{
+"i": 17,
+"text": "everybody gets a grimoire,",
+"start": 19.38,
+"end": 20.4,
+"words": [
+{
+"t": "everybody",
+"hl": "power"
+},
+{
+"t": "gets",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "grimoire,",
+"hl": null
+}
+]
+},
+{
+"i": 18,
+"text": "like a magic book.",
+"start": 20.4,
+"end": 21.52,
+"words": [
+{
+"t": "like",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "magic",
+"hl": null
+},
+{
+"t": "book.",
+"hl": null
+}
+]
+},
+{
+"i": 19,
+"text": "Yuno gets a four-leaf clover.",
+"start": 21.52,
+"end": 22.86,
+"words": [
+{
+"t": "Yuno",
+"hl": null
+},
+{
+"t": "gets",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "four-leaf",
+"hl": "power"
+},
+{
+"t": "clover.",
+"hl": "power"
+}
+]
+},
+{
+"i": 20,
+"text": "And you get... nothing.",
+"start": 22.86,
+"end": 24.2,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "get...",
+"hl": null
+},
+{
+"t": "nothing.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 21,
+"text": "Then a thief attacks Yuno,",
+"start": 24.55,
+"end": 25.95,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "thief",
+"hl": "alarm"
+},
+{
+"t": "attacks",
+"hl": null
+},
+{
+"t": "Yuno,",
+"hl": null
+}
+]
+},
+{
+"i": 22,
+"text": "and right when you're about to lose,",
+"start": 25.95,
+"end": 27.71,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "right",
+"hl": null
+},
+{
+"t": "when",
+"hl": null
+},
+{
+"t": "you're",
+"hl": null
+},
+{
+"t": "about",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "lose,",
+"hl": null
+}
+]
+},
+{
+"i": 23,
+"text": "a dirty black grimoire",
+"start": 27.71,
+"end": 28.77,
+"words": [
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "dirty",
+"hl": null
+},
+{
+"t": "black",
+"hl": "power"
+},
+{
+"t": "grimoire",
+"hl": "power"
+}
+]
+},
+{
+"i": 24,
+"text": "with five leaves",
+"start": 28.77,
+"end": 29.67,
+"words": [
+{
+"t": "with",
+"hl": null
+},
+{
+"t": "five",
+"hl": "power"
+},
+{
+"t": "leaves",
+"hl": "power"
+}
+]
+},
+{
+"i": 25,
+"text": "flies straight to you.",
+"start": 29.67,
+"end": 31.01,
+"words": [
+{
+"t": "flies",
+"hl": null
+},
+{
+"t": "straight",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "you.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 26,
+"text": "And it gives you a giant sword",
+"start": 31.36,
+"end": 32.78,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "gives",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "giant",
+"hl": null
+},
+{
+"t": "sword",
+"hl": "power"
+}
+]
+},
+{
+"i": 27,
+"text": "that cancels any magic it touches.",
+"start": 32.78,
+"end": 34.98,
+"words": [
+{
+"t": "that",
+"hl": null
+},
+{
+"t": "cancels",
+"hl": null
+},
+{
+"t": "any",
+"hl": null
+},
+{
+"t": "magic",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "touches.",
+"hl": null
+}
+]
+},
+{
+"i": 28,
+"text": "Anti-magic.",
+"start": 34.98,
+"end": 35.84,
+"words": [
+{
+"t": "Anti-magic.",
+"hl": "power"
+}
+]
+},
+{
+"i": 29,
+"text": "So you try out for the Magic Knights,",
+"start": 36.19,
+"end": 37.81,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "try",
+"hl": null
+},
+{
+"t": "out",
+"hl": null
+},
+{
+"t": "for",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "Magic",
+"hl": null
+},
+{
+"t": "Knights,",
+"hl": null
+}
+]
+},
+{
+"i": 30,
+"text": "but only one squad takes you.",
+"start": 37.81,
+"end": 39.55,
+"words": [
+{
+"t": "but",
+"hl": null
+},
+{
+"t": "only",
+"hl": null
+},
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "squad",
+"hl": null
+},
+{
+"t": "takes",
+"hl": null
+},
+{
+"t": "you.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 31,
+"text": "The Black Bulls.",
+"start": 39.55,
+"end": 40.51,
+"words": [
+{
+"t": "The",
+"hl": null
+},
+{
+"t": "Black",
+"hl": "power"
+},
+{
+"t": "Bulls.",
+"hl": "power"
+}
+]
+},
+{
+"i": 32,
+"text": "Basically the worst squad",
+"start": 40.51,
+"end": 41.6,
+"words": [
+{
+"t": "Basically",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "worst",
+"hl": "alarm"
+},
+{
+"t": "squad",
+"hl": null
+}
+]
+},
+{
+"i": 33,
+"text": "in the kingdom.",
+"start": 41.6,
+"end": 42.44,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "kingdom.",
+"hl": null
+}
+]
+},
+{
+"i": 34,
+"text": "And your captain, Yami,",
+"start": 42.79,
+"end": 44.0,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "captain,",
+"hl": null
+},
+{
+"t": "Yami,",
+"hl": "power"
+}
+]
+},
+{
+"i": 35,
+"text": "is literally terrifying.",
+"start": 44.0,
+"end": 45.38,
+"words": [
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "terrifying.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 36,
+"text": "But he tells you",
+"start": 45.38,
+"end": 46.22,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "he",
+"hl": null
+},
+{
+"t": "tells",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+}
+]
+},
+{
+"i": 37,
+"text": "to surpass your limits.",
+"start": 46.22,
+"end": 47.56,
+"words": [
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "surpass",
+"hl": "power"
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "limits.",
+"hl": "power"
+}
+]
+},
+{
+"i": 38,
+"text": "Meanwhile Yuno joins",
+"start": 47.91,
+"end": 48.91,
+"words": [
+{
+"t": "Meanwhile",
+"hl": null
+},
+{
+"t": "Yuno",
+"hl": null
+},
+{
+"t": "joins",
+"hl": null
+}
+]
+},
+{
+"i": 39,
+"text": "the best squad.",
+"start": 48.91,
+"end": 49.73,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "best",
+"hl": "power"
+},
+{
+"t": "squad.",
+"hl": null
+}
+]
+},
+{
+"i": 40,
+"text": "So you just keep training,",
+"start": 49.73,
+"end": 50.73,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "keep",
+"hl": null
+},
+{
+"t": "training,",
+"hl": "power"
+}
+]
+},
+{
+"i": 41,
+"text": "because you got no magic",
+"start": 50.73,
+"end": 51.81,
+"words": [
+{
+"t": "because",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "got",
+"hl": null
+},
+{
+"t": "no",
+"hl": null
+},
+{
+"t": "magic",
+"hl": null
+}
+]
+},
+{
+"i": 42,
+"text": "to fall back on.",
+"start": 51.81,
+"end": 52.99,
+"words": [
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "fall",
+"hl": null
+},
+{
+"t": "back",
+"hl": null
+},
+{
+"t": "on.",
+"hl": null
+}
+]
+},
+{
+"i": 43,
+"text": "Then you find out",
+"start": 53.34,
+"end": 54.3,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "find",
+"hl": null
+},
+{
+"t": "out",
+"hl": null
+}
+]
+},
+{
+"i": 44,
+"text": "there's a devil living",
+"start": 54.3,
+"end": 55.27,
+"words": [
+{
+"t": "there's",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "devil",
+"hl": "alarm"
+},
+{
+"t": "living",
+"hl": null
+}
+]
+},
+{
+"i": 45,
+"text": "inside your grimoire.",
+"start": 55.27,
+"end": 56.65,
+"words": [
+{
+"t": "inside",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "grimoire.",
+"hl": null
+}
+]
+},
+{
+"i": 46,
+"text": "And these ancient elves",
+"start": 57.0,
+"end": 58.12,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "these",
+"hl": null
+},
+{
+"t": "ancient",
+"hl": null
+},
+{
+"t": "elves",
+"hl": "power"
+}
+]
+},
+{
+"i": 47,
+"text": "come back from the dead,",
+"start": 58.12,
+"end": 59.34,
+"words": [
+{
+"t": "come",
+"hl": null
+},
+{
+"t": "back",
+"hl": null
+},
+{
+"t": "from",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "dead,",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 48,
+"text": "and take over people's bodies.",
+"start": 59.34,
+"end": 61.34,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "take",
+"hl": null
+},
+{
+"t": "over",
+"hl": null
+},
+{
+"t": "people's",
+"hl": null
+},
+{
+"t": "bodies.",
+"hl": null
+}
+]
+},
+{
+"i": 49,
+"text": "Then the Spade Kingdom attacks,",
+"start": 61.69,
+"end": 63.29,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "Spade",
+"hl": "alarm"
+},
+{
+"t": "Kingdom",
+"hl": "alarm"
+},
+{
+"t": "attacks,",
+"hl": null
+}
+]
+},
+{
+"i": 50,
+"text": "and three devil hosts",
+"start": 63.29,
+"end": 64.67,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "three",
+"hl": null
+},
+{
+"t": "devil",
+"hl": "alarm"
+},
+{
+"t": "hosts",
+"hl": null
+}
+]
+},
+{
+"i": 51,
+"text": "kidnap your captain.",
+"start": 64.67,
+"end": 65.61,
+"words": [
+{
+"t": "kidnap",
+"hl": "alarm"
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "captain.",
+"hl": null
+}
+]
+},
+{
+"i": 52,
+"text": "So you make a deal",
+"start": 65.96,
+"end": 66.92,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "make",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "deal",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 53,
+"text": "with the devil in your book,",
+"start": 66.92,
+"end": 68.3,
+"words": [
+{
+"t": "with",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "devil",
+"hl": "alarm"
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "book,",
+"hl": null
+}
+]
+},
+{
+"i": 54,
+"text": "Liebe,",
+"start": 68.3,
+"end": 69.0,
+"words": [
+{
+"t": "Liebe,",
+"hl": "power"
+}
+]
+},
+{
+"i": 55,
+"text": "and you become partners.",
+"start": 69.0,
+"end": 70.38,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "become",
+"hl": null
+},
+{
+"t": "partners.",
+"hl": "power"
+}
+]
+},
+{
+"i": 56,
+"text": "And together,",
+"start": 70.73,
+"end": 71.43,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "together,",
+"hl": null
+}
+]
+},
+{
+"i": 57,
+"text": "you go save Yami,",
+"start": 71.43,
+"end": 72.63,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "go",
+"hl": null
+},
+{
+"t": "save",
+"hl": "power"
+},
+{
+"t": "Yami,",
+"hl": "power"
+}
+]
+},
+{
+"i": 58,
+"text": "and beat the devils.",
+"start": 72.63,
+"end": 74.03,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "beat",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "devils.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 59,
+"text": "But then the real villain shows up,",
+"start": 74.38,
+"end": 76.18,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "then",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "real",
+"hl": null
+},
+{
+"t": "villain",
+"hl": "alarm"
+},
+{
+"t": "shows",
+"hl": null
+},
+{
+"t": "up,",
+"hl": null
+}
+]
+},
+{
+"i": 60,
+"text": "and he wants to remake",
+"start": 76.18,
+"end": 77.09,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "he",
+"hl": null
+},
+{
+"t": "wants",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "remake",
+"hl": null
+}
+]
+},
+{
+"i": 61,
+"text": "the whole world his way.",
+"start": 77.09,
+"end": 78.67,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "whole",
+"hl": "power"
+},
+{
+"t": "world",
+"hl": "power"
+},
+{
+"t": "his",
+"hl": null
+},
+{
+"t": "way.",
+"hl": null
+}
+]
+},
+{
+"i": 62,
+"text": "And you got to stop him,",
+"start": 79.02,
+"end": 79.96,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "got",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "stop",
+"hl": null
+},
+{
+"t": "him,",
+"hl": null
+}
+]
+},
+{
+"i": 63,
+"text": "with zero magic.",
+"start": 79.96,
+"end": 81.21,
+"words": [
+{
+"t": "with",
+"hl": null
+},
+{
+"t": "zero",
+"hl": "alarm"
+},
+{
+"t": "magic.",
+"hl": "power"
+}
+]
+},
+{
+"i": 64,
+"text": "Because not giving up",
+"start": 81.21,
+"end": 82.43,
+"words": [
+{
+"t": "Because",
+"hl": null
+},
+{
+"t": "not",
+"hl": null
+},
+{
+"t": "giving",
+"hl": "power"
+},
+{
+"t": "up",
+"hl": "power"
+}
+]
+},
+{
+"i": 65,
+"text": "is your magic.",
+"start": 82.43,
+"end": 83.48,
+"words": [
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "magic.",
+"hl": "power"
+}
+]
+},
+{
+"i": 66,
+"text": "So, would you rather have",
+"start": 83.83,
+"end": 85.17,
+"words": [
+{
+"t": "So,",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "rather",
+"hl": null
+},
+{
+"t": "have",
+"hl": null
+}
+]
+},
+{
+"i": 67,
+"text": "zero magic and a demon sword,",
+"start": 85.17,
+"end": 87.37,
+"words": [
+{
+"t": "zero",
+"hl": "alarm"
+},
+{
+"t": "magic",
+"hl": null
+},
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "demon",
+"hl": "power"
+},
+{
+"t": "sword,",
+"hl": null
+}
+]
+},
+{
+"i": 68,
+"text": "or a four-leaf clover",
+"start": 87.37,
+"end": 88.52,
+"words": [
+{
+"t": "or",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "four-leaf",
+"hl": "power"
+},
+{
+"t": "clover",
+"hl": null
+}
+]
+},
+{
+"i": 69,
+"text": "like Yuno?",
+"start": 88.52,
+"end": 89.21,
+"words": [
+{
+"t": "like",
+"hl": null
+},
+{
+"t": "Yuno?",
+"hl": "power"
+}
+]
+}
+]
