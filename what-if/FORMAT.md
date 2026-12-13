@@ -1,5 +1,8 @@
 # What If You…? format
 
+> **Read HOOK.md first.** Its first-10-seconds rules override the hook row below.
+
+
 ## Shape (55-65 s, 200-235 words, ~3.7 words/s, voice from frame 1, ends on the last word)
 | # | Beat | Share of runtime | Rules |
 |---|---|---|---|
