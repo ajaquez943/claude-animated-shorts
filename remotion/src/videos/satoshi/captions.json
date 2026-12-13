@@ -1,0 +1,1362 @@
+[
+{
+"i": 0,
+"text": "What if you were secretly",
+"start": 0.0,
+"end": 1.32,
+"words": [
+{
+"t": "What",
+"hl": null
+},
+{
+"t": "if",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "were",
+"hl": null
+},
+{
+"t": "secretly",
+"hl": "power"
+}
+]
+},
+{
+"i": 1,
+"text": "Satoshi Nakamoto?",
+"start": 1.32,
+"end": 2.8,
+"words": [
+{
+"t": "Satoshi",
+"hl": "power"
+},
+{
+"t": "Nakamoto?",
+"hl": "power"
+}
+]
+},
+{
+"i": 2,
+"text": "So it's 2008,",
+"start": 3.15,
+"end": 4.43,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "it's",
+"hl": null
+},
+{
+"t": "2008,",
+"hl": "power"
+}
+]
+},
+{
+"i": 3,
+"text": "and the banks are literally collapsing,",
+"start": 4.43,
+"end": 6.32,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "banks",
+"hl": null
+},
+{
+"t": "are",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "collapsing,",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 4,
+"text": "and everybody's losing their money.",
+"start": 6.32,
+"end": 8.1,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "everybody's",
+"hl": null
+},
+{
+"t": "losing",
+"hl": null
+},
+{
+"t": "their",
+"hl": null
+},
+{
+"t": "money.",
+"hl": null
+}
+]
+},
+{
+"i": 5,
+"text": "So you post this",
+"start": 8.45,
+"end": 9.11,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "post",
+"hl": null
+},
+{
+"t": "this",
+"hl": null
+}
+]
+},
+{
+"i": 6,
+"text": "nine-page paper online,",
+"start": 9.11,
+"end": 10.27,
+"words": [
+{
+"t": "nine-page",
+"hl": null
+},
+{
+"t": "paper",
+"hl": null
+},
+{
+"t": "online,",
+"hl": null
+}
+]
+},
+{
+"i": 7,
+"text": "about a new kind of money",
+"start": 10.27,
+"end": 11.83,
+"words": [
+{
+"t": "about",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "new",
+"hl": null
+},
+{
+"t": "kind",
+"hl": null
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "money",
+"hl": null
+}
+]
+},
+{
+"i": 8,
+"text": "that no bank controls.",
+"start": 11.83,
+"end": 13.27,
+"words": [
+{
+"t": "that",
+"hl": null
+},
+{
+"t": "no",
+"hl": "alarm"
+},
+{
+"t": "bank",
+"hl": "alarm"
+},
+{
+"t": "controls.",
+"hl": null
+}
+]
+},
+{
+"i": 9,
+"text": "Bitcoin.",
+"start": 13.27,
+"end": 13.95,
+"words": [
+{
+"t": "Bitcoin.",
+"hl": "power"
+}
+]
+},
+{
+"i": 10,
+"text": "But you don't use your real name.",
+"start": 14.3,
+"end": 15.5,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "don't",
+"hl": null
+},
+{
+"t": "use",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "real",
+"hl": "alarm"
+},
+{
+"t": "name.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 11,
+"text": "You just call yourself",
+"start": 15.5,
+"end": 16.21,
+"words": [
+{
+"t": "You",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "call",
+"hl": null
+},
+{
+"t": "yourself",
+"hl": null
+}
+]
+},
+{
+"i": 12,
+"text": "Satoshi Nakamoto.",
+"start": 16.21,
+"end": 17.59,
+"words": [
+{
+"t": "Satoshi",
+"hl": "power"
+},
+{
+"t": "Nakamoto.",
+"hl": "power"
+}
+]
+},
+{
+"i": 13,
+"text": "Then in January 2009,",
+"start": 17.94,
+"end": 19.4,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "January",
+"hl": null
+},
+{
+"t": "2009,",
+"hl": "power"
+}
+]
+},
+{
+"i": 14,
+"text": "you mine the very first block.",
+"start": 19.4,
+"end": 21.23,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "mine",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "very",
+"hl": null
+},
+{
+"t": "first",
+"hl": "power"
+},
+{
+"t": "block.",
+"hl": "power"
+}
+]
+},
+{
+"i": 15,
+"text": "And you hide a newspaper headline",
+"start": 21.23,
+"end": 22.53,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "hide",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "newspaper",
+"hl": null
+},
+{
+"t": "headline",
+"hl": null
+}
+]
+},
+{
+"i": 16,
+"text": "inside it,",
+"start": 22.53,
+"end": 23.19,
+"words": [
+{
+"t": "inside",
+"hl": null
+},
+{
+"t": "it,",
+"hl": null
+}
+]
+},
+{
+"i": 17,
+"text": "about banks getting bailed out.",
+"start": 23.19,
+"end": 24.91,
+"words": [
+{
+"t": "about",
+"hl": null
+},
+{
+"t": "banks",
+"hl": null
+},
+{
+"t": "getting",
+"hl": null
+},
+{
+"t": "bailed",
+"hl": "alarm"
+},
+{
+"t": "out.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 18,
+"text": "And back then,",
+"start": 25.26,
+"end": 26.08,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "back",
+"hl": null
+},
+{
+"t": "then,",
+"hl": null
+}
+]
+},
+{
+"i": 19,
+"text": "one bitcoin is worth",
+"start": 26.08,
+"end": 27.34,
+"words": [
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "bitcoin",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "worth",
+"hl": null
+}
+]
+},
+{
+"i": 20,
+"text": "basically nothing.",
+"start": 27.34,
+"end": 28.98,
+"words": [
+{
+"t": "basically",
+"hl": null
+},
+{
+"t": "nothing.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 21,
+"text": "Like, one guy literally pays",
+"start": 29.33,
+"end": 30.69,
+"words": [
+{
+"t": "Like,",
+"hl": null
+},
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "guy",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "pays",
+"hl": null
+}
+]
+},
+{
+"i": 22,
+"text": "ten thousand bitcoin",
+"start": 30.69,
+"end": 32.03,
+"words": [
+{
+"t": "ten",
+"hl": "power"
+},
+{
+"t": "thousand",
+"hl": "power"
+},
+{
+"t": "bitcoin",
+"hl": null
+}
+]
+},
+{
+"i": 23,
+"text": "for two pizzas.",
+"start": 32.03,
+"end": 33.06,
+"words": [
+{
+"t": "for",
+"hl": null
+},
+{
+"t": "two",
+"hl": "power"
+},
+{
+"t": "pizzas.",
+"hl": "power"
+}
+]
+},
+{
+"i": 24,
+"text": "But you keep mining,",
+"start": 33.41,
+"end": 34.53,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "keep",
+"hl": null
+},
+{
+"t": "mining,",
+"hl": null
+}
+]
+},
+{
+"i": 25,
+"text": "and people think you end up",
+"start": 34.53,
+"end": 35.45,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "people",
+"hl": null
+},
+{
+"t": "think",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "end",
+"hl": null
+},
+{
+"t": "up",
+"hl": null
+}
+]
+},
+{
+"i": 26,
+"text": "with around a million bitcoin,",
+"start": 35.45,
+"end": 36.71,
+"words": [
+{
+"t": "with",
+"hl": null
+},
+{
+"t": "around",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "million",
+"hl": "power"
+},
+{
+"t": "bitcoin,",
+"hl": "power"
+}
+]
+},
+{
+"i": 27,
+"text": "just sitting on your laptop.",
+"start": 36.71,
+"end": 38.23,
+"words": [
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "sitting",
+"hl": null
+},
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "laptop.",
+"hl": null
+}
+]
+},
+{
+"i": 28,
+"text": "Then in 2011,",
+"start": 38.58,
+"end": 39.38,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "2011,",
+"hl": "power"
+}
+]
+},
+{
+"i": 29,
+"text": "you send one last message,",
+"start": 39.38,
+"end": 40.9,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "send",
+"hl": null
+},
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "last",
+"hl": null
+},
+{
+"t": "message,",
+"hl": null
+}
+]
+},
+{
+"i": 30,
+"text": "saying you've moved on",
+"start": 40.9,
+"end": 42.14,
+"words": [
+{
+"t": "saying",
+"hl": null
+},
+{
+"t": "you've",
+"hl": null
+},
+{
+"t": "moved",
+"hl": null
+},
+{
+"t": "on",
+"hl": null
+}
+]
+},
+{
+"i": 31,
+"text": "to other things.",
+"start": 42.14,
+"end": 43.1,
+"words": [
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "other",
+"hl": null
+},
+{
+"t": "things.",
+"hl": null
+}
+]
+},
+{
+"i": 32,
+"text": "And you just disappear.",
+"start": 43.1,
+"end": 44.24,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "disappear.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 33,
+"text": "And you never touch those coins.",
+"start": 44.59,
+"end": 46.37,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "never",
+"hl": "alarm"
+},
+{
+"t": "touch",
+"hl": null
+},
+{
+"t": "those",
+"hl": null
+},
+{
+"t": "coins.",
+"hl": null
+}
+]
+},
+{
+"i": 34,
+"text": "Not even once.",
+"start": 46.37,
+"end": 47.47,
+"words": [
+{
+"t": "Not",
+"hl": null
+},
+{
+"t": "even",
+"hl": null
+},
+{
+"t": "once.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 35,
+"text": "Now those coins are worth",
+"start": 47.82,
+"end": 49.0,
+"words": [
+{
+"t": "Now",
+"hl": null
+},
+{
+"t": "those",
+"hl": null
+},
+{
+"t": "coins",
+"hl": null
+},
+{
+"t": "are",
+"hl": null
+},
+{
+"t": "worth",
+"hl": null
+}
+]
+},
+{
+"i": 36,
+"text": "tens of billions of dollars.",
+"start": 49.0,
+"end": 51.18,
+"words": [
+{
+"t": "tens",
+"hl": null
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "billions",
+"hl": "power"
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "dollars.",
+"hl": null
+}
+]
+},
+{
+"i": 37,
+"text": "You'd be one of the richest people",
+"start": 51.18,
+"end": 52.3,
+"words": [
+{
+"t": "You'd",
+"hl": null
+},
+{
+"t": "be",
+"hl": null
+},
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "richest",
+"hl": "power"
+},
+{
+"t": "people",
+"hl": null
+}
+]
+},
+{
+"i": 38,
+"text": "on the planet.",
+"start": 52.3,
+"end": 53.22,
+"words": [
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "planet.",
+"hl": null
+}
+]
+},
+{
+"i": 39,
+"text": "And people are going crazy",
+"start": 53.57,
+"end": 54.84,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "people",
+"hl": null
+},
+{
+"t": "are",
+"hl": null
+},
+{
+"t": "going",
+"hl": null
+},
+{
+"t": "crazy",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 40,
+"text": "trying to figure out who you are.",
+"start": 54.84,
+"end": 56.74,
+"words": [
+{
+"t": "trying",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "figure",
+"hl": null
+},
+{
+"t": "out",
+"hl": null
+},
+{
+"t": "who",
+"hl": "power"
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "are.",
+"hl": null
+}
+]
+},
+{
+"i": 41,
+"text": "Some people even claim to be you,",
+"start": 56.74,
+"end": 58.42,
+"words": [
+{
+"t": "Some",
+"hl": null
+},
+{
+"t": "people",
+"hl": null
+},
+{
+"t": "even",
+"hl": null
+},
+{
+"t": "claim",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "be",
+"hl": null
+},
+{
+"t": "you,",
+"hl": null
+}
+]
+},
+{
+"i": 42,
+"text": "but they can never prove it.",
+"start": 58.42,
+"end": 59.78,
+"words": [
+{
+"t": "but",
+"hl": null
+},
+{
+"t": "they",
+"hl": null
+},
+{
+"t": "can",
+"hl": null
+},
+{
+"t": "never",
+"hl": "alarm"
+},
+{
+"t": "prove",
+"hl": "alarm"
+},
+{
+"t": "it.",
+"hl": null
+}
+]
+},
+{
+"i": 43,
+"text": "Because the only real proof",
+"start": 60.13,
+"end": 61.69,
+"words": [
+{
+"t": "Because",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "only",
+"hl": null
+},
+{
+"t": "real",
+"hl": "alarm"
+},
+{
+"t": "proof",
+"hl": "power"
+}
+]
+},
+{
+"i": 44,
+"text": "is moving those early coins.",
+"start": 61.69,
+"end": 63.41,
+"words": [
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "moving",
+"hl": null
+},
+{
+"t": "those",
+"hl": null
+},
+{
+"t": "early",
+"hl": null
+},
+{
+"t": "coins.",
+"hl": null
+}
+]
+},
+{
+"i": 45,
+"text": "And you never do.",
+"start": 63.41,
+"end": 64.83,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "never",
+"hl": "alarm"
+},
+{
+"t": "do.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 46,
+"text": "So every day,",
+"start": 65.18,
+"end": 66.42,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "every",
+"hl": null
+},
+{
+"t": "day,",
+"hl": null
+}
+]
+},
+{
+"i": 47,
+"text": "you just walk around",
+"start": 66.42,
+"end": 67.36,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "walk",
+"hl": null
+},
+{
+"t": "around",
+"hl": null
+}
+]
+},
+{
+"i": 48,
+"text": "like a normal person,",
+"start": 67.36,
+"end": 68.3,
+"words": [
+{
+"t": "like",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "normal",
+"hl": null
+},
+{
+"t": "person,",
+"hl": null
+}
+]
+},
+{
+"i": 49,
+"text": "and nobody knows.",
+"start": 68.3,
+"end": 69.81,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "nobody",
+"hl": "alarm"
+},
+{
+"t": "knows.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 50,
+"text": "So, would you keep",
+"start": 70.16,
+"end": 71.02,
+"words": [
+{
+"t": "So,",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "keep",
+"hl": null
+}
+]
+},
+{
+"i": 51,
+"text": "the secret forever?",
+"start": 71.02,
+"end": 72.18,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "secret",
+"hl": "power"
+},
+{
+"t": "forever?",
+"hl": "power"
+}
+]
+},
+{
+"i": 52,
+"text": "Or would you tell the world",
+"start": 72.18,
+"end": 73.15,
+"words": [
+{
+"t": "Or",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "tell",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "world",
+"hl": "power"
+}
+]
+},
+{
+"i": 53,
+"text": "it was you?",
+"start": 73.15,
+"end": 73.97,
+"words": [
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "was",
+"hl": null
+},
+{
+"t": "you?",
+"hl": "power"
+}
+]
+}
+]

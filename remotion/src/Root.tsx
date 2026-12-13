@@ -16,6 +16,8 @@ import { TOTAL as AT_TOTAL } from "./videos/titan/story";
 import { Pearl } from "./videos/pearl/Pearl";
 import { TOTAL as PH_TOTAL } from "./videos/pearl/story";
 import { Kaiju } from "./videos/kaiju/Kaiju";
+import { Satoshi } from "./videos/satoshi/Satoshi";
+import { TOTAL as SN_TOTAL } from "./videos/satoshi/story";
 import { Clover } from "./videos/clover/Clover";
 import { TOTAL as BC_TOTAL } from "./videos/clover/story";
 import { TOTAL as KJ_TOTAL } from "./videos/kaiju/story";
@@ -35,6 +37,7 @@ export const Root: React.FC = () => (
     <Composition id="Reaper" component={Reaper} durationInFrames={RP_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Pearl" component={Pearl} durationInFrames={PH_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Clover" component={Clover} durationInFrames={BC_TOTAL} fps={FPS} width={1080} height={1920} />
+    <Composition id="Satoshi" component={Satoshi} durationInFrames={SN_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Kaiju" component={Kaiju} durationInFrames={KJ_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Titan" component={Titan} durationInFrames={AT_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Married" component={Married} durationInFrames={MC_TOTAL} fps={FPS} width={1080} height={1920} />

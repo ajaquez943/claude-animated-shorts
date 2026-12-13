@@ -35,6 +35,8 @@ export type Outfit = {
   /** titan-world extras: red neck scarf, gear harness straps (+ hip gear boxes), cloak behind the body, full beard,
    *  bare titan body (muscle lines, no buttons; set jacket/pants/boots to the skin colour) */
   scarf?: string; straps?: string; cape?: string; beard?: string; titan?: boolean;
+  /** hooded, faceless: a hood in this colour over the head, the face a dark hollow with two small glints */
+  hood?: string;
 };
 type P2 = [number, number];
 
@@ -852,6 +854,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "beanie" && o.hat !== "spiky";
   if (o.titan) titanFace(p, 300, hc, W, look, !!o.eyeGlow, expr, skin, o.eyeGlow, o.glow ?? 0);
   else faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.eyeGlow, o.glow ?? 0);
+  if (o.hood) {
+    const hc2 = hc - 0.04 * H.b, outer = blobPts(300, hc2, { ...H, a: H.a * 1.24, b: H.b * 1.2, asym: 0, egg: 0.08, seed: H.seed + 7 });
+    p.shadedFill(outer, o.hood, mul(o.hood, SH_CLOTH), light, H.a * 1.24); p.inkRing(outer, ow, thick);
+    p.ell(300, hc + 0.1 * H.b, 0.8 * H.a, 0.8 * H.b, "#0e0c12", 2 * u);
+    for (const sd of [-1, 1]) p.ell(300 + sd * 0.3 * H.a + look * 0.12 * H.a, hc + 0.05 * H.b, 0.07 * H.a, 0.05 * H.b, "#f4f0e0", 0);
+  }
   if (o.longHair && o.hair) { // side locks framing the face, over the cheeks' outer edge
     const col = o.hair;
     for (const sd of [-1, 1]) {
