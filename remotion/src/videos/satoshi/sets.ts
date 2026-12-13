@@ -146,7 +146,7 @@ export const pizzaSet = (T0: number, PIZZA: number, T1: number): Set2 => {
 export const mineSet = (T0: number, T1: number): Set2 => {
   const root = new THREE.Group(); const lt = room(root);
   const you = charCard(1.0); you.mesh.position.set(0.12, 0.2, -0.72); root.add(you.mesh);
-  const pile = new Card(2.6, { dw: 1000, dh: 700, ax: 500, ay: 700, res: 0.7 }); pile.mesh.position.set(0, 0.0, -1.3); root.add(pile.mesh);
+  const pile = new Card(2.6, { dw: 1000, dh: 700, ax: 500, ay: 700, res: 0.7 }); pile.mesh.position.set(0, 0.0, -1.22); root.add(pile.mesh);
   const cnt = fx(root, 1.2); cnt.mesh.position.set(0, 1.75, -0.2);
   lights(root, "#ffcf8a", 1.2, "#5a4a3a", "#141018", 0.7, [2, 5, 4]);
   return {
@@ -155,7 +155,7 @@ export const mineSet = (T0: number, T1: number): Set2 => {
       const k = ease(ramp(T, T0 + 0.2, T1 - 0.6));
       lt.screen.draw(`${fq(T)}`, (g) => screen(g, "mine", T, 1));
       drawChar(you, T, YOU, { mode: "sit", expr: "neutral", look: 0 }, undefined, "y");
-      pile.draw(`${fq(T)}`, (g) => { const n = Math.floor(10 + 150 * k); for (let i = 0; i < n; i++) { const row = Math.floor(Math.sqrt(i * 2)), x = 500 + (hash(i, 1) - 0.5) * (900 - row * 40), y = 690 - row * 28 * (0.4 + k) - hash(i, 3) * 20; coin(g, x, y, 34, hash(i, 2) * 1.2 - 0.6); } });
+      const pn = Math.floor(10 + 150 * k), pk = (pn - 10) / 150; pile.draw(`p${pn}`, (g) => { const n = pn; for (let i = 0; i < n; i++) { const row = Math.floor(Math.sqrt(i * 2)), x = 500 + (hash(i, 1) - 0.5) * (900 - row * 40), y = 690 - row * 28 * (0.4 + pk) - hash(i, 3) * 20; coin(g, x, y, 34, hash(i, 2) * 1.2 - 0.6); } });
       cnt.draw(`${fq(T)}`, (g) => tag(g, `${Math.round(1000000 * k).toLocaleString("en-US")} BTC`, "", ramp(T, T0 + 0.4, T0 + 0.7), ORANGE));
       return camLerp({ pos: [0.4, 1.3, 1.8], look: [0, 1.15, -0.6], fov: 48, focus: 2.5, cInf: 3 }, { pos: [0.2, 1.5, 2.8], look: [0, 1.35, -0.8], fov: 50, focus: 3.6, cInf: 2 }, ease(ramp(T, T0, T1)));
     },
