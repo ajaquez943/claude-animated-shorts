@@ -5,11 +5,17 @@ description: Make a ~55-65 s vertical "What If You…?" cartoon short starring t
 
 # What If You…? (concept layer on top of cartoon-3d-short)
 
+> **Retention rules come first.** Every episode's retention graph showed a cliff in the first 10 seconds, so every
+> new script must follow `HOOK.md`. Build the voice with `templates/build_voice.py`, which keeps the intro tight.
+> Before delivering, run `python what-if/templates/hook_check.py <video.mp4> <captions.json> <anchors.json>`.
+> It must print `HOOK CHECK: PASS`. Never deliver an episode that fails it.
+
 This skill changes **what** the short is about and **who** is in it. Making the short (world, ink, lens, grade, sound,
 renders, QA) is unchanged: follow `../SKILL.md` from step 3 on, and use these files in place of its topic and script steps.
 
 | File | What it is |
 |---|---|
+| `HOOK.md` | **The first-10-seconds rules (mandatory).** Override the hook row in FORMAT.md |
 | `FORMAT.md` | The script formula, beat timing and visual language for every What If short |
 | `MASCOT.md` | Who "You" is, the outfit, the power-glow rules, what never to draw |
 | `PREMISES.md` | 20 premises, each with the real-science catch and a source to verify |
