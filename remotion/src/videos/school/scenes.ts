@@ -196,7 +196,10 @@ export const boardSet = (T0: number, CROSS: number, T1: number): Set2 => {
       });
       r.seats.forEach((st) => seatPose(st, T, { look: 0, nod: -0.05, face: T > CROSS ? "grin" : "flat" }));
       r.teacher.root.position.set(1.85, 0, -2.0); r.teacher.root.rotation.y = -0.4; r.teacher.pose({ T, point: 1, talk: 1, face: "grin" });
-      return camLerp(cam([0.3, 1.5, 2.9], [0, 1.3, -2.6], 46, 5.4), cam([0.15, 1.55, 2.1], [0, 1.3, -2.6], 46, 4.7), ease(ramp(T, T0, T1)));
+      const MID = (T0 + T1) / 2; // hook rule: a new shot every <= 3 s
+      return T < MID
+        ? camLerp(cam([0.3, 1.5, 2.9], [0, 1.3, -2.6], 46, 5.4), cam([0.2, 1.52, 2.4], [0, 1.3, -2.6], 46, 5.0), ease(ramp(T, T0, MID)))
+        : camLerp(cam([-1.1, 1.45, 0.4], [0.1, 1.55, -2.6], 44, 3.2), cam([-0.9, 1.5, -0.1], [0.1, 1.55, -2.6], 44, 2.7), ease(ramp(T, MID, T1)));
     },
   };
 };
