@@ -62,9 +62,9 @@ const glow = (root: THREE.Object3D, color: string, size: number, at: [number, nu
   m.scale.set(size, size, 1); m.position.set(...at); root.add(m); return m;
 };
 const nightLights = (root: THREE.Object3D, rimFrom: [number, number, number], fire = true) => {
-  root.add(new THREE.HemisphereLight("#5a6a98", "#1a1012", 0.7));
-  const key = new THREE.DirectionalLight("#b8ccff", 2.2); key.position.set(-40, 120, 90); root.add(key);   // cold moonlight from the front-top (shadow key)
-  const rim = new THREE.DirectionalLight("#9cdcff", 3.0); rim.position.set(...rimFrom); root.add(rim);
+  root.add(new THREE.HemisphereLight("#56607a", "#1a1414", 0.7));
+  const key = new THREE.DirectionalLight("#d0dcf0", 2.2); key.position.set(-40, 120, 90); root.add(key);   // cold moonlight from the front-top (shadow key)
+  const rim = new THREE.DirectionalLight("#c4dcf4", 3.0); rim.position.set(...rimFrom); root.add(rim);
   const fireL = new THREE.DirectionalLight("#ff7a3a", fire ? 0.35 : 0.15); fireL.position.set(20, -10, 60); root.add(fireL);     // city fires from below
   return { rim, key };
 };
@@ -164,14 +164,14 @@ export const chargeSet = (T0: number, T1: number): Set2 => {
 
 // ---------------------------------------------------------------- model sheet: dusk light, full body, to judge the design
 export const sheetSet = (T0: number, T1: number, view = 0): Set2 => {
-  const root = new THREE.Group(); root.add(backdrop("#4a5a7a", "#c8a890", 400));
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshLambertMaterial({ color: "#3a3c44" })); g.rotation.x = -Math.PI / 2; root.add(g);
+  const root = new THREE.Group(); root.add(backdrop("#5a6068", "#b8b0a8", 400));
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshLambertMaterial({ color: "#45464a" })); g.rotation.x = -Math.PI / 2; root.add(g);
   const K = makeMonster(), mon = K.root; mon.scale.setScalar(100); root.add(mon);
-  root.add(new THREE.HemisphereLight("#b8c8e8", "#3a3030", 1.0));
+  root.add(new THREE.HemisphereLight("#c8ccd4", "#3a3634", 1.0));
   const key = new THREE.DirectionalLight("#fff0e0", 2.6); key.position.set(60, 120, 120); root.add(key);
   const rim = new THREE.DirectionalLight("#9cdcff", 2.4); rim.position.set(-80, 60, -160); root.add(rim);
   return {
-    root, light: "day", bg: "#4a5a7a", fog: null,
+    root, light: "day", bg: "#5a6068", fog: null,
     update: (t, T) => {
       K.pose({ T, walk: 0.1, charge: 0.6 });
       const a = [0.75, 1.57, 0.0][view];

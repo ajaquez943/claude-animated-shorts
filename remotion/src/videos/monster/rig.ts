@@ -4,6 +4,7 @@
 // Units: about 1 tall (feet on y = 0), faces +z. Scale it up to ~90 in a city.
 import * as THREE from "three";
 import { hash, paint, toon } from "../no-pain/kit";
+import { skin } from "./skin";
 
 // ---------------------------------------------------------------- noise (position based, so seams match)
 const vn = (x: number, y: number, z: number) => {
@@ -107,7 +108,7 @@ const loft = (S: Sec[], mat: THREE.Material, amp: number, freq: number, rings = 
 export type MonsterPose = { T: number; walk?: number; roar?: number; charge?: number; look?: number; lookUp?: number; lean?: number; reach?: number; breathe?: number };
 export type MonsterRig = { root: THREE.Group; mouth: THREE.Object3D; eyes: THREE.Object3D[]; head: THREE.Object3D; pose: (p: MonsterPose) => void };
 
-export const HIDE = "#5c5f66", HIDE_DK = "#3c3e44";
+export const HIDE = "#55585e", HIDE_DK = "#3a3c41";
 export const makeMonster = (): MonsterRig => {
   const hideTex = paint(256, 256, (g, w, h) => {
     g.fillStyle = "#4a4f58"; g.fillRect(0, 0, w, h);
@@ -115,10 +116,10 @@ export const makeMonster = (): MonsterRig => {
     g.strokeStyle = "#22252b"; g.lineWidth = 3;
     for (let i = 0; i < 70; i++) { const x = hash(i, 1) * w, y = hash(i, 2) * h, r = 8 + hash(i, 3) * 16; g.beginPath(); for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + hash(i, k); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8); } g.closePath(); g.stroke(); }
   }, 3, 3);
-  const rock = (c: string, r = 0.62) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.08 });
+  const rock = (c: string, r = 0.8, cell = 42) => skin({ color: c, rough: r, cell, depth: 0.75, crag: 120, groove: 0.35 });
   const hide = rock(HIDE), hideDk = rock(HIDE_DK), chestM = rock("#6a6a68", 0.7);
   void hideTex;
-  const bone = new THREE.MeshStandardMaterial({ color: "#efe6d0", roughness: 0.35, emissive: "#3a3428" }), gum = new THREE.MeshStandardMaterial({ color: "#6a1a22", roughness: 0.3 }), throat = new THREE.MeshBasicMaterial({ color: "#2a0606" });
+  const bone = new THREE.MeshStandardMaterial({ color: "#f2ecdc", roughness: 0.4, emissive: "#4a4436" }), gum = new THREE.MeshStandardMaterial({ color: "#6a1a22", roughness: 0.3 }), throat = new THREE.MeshBasicMaterial({ color: "#2a0606" });
   const root = new THREE.Group();
   const hips = new THREE.Group(); hips.position.y = 0.4; root.add(hips);
 
@@ -130,7 +131,10 @@ export const makeMonster = (): MonsterRig => {
     [0.33, 0.22, 0.155, 0.0], [0.4, 0.17, 0.13, 0.0], [0.46, 0.12, 0.115, 0.03], [0.52, 0.09, 0.095, 0.08],
   ], hide, 0.014, 34);
   torso.add(trunk.mesh);
-  for (const s of [-1, 1]) torso.add(lump(0.11, [1.15, 0.8, 0.55], [s * 0.09, 0.27, 0.14], hide, 0.01, 40, 40, [0.2, s * 0.25, 0]));   // pecs
+  for (const s of [-1, 1]) torso.add(lump(0.1, [1.1, 0.72, 0.45], [s * 0.085, 0.28, 0.13], hide, 0.008, 40, 40, [0.2, s * 0.25, 0]));   // pecs
+  // gills: three dark slits on each side of the neck
+  const gillM = new THREE.MeshBasicMaterial({ color: "#14090a" });
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const g = new THREE.Mesh(new THREE.CapsuleGeometry(0.004, 0.055 - k * 0.008, 4, 8), gillM); g.position.set(s * (0.112 - k * 0.006), 0.465 - k * 0.004, 0.045 - k * 0.02); g.rotation.set(0.35, 0, s * 0.15); torso.add(g); }
 
   // ---------- neck + head (small and low, so the body feels huge)
   const neck = new THREE.Group(); neck.position.set(0, 0.49, 0.06); torso.add(neck);
@@ -147,6 +151,12 @@ export const makeMonster = (): MonsterRig => {
     head.add(lump(0.026, [1.2, 0.7, 2.0], [s * 0.05, 0.045, 0.045], hideDk, 0.005, 90, 24, [0.25, s * 0.3, -s * 0.5]));  // brow horn over each eye
     const cs = claw(0.085, 0.012, bone, 0.3); cs.position.set(s * 0.055, 0.03, -0.03); cs.rotation.set(-2.3, 0, s * 0.6); head.add(cs);
     const cs2 = claw(0.06, 0.009, bone, 0.25); cs2.position.set(s * 0.06, 0.0, -0.01); cs2.rotation.set(-2.0, 0, s * 1.1); head.add(cs2);
+  }
+  // nostrils on top of the snout tip, heavy jowls behind the mouth
+  const nosM = new THREE.MeshBasicMaterial({ color: "#0c0708" });
+  for (const s of [-1, 1]) {
+    const n = new THREE.Mesh(new THREE.SphereGeometry(0.007, 10, 8), nosM); n.scale.set(0.8, 0.5, 1.4); n.position.set(s * 0.017, 0.022, 0.138); head.add(n);
+    head.add(lump(0.034, [0.9, 0.85, 1.4], [s * 0.05, -0.03, 0.035], hide, 0.006, 70));
   }
   const eyes: THREE.Object3D[] = [];
   const eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ff6a1a").multiplyScalar(2.2) });
@@ -200,7 +210,7 @@ export const makeMonster = (): MonsterRig => {
 
   // ---------- spines: three rows down the back and along the tail
   const spines: { core: THREE.MeshBasicMaterial; order: number }[] = [];
-  const stoneM = rock("#8e939c", 0.5);
+  const stoneM = skin({ color: "#9a9ca2", rough: 0.5, cell: 60, depth: 0.9, crag: 200, groove: 0.5, stretch: [1.8, 0.45, 1.8] });
   const addSpine = (parent: THREE.Object3D, p: THREE.Vector3, h: number, tilt: number, side: number, order: number) => {
     const sh = spineShape(h, order * 13 + side * 5);
     const plate = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * 0.07, bevelEnabled: true, bevelThickness: h * 0.025, bevelSize: h * 0.02, bevelSegments: 1 }), stoneM);
