@@ -65,7 +65,7 @@ const nightLights = (root: THREE.Object3D, rimFrom: [number, number, number], fi
   root.add(new THREE.HemisphereLight("#5a6a98", "#1a1012", 0.7));
   const key = new THREE.DirectionalLight("#b8ccff", 2.2); key.position.set(-40, 120, 90); root.add(key);   // cold moonlight from the front-top (shadow key)
   const rim = new THREE.DirectionalLight("#9cdcff", 3.0); rim.position.set(...rimFrom); root.add(rim);
-  const fireL = new THREE.DirectionalLight("#ff7a3a", fire ? 0.7 : 0.25); fireL.position.set(20, -10, 60); root.add(fireL);     // city fires from below
+  const fireL = new THREE.DirectionalLight("#ff7a3a", fire ? 0.35 : 0.15); fireL.position.set(20, -10, 60); root.add(fireL);     // city fires from below
   return { rim, key };
 };
 
@@ -158,6 +158,24 @@ export const chargeSet = (T0: number, T1: number): Set2 => {
       c = shake(c, T, ROAR, 0.22, 1.2);
       rn(T, new THREE.Vector3(c.pos[0], c.pos[1] + 6, c.pos[2] - 10));
       return c;
+    },
+  };
+};
+
+// ---------------------------------------------------------------- model sheet: dusk light, full body, to judge the design
+export const sheetSet = (T0: number, T1: number, view = 0): Set2 => {
+  const root = new THREE.Group(); root.add(backdrop("#4a5a7a", "#c8a890", 400));
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshLambertMaterial({ color: "#3a3c44" })); g.rotation.x = -Math.PI / 2; root.add(g);
+  const K = makeMonster(), mon = K.root; mon.scale.setScalar(100); root.add(mon);
+  root.add(new THREE.HemisphereLight("#b8c8e8", "#3a3030", 1.0));
+  const key = new THREE.DirectionalLight("#fff0e0", 2.6); key.position.set(60, 120, 120); root.add(key);
+  const rim = new THREE.DirectionalLight("#9cdcff", 2.4); rim.position.set(-80, 60, -160); root.add(rim);
+  return {
+    root, light: "day", bg: "#4a5a7a", fog: null,
+    update: (t, T) => {
+      K.pose({ T, walk: 0.1, charge: 0.6 });
+      const a = [0.75, 1.57, 0.0][view];
+      return { pos: [Math.sin(a) * 260, 70, Math.cos(a) * 260], look: [0, 55, -10], fov: 40, focus: 260, cInf: 0.2 };
     },
   };
 };

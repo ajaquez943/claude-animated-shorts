@@ -49,7 +49,7 @@ const lump = (r: number, s: [number, number, number], at: [number, number, numbe
   // faceted rock: an indexed icosphere pushed in and out radially by ridged noise, drawn flat-shaded
   const g = mergeVerts(new THREE.IcosahedronGeometry(r, seg > 30 ? 10 : 7)), p = g.attributes.position, v = new THREE.Vector3(), d = new THREE.Vector3();
   const seed = at[0] * 3 + at[1] * 5 + at[2] * 7;
-  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); d.copy(v).normalize(); const k = crag(d.x * freq * r + seed, d.y * freq * r, d.z * freq * r) * amp * 2.6; v.addScaledVector(d, k); p.setXYZ(i, v.x, v.y, v.z); }
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); d.copy(v).normalize(); const k = crag(d.x * freq * r * 1.7 + seed, d.y * freq * r * 1.7, d.z * freq * r * 1.7) * amp * 1.5; v.addScaledVector(d, k); p.setXYZ(i, v.x, v.y, v.z); }
   g.applyMatrix4(new THREE.Matrix4().makeScale(...s)); g.computeVertexNormals();
   const o = new THREE.Mesh(g, mat); o.position.set(...at); o.rotation.set(...rot); return o;
 };
@@ -74,22 +74,40 @@ const claw = (len: number, r: number, mat: THREE.Material, bend = 0.5) => {
 };
 /** a jagged broken-glass plate: dark stone rim + a glowing core that shows on both sides */
 const spineShape = (h: number, seed: number) => {
-  const s = new THREE.Shape(), w = h * 0.55, n = 5;
-  s.moveTo(-w / 2, 0);
-  const pts: [number, number][] = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, x = -w / 2 + t * w, peak = Math.sin(Math.PI * (0.15 + t * 0.7));
-    pts.push([x - w * 0.06, h * (0.35 + 0.65 * peak) * (0.75 + 0.35 * hash(seed, i))]);
-    if (i < n) pts.push([x + w * 0.08, h * (0.25 + 0.4 * peak) * (0.7 + 0.3 * hash(seed, i + 9))]);
-  }
-  pts.forEach(([x, y]) => s.lineTo(x, y)); s.lineTo(w / 2, 0); s.lineTo(-w / 2, 0);
+  // broad leaf-shaped plate with serrated lobes: wide base, pointed tip
+  const w = h * 0.8, r = (k: number) => 0.9 + 0.2 * hash(seed, k);
+  const half: [number, number][] = [[0.5, 0], [0.47 * r(1), 0.2], [0.28, 0.3], [0.36 * r(2), 0.46], [0.17, 0.55], [0.22 * r(3), 0.7], [0.07, 0.8]];
+  const s = new THREE.Shape(); s.moveTo(-w * 0.5, 0);
+  half.slice(1).forEach(([x, y]) => s.lineTo(-x * w, y * h));
+  s.lineTo(0, h);
+  [...half].reverse().forEach(([x, y]) => s.lineTo(x * w, y * h));
+  s.lineTo(-w * 0.5, 0);
   return s;
+};
+/** a body built from cross-sections: [y, half-width, half-depth, z-centre], smoothed with a spline, then roughened */
+type Sec = [number, number, number, number];
+const loft = (S: Sec[], mat: THREE.Material, amp: number, freq: number, rings = 70, rad = 56) => {
+  const A = new THREE.CatmullRomCurve3(S.map(([y, w, d]) => new THREE.Vector3(w, y, d))), B = new THREE.CatmullRomCurve3(S.map(([, , , z]) => new THREE.Vector3(z, 0, 0)));
+  const pos: number[] = [], idx: number[] = [];
+  for (let i = 0; i <= rings; i++) {
+    const t = i / rings, a = A.getPoint(t), b = B.getPoint(t);
+    for (let j = 0; j < rad; j++) { const th = (j / rad) * Math.PI * 2; pos.push(a.x * Math.cos(th), a.y, b.x + a.z * Math.sin(th)); }
+  }
+  for (let i = 0; i < rings; i++) for (let j = 0; j < rad; j++) { const a = i * rad + j, b = i * rad + ((j + 1) % rad), c = a + rad, d = b + rad; idx.push(a, c, b, b, c, d); }
+  const bot = pos.length / 3, a0 = A.getPoint(0), b0 = B.getPoint(0); pos.push(0, a0.y - 0.01, b0.x);
+  const top = pos.length / 3, a1 = A.getPoint(1), b1 = B.getPoint(1); pos.push(0, a1.y + 0.01, b1.x);
+  for (let j = 0; j < rad; j++) { const n = (j + 1) % rad; idx.push(bot, j, n); idx.push(top, rings * rad + n, rings * rad + j); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  roughen(g, amp, freq, 3.7);
+  /** point on the back surface (z min) at spline t */
+  const backAt = (t: number) => { const a = A.getPoint(t), b = B.getPoint(t); return new THREE.Vector3(0, a.y, b.x - a.z); };
+  return { mesh: new THREE.Mesh(g, mat), backAt };
 };
 
 export type MonsterPose = { T: number; walk?: number; roar?: number; charge?: number; look?: number; lookUp?: number; lean?: number; reach?: number; breathe?: number };
 export type MonsterRig = { root: THREE.Group; mouth: THREE.Object3D; eyes: THREE.Object3D[]; head: THREE.Object3D; pose: (p: MonsterPose) => void };
 
-export const HIDE = "#4a505b", HIDE_DK = "#30343c";
+export const HIDE = "#5c5f66", HIDE_DK = "#3c3e44";
 export const makeMonster = (): MonsterRig => {
   const hideTex = paint(256, 256, (g, w, h) => {
     g.fillStyle = "#4a4f58"; g.fillRect(0, 0, w, h);
@@ -98,7 +116,7 @@ export const makeMonster = (): MonsterRig => {
     for (let i = 0; i < 70; i++) { const x = hash(i, 1) * w, y = hash(i, 2) * h, r = 8 + hash(i, 3) * 16; g.beginPath(); for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + hash(i, k); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.8); } g.closePath(); g.stroke(); }
   }, 3, 3);
   const rock = (c: string, r = 0.62) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.08 });
-  const hide = rock(HIDE), hideDk = rock(HIDE_DK), chestM = rock("#5e5850", 0.7);
+  const hide = rock(HIDE), hideDk = rock(HIDE_DK), chestM = rock("#6a6a68", 0.7);
   void hideTex;
   const bone = new THREE.MeshStandardMaterial({ color: "#efe6d0", roughness: 0.35, emissive: "#3a3428" }), gum = new THREE.MeshStandardMaterial({ color: "#6a1a22", roughness: 0.3 }), throat = new THREE.MeshBasicMaterial({ color: "#2a0606" });
   const root = new THREE.Group();
@@ -106,21 +124,23 @@ export const makeMonster = (): MonsterRig => {
 
   // ---------- torso (pivot at the hips, leaned forward like a predator)
   const torso = new THREE.Group(); hips.add(torso);
-  torso.add(
-    lump(0.18, [0.95, 1.05, 0.95], [0, 0.03, 0], hide, 0.016, 26),
-    lump(0.18, [1.2, 1.1, 0.9], [0, 0.26, 0.02], hide, 0.018, 24),              // chest
-    lump(0.16, [1.3, 0.65, 0.9], [0, 0.39, -0.02], hideDk, 0.02, 22),           // shoulder hump
-    lump(0.11, [0.85, 1.7, 0.4], [0, 0.16, 0.12], chestM, 0.012, 40),            // ribbed belly plate
-  );
+  // one continuous trunk: hips -> pot belly -> broad chest -> sloped shoulders -> thick neck leaning forward
+  const trunk = loft([
+    [-0.1, 0.17, 0.15, 0.0], [0.02, 0.2, 0.19, 0.02], [0.14, 0.2, 0.2, 0.035], [0.25, 0.215, 0.18, 0.025],
+    [0.33, 0.22, 0.155, 0.0], [0.4, 0.17, 0.13, 0.0], [0.46, 0.12, 0.115, 0.03], [0.52, 0.09, 0.095, 0.08],
+  ], hide, 0.014, 34);
+  torso.add(trunk.mesh);
+  for (const s of [-1, 1]) torso.add(lump(0.11, [1.15, 0.8, 0.55], [s * 0.09, 0.27, 0.14], hide, 0.01, 40, 40, [0.2, s * 0.25, 0]));   // pecs
+
   // ---------- neck + head (small and low, so the body feels huge)
-  const neck = new THREE.Group(); neck.position.set(0, 0.42, 0.08); torso.add(neck);
-  neck.add(tube([new THREE.Vector3(0, -0.06, -0.04), new THREE.Vector3(0, 0.04, 0.05), new THREE.Vector3(0, 0.08, 0.13)], 0.13, 0.085, hide, 0.014, 30).mesh);
-  const head = new THREE.Group(); head.position.set(0, 0.085, 0.15); neck.add(head);
+  const neck = new THREE.Group(); neck.position.set(0, 0.49, 0.06); torso.add(neck);
+  neck.add(lump(0.085, [1.05, 1.0, 1.1], [0, 0.02, 0.03], hide, 0.01, 40));
+  const head = new THREE.Group(); head.position.set(0, 0.05, 0.09); head.scale.setScalar(0.95); neck.add(head);
   // long, narrow, wedge-shaped head: skull -> tapering snout; heavy brow shelf overhangs side-set eyes
   head.add(
-    lump(0.068, [0.95, 0.78, 1.05], [0, 0.012, 0], hide, 0.009, 50),
-    lump(0.052, [0.78, 0.6, 1.5], [0, 0.0, 0.07], hide, 0.007, 60),
-    lump(0.036, [0.85, 0.62, 1.55], [0, -0.006, 0.135], hide, 0.006, 70),
+    lump(0.07, [1.05, 0.8, 1.0], [0, 0.012, 0], hide, 0.009, 50),
+    lump(0.056, [0.9, 0.62, 1.2], [0, 0.0, 0.06], hide, 0.007, 60),
+    lump(0.042, [0.95, 0.62, 1.1], [0, -0.006, 0.105], hide, 0.006, 70),
     lump(0.03, [2.6, 0.45, 1.5], [0, 0.046, 0.03], hideDk, 0.006, 80, 24, [0.12, 0, 0]),   // brow shelf
   );
   for (const s of [-1, 1]) {
@@ -142,33 +162,34 @@ export const makeMonster = (): MonsterRig => {
       c.position.set(s * (w0 + (w1 - w0) * t), y - (dir * len) / 2, z0 + (z1 - z0) * t); c.rotation.set(dir > 0 ? Math.PI : 0, 0, s * (0.08 + 0.1 * hash(k, 7))); parent.add(c);
     }
   };
-  teeth(head, -0.03, 1, 11, -0.01, 0.185, 0.038, 0.02);
+  teeth(head, -0.03, 1, 10, -0.005, 0.145, 0.042, 0.03);
   const jaw = new THREE.Group(); jaw.position.set(0, -0.03, 0.0); head.add(jaw);
-  jaw.add(lump(0.045, [0.85, 0.4, 2.0], [0, -0.012, 0.075], hideDk, 0.006, 70), lump(0.038, [0.75, 0.2, 1.9], [0, 0.002, 0.075], gum, 0, 1, 20));
+  jaw.add(lump(0.05, [0.95, 0.42, 1.6], [0, -0.012, 0.065], hideDk, 0.006, 70), lump(0.042, [0.85, 0.2, 1.5], [0, 0.002, 0.065], gum, 0, 1, 20));
   const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.025, 16, 10), throat); tongue.scale.set(0.8, 0.25, 2); tongue.position.set(0, 0.006, 0.06); jaw.add(tongue);
-  teeth(jaw, 0.004, -1, 10, 0.0, 0.17, 0.034, 0.018);
+  teeth(jaw, 0.004, -1, 9, 0.0, 0.13, 0.04, 0.028);
   const mouthIn = new THREE.Mesh(new THREE.SphereGeometry(0.04, 16, 12), throat); mouthIn.scale.set(0.75, 0.35, 1.7); mouthIn.position.set(0, -0.028, 0.06); head.add(mouthIn);
-  const mouth = new THREE.Object3D(); mouth.position.set(0, -0.03, 0.2); head.add(mouth);
+  const mouth = new THREE.Object3D(); mouth.position.set(0, -0.03, 0.17); head.add(mouth);
 
   // ---------- arms: long, heavy, ending in hooked claws
   const arms = [-1, 1].map((s) => {
-    const sh = new THREE.Group(); sh.position.set(s * 0.19, 0.3, 0.08); torso.add(sh);
-    sh.add(lump(0.07, [1, 1.6, 1], [0, -0.07, 0.01], hide, 0.01, 40));
-    const el = new THREE.Group(); el.position.set(0, -0.17, 0.02); sh.add(el);
-    el.add(lump(0.05, [1, 1.9, 1], [0, -0.08, 0.02], hide, 0.008, 50));
-    const hand = new THREE.Group(); hand.position.set(0, -0.17, 0.04); el.add(hand);
+    const sh = new THREE.Group(); sh.position.set(s * 0.215, 0.3, 0.05); sh.scale.setScalar(0.95); torso.add(sh);
+    sh.add(lump(0.075, [1, 1.8, 1], [0, -0.08, 0.01], hide, 0.01, 40));
+    const el = new THREE.Group(); el.position.set(0, -0.2, 0.02); sh.add(el);
+    el.add(lump(0.052, [1, 2.2, 1], [0, -0.1, 0.02], hide, 0.008, 50));
+    const hand = new THREE.Group(); hand.position.set(0, -0.21, 0.04); el.add(hand);
     hand.add(lump(0.04, [1.1, 0.8, 1.2], [0, 0, 0.01], hideDk, 0.006, 60));
     for (let k = 0; k < 4; k++) { const c = claw(0.075, 0.008, bone, 0.55); c.position.set((k - 1.5) * 0.017, -0.02, 0.03); c.rotation.set(Math.PI - 0.35, 0, (k - 1.5) * 0.12); hand.add(c); }
     return { sh, el, hand };
   });
   // ---------- legs: thick thighs, column shins, clawed feet
   const legs = [-1, 1].map((s) => {
-    const l = new THREE.Group(); l.position.set(s * 0.15, 0, 0); hips.add(l);
-    l.add(lump(0.115, [0.9, 1.5, 1.1], [0, -0.06, 0.02], hide, 0.016, 28));
+    const l = new THREE.Group(); l.position.set(s * 0.125, 0, 0); hips.add(l);
+    l.add(loft([[0.08, 0.1, 0.11, 0.0], [-0.02, 0.125, 0.135, 0.015], [-0.12, 0.115, 0.125, 0.025], [-0.24, 0.08, 0.09, 0.03]], hide, 0.012, 36, 30, 40).mesh);
     const kn = new THREE.Group(); kn.position.set(0, -0.2, 0.03); l.add(kn);
-    kn.add(lump(0.085, [1, 1.55, 1.05], [0, -0.09, -0.01], hide, 0.012, 34));
+    kn.add(loft([[0.07, 0.07, 0.08, 0.0], [0.0, 0.095, 0.105, 0.0], [-0.08, 0.092, 0.1, -0.01], [-0.16, 0.088, 0.096, -0.005], [-0.21, 0.098, 0.104, 0.0]], hide, 0.01, 40, 24, 40).mesh);
+    kn.add(lump(0.088, [0.98, 1.25, 1.05], [0, 0.0, 0.01], hide, 0.01, 40));   // knee cap hides the joint
     const ft = new THREE.Group(); ft.position.set(0, -0.19, 0); kn.add(ft);
-    ft.add(lump(0.08, [1.2, 0.4, 1.5], [0, -0.005, 0.04], hideDk, 0.01, 40));
+    ft.add(lump(0.1, [1.2, 0.42, 1.4], [0, -0.005, 0.04], hideDk, 0.01, 40));
     for (let k = 0; k < 3; k++) { const c = claw(0.06, 0.016, bone, 0.4); c.position.set((k - 1) * 0.05, 0.0, 0.14); c.rotation.set(Math.PI / 2 + 0.25, 0, 0); ft.add(c); }
     return { l, kn, ft };
   });
@@ -179,26 +200,25 @@ export const makeMonster = (): MonsterRig => {
 
   // ---------- spines: three rows down the back and along the tail
   const spines: { core: THREE.MeshBasicMaterial; order: number }[] = [];
-  const stoneM = rock("#2e333c", 0.45);
+  const stoneM = rock("#8e939c", 0.5);
   const addSpine = (parent: THREE.Object3D, p: THREE.Vector3, h: number, tilt: number, side: number, order: number) => {
     const sh = spineShape(h, order * 13 + side * 5);
-    const plate = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * 0.07, bevelEnabled: true, bevelThickness: h * 0.02, bevelSize: h * 0.02, bevelSegments: 1 }), stoneM);
+    const plate = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * 0.07, bevelEnabled: true, bevelThickness: h * 0.025, bevelSize: h * 0.02, bevelSegments: 1 }), stoneM);
     const coreMat = new THREE.MeshBasicMaterial({ color: "#1e3a52" });
-    const core = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * 0.13, bevelEnabled: false }), coreMat); core.scale.set(0.62, 0.62, 1); core.position.set(0, h * 0.06, -h * 0.03);
-    plate.position.z = -h * 0.035; core.position.z = -h * 0.065;
+    const core = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: h * 0.13, bevelEnabled: false }), coreMat); core.scale.set(0.62, 0.62, 1.2); core.position.set(0, h * 0.06, -h * 0.03);
+    plate.position.z = -h * 0.035; core.position.z = -h * 0.08;
     const inner = new THREE.Group(); inner.add(plate, core); inner.rotation.y = Math.PI / 2;
-    const g = new THREE.Group(); g.add(inner); g.position.copy(p); g.rotation.set(-tilt, 0, -side * 0.35);
+    const g = new THREE.Group(); g.add(inner); g.position.copy(p); g.rotation.set(-tilt, 0, -side * 0.5);
     parent.add(g); spines.push({ core: coreMat, order });
   };
-  const back = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.5, 0.06), new THREE.Vector3(0, 0.44, -0.12), new THREE.Vector3(0, 0.24, -0.2), new THREE.Vector3(0, 0.05, -0.2)]);
-  for (let i = 0; i < 8; i++) {
-    const t = i / 7, p = back.getPointAt(t), h = 0.14 + 0.13 * Math.sin(Math.PI * (0.2 + t * 0.6));
-    addSpine(torso, p, h, -0.2 + t * 0.5, 0, i);
-    for (const s of [-1, 1]) addSpine(torso, p.clone().add(new THREE.Vector3(s * 0.055, -0.025, 0.01)), h * 0.7, -0.2 + t * 0.5, s, i + 0.3);
+  for (let i = 0; i < 10; i++) {
+    const t = 0.12 + (i / 9) * 0.86, p = trunk.backAt(1 - t).add(new THREE.Vector3(0, 0, 0.02)), h = 0.18 + 0.16 * Math.sin(Math.PI * (0.25 + (i / 9) * 0.55));
+    addSpine(torso, p, h, -0.35 + (i / 9) * 0.5, 0, i);
+    for (const s of [-1, 1]) addSpine(torso, p.clone().add(new THREE.Vector3(s * 0.045, -0.02, 0.02)), h * 0.8, -0.35 + (i / 9) * 0.5, s, i + 0.3);
   }
   for (let i = 0; i < 11; i++) { const t = 0.06 + i * 0.075, p = tail.curve.getPointAt(t), r = 0.16 + (0.01 - 0.16) * Math.pow(t, 0.85); const tan = tail.curve.getTangentAt(t); addSpine(tailG, p.clone().add(new THREE.Vector3(0, r * 0.85, 0)), 0.15 * (1 - t * 0.85), Math.atan2(-tan.y, -tan.z) * 0 + 0.6, 0, 8 + i); }
 
-  const N = 19, idle = new THREE.Color("#1e3a52"), hot = new THREE.Color("#bff4ff");
+  const N = 21, idle = new THREE.Color("#1e3a52"), hot = new THREE.Color("#bff4ff");
   return {
     root, mouth, eyes, head,
     pose: ({ T, walk = 0, roar = 0, charge = 0, look = 0, lookUp = 0, lean = 0, reach = 0, breathe = 1 }) => {
@@ -210,7 +230,7 @@ export const makeMonster = (): MonsterRig => {
         l.position.y = Math.max(0, sw) * 0.04;
       });
       hips.position.y = 0.4 - Math.abs(Math.cos(ph)) * 0.025; hips.rotation.z = Math.sin(ph) * 0.05; hips.rotation.y = Math.sin(ph) * 0.06;
-      torso.rotation.x = 0.42 + lean * 0.25 - roar * 0.35 + br; torso.rotation.z = -Math.sin(ph) * 0.03;
+      torso.rotation.x = 0.12 + lean * 0.2 - roar * 0.2 + br; torso.rotation.z = -Math.sin(ph) * 0.03;
       tailG.rotation.y = Math.sin(ph + 1) * 0.15 + Math.sin(T * 0.6) * 0.06; tailG.rotation.x = -0.05 + roar * 0.1;
       arms.forEach(({ sh, el, hand }, i) => {
         const s = i ? 1 : -1;
@@ -218,7 +238,7 @@ export const makeMonster = (): MonsterRig => {
         el.rotation.x = -0.7 + reach * 0.4 + Math.sin(T * 1.1 + i) * 0.04; hand.rotation.x = -0.2 - roar * 0.3;
       });
       // the head stays level and forward even with the torso leaned: that's what makes it stalk
-      neck.rotation.x = -0.3 - roar * 0.3 - lookUp * 0.35 - lean * 0.2; head.rotation.x = -0.15 - roar * 0.35 - lookUp * 0.25;
+      neck.rotation.x = 0.12 - roar * 0.45 - lookUp * 0.35 - lean * 0.15; head.rotation.x = -0.02 - roar * 0.3 - lookUp * 0.25;
       neck.rotation.y = look * 0.5; head.rotation.y = look * 0.6; head.rotation.z = -look * 0.08;
       jaw.rotation.x = 0.06 + roar * 0.85 + Math.sin(T * 40) * 0.025 * roar;
       const lit = charge * (N + 3);
