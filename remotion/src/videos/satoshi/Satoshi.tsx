@@ -70,6 +70,8 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   ), [fx, on]);
   const T = sceneTime(f / FPS);
   const c = set.update(T - shot.start, T);
+  const tc = (getInputProps() as { cam?: [[number, number, number], [number, number, number], number] }).cam;
+  if (tc) { c.pos = tc[0]; c.look = tc[1]; c.fov = tc[2]; c.cInf = 0; }
   const cam = camera as THREE.PerspectiveCamera;
   cam.layers.enable(NOINK);
   cam.fov = c.fov ?? 40; cam.near = 0.05; cam.far = 400; cam.updateProjectionMatrix();
@@ -85,6 +87,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
     if (d.isDirectionalLight) { const v = d.position.clone().normalize().transformDirection(cam.matrixWorldInverse); if (Math.hypot(v.x, v.y) > 0.05) CARD_LIGHT.value.set(v.x, v.y); }
   });
   noInkFallback(set.root);
+  (set as { pre?: (gl: THREE.WebGLRenderer) => void }).pre?.(gl);
   cam.getWorldDirection(fwd);
   fpt.set(...c.look);
   fx.lens.focus = Math.max(0.2, c.focus ?? fpt.sub(cam.position).dot(fwd));

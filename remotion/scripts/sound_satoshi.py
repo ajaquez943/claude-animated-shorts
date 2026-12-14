@@ -13,7 +13,7 @@ SR = 48000
 import json
 A = json.load(open("src/videos/satoshi/anchors.json"))
 CAPS = json.load(open("src/videos/satoshi/captions.json"))
-TOTAL = int((CAPS[-1]["end"] + 0.8) * 30 + 0.999) / 30
+TOTAL = int((CAPS[-1]["end"] + 1.2) * 30 + 0.999) / 30
 s = lambda k: A[k][0]
 rng = np.random.default_rng(7)
 mix = np.zeros((int(TOTAL * SR) + SR, 2), dtype=np.float64)
@@ -336,55 +336,63 @@ def crowd(start, end, g=0.3):
     put(start, lp(hp(noise(d), 300), 1500) * np.minimum(1, t_(d) / 0.6) * np.minimum(1, (d - t_(d)) / 0.6) * 0.5, g)
 
 
-# hook: a dark synth drone, typing, a gold key chime
-drone(0.0, s("n02"), 45, 0.5); typing(0.2, 1.4); chime(1.0, 0.16, 81); put(0.0, subdrop(1.5), 0.6)
-# 2008: the bank cracks
+# hook: a big hit on frame 1, a dark drone, typing, the wallet chime, then a red lock clunk on "never touch"
+put(0.0, subdrop(1.6), 0.9); put(0.0, crack(0.25), 0.5); stab(0.0, MINOR[0], 0.45, 1.6); chime(0.15, 0.12, 81)
+drone(0.0, s("n02"), 45, 0.45); typing(0.4, at_("n01", 0.42), 0.18)
+B = at_("n01", 0.42); put(B - 0.15, whoosh(0.3, True), 0.5); for_ = [put(B + i * 0.06, bell(midi(88 + i * 2), 0.5), 0.07) for i in range(5)]
+C = at_("n01", 0.74) + 0.3; put(C, thump(0.2), 1.0); put(C + 0.05, crack(0.2), 0.6); put(C, subdrop(0.9), 0.7)
+# 2008: the bank splits
 groove(s("n02"), e("n02"), MINOR, minor=True)
-C = at_("n02", 0.45); put(C, crack(0.3), 0.9); boom(C + 0.05, 0.8); put(C + 0.4, whoosh(1.0, False), 0.4)
-# the paper: typing, then the reveal
+K = at_("n02", 0.62); put(K, crack(0.3), 1.0); boom(K + 0.05, 0.9); put(K + 0.4, whoosh(1.0, False), 0.4); crowd(K, e("n02") + 0.3, 0.3)
+# the paper: typing, then the coin rises
 groove(s("n03"), e("n04"), CYBER)
-typing(s("n03") + 0.2, at_("n03", 0.8)); H = at_("n03", 0.86); stab(H, CYBER[0], 0.5, 1.4); sparkle(H, 8, 0.08, 88)
-# the name: letter clicks and a sting
-typing(s("n04") + 0.1, at_("n04", 0.55), 0.26); chime(at_("n04", 0.55), 0.14, 81); put(at_("n04", 0.55), subdrop(0.8), 0.5)
-# the first block: a humming machine, then the newspaper
-drone(s("n05"), e("n05") + 0.3, 33, 0.6); put(s("n05"), buzz(at_("n05", 0.6) - s("n05")), 0.15)
-for i in range(6): put(s("n05") + 0.3 + i * 0.5, kick(0.25), 0.25)
-N = at_("n05", 0.62)
-for i in range(4): put(N + i * 0.06, flip(), 0.4, -0.3 + i * 0.2)
-stomp(N + 0.4, 0.6); stab(N + 0.4, MINOR[0], 0.4, 1.2)
-# worth nothing: a sad little fall
-put(s("n06"), pad(midi(45), e("n06") - s("n06"), 0.4), 0.5)
-for i, m in enumerate((69, 67, 64, 57)): put(at_("n06", 0.55) + i * 0.22, pluck(midi(m), 0.5, 0.4), 0.3)
-# pizza: a ding and a box
-P = s("n07") + 0.3
-put(P, bell(midi(88), 1.0), 0.25); put(P + 0.12, bell(midi(93), 1.0), 0.2); put(at_("n07", 0.6), thump(0.15), 0.6)
-put(at_("n07", 0.6) + 0.15, boing(0.4, 300, 600), 0.3)
+typing(s("n03") + 0.1, at_("n03", 0.84), 0.2); H = at_("n03", 0.86); stab(H, CYBER[0], 0.5, 1.4); sparkle(H, 10, 0.08, 88); put(H - 0.2, whoosh(0.4, True), 0.5)
+# the name, then your face: a hush
+typing(s("n04") + 0.1, at_("n04", 0.48), 0.24); FACE = at_("n04", 0.5); put(FACE, pad(midi(57), e("n04") - FACE + 0.3, 0.3), 0.5); chime(FACE, 0.1, 76)
+# the genesis block: a deep hum, the newspaper flutters in, blocks click into a chain
+drone(s("n05"), e("n05") + 0.3, 33, 0.6); put(s("n05"), subdrop(1.2), 0.7); put(s("n05") + 0.1, zap(0.3), 0.3)
+NW = at_("n05", 0.42)
+for i in range(5): put(NW + i * 0.07, flip(), 0.4, -0.3 + i * 0.15)
+IN = at_("n05", 0.72); put(IN, thump(0.2), 0.8); put(IN, subdrop(0.8), 0.5)
+for i in range(6): put(IN + 0.5 + i * 0.22, kick(0.2), 0.35); put(IN + 0.5 + i * 0.22, clink(0, 0) if False else bell(midi(84 + i), 0.3), 0.05)
+# worth nothing: a sad little fall; the pizza scale tips with a ding
+put(s("n06"), pad(midi(45), e("n06") - s("n06"), 0.4), 0.45)
+for i, m in enumerate((69, 67, 64, 57)): put(at_("n06", 0.25) + i * 0.22, pluck(midi(m), 0.5, 0.4), 0.3)
+P = at_("n06", 0.45); put(P, bell(midi(88), 1.0), 0.2); put(P + 0.12, bell(midi(93), 1.0), 0.16)
+put(P + 0.6, boing(0.5, 220, 140), 0.35); put(P + 1.0, thump(0.2), 0.6)
 # mining: a ticking groove, coins piling up
-groove(s("n08"), e("n08"), CYBER)
-for i in range(int((e("n08") - s("n08")) / 0.25)): clink(s("n08") + i * 0.25, 0.06 + 0.06 * i / 20, 96 + (i * 5) % 12)
-# the last message: whoosh, then silence
-put(s("n09"), pad(midi(45), at_("n09", 0.66) - s("n09"), 0.5), 0.6)
-typing(s("n09") + 0.3, at_("n09", 0.6), 0.2)
-SEND = at_("n09", 0.66); put(SEND - 0.1, whoosh(0.7, True), 0.7); chime(SEND + 0.2, 0.1, 76)
-put(SEND + 0.5, pad(midi(40), e("n09") - SEND, 1.0), 0.4)
-# untouched: just a clock in an empty room
-for i in range(int((e("n10") - s("n10")) / 0.5) + 1): tick(s("n10") + i * 0.5, 0.25, i % 2 == 0)
-put(s("n10"), pad(midi(33), e("n10") - s("n10") + 0.3, 0.8), 0.5)
+groove(s("n07"), e("n07"), CYBER)
+for i in range(int((e("n07") - s("n07")) / 0.2)): clink(s("n07") + i * 0.2, 0.05 + 0.05 * i / 25, 96 + (i * 5) % 12)
+# 2011: the calendar flips, typing, SEND, you vanish, the lamp clicks off
+for i in range(3): put(s("n08") + 0.2 + i * 0.3, flip(), 0.4)
+put(s("n08"), pad(midi(45), at_("n08", 0.7) - s("n08"), 0.5), 0.55)
+typing(at_("n08", 0.24), at_("n08", 0.66), 0.2)
+SEND = at_("n08", 0.7); put(SEND - 0.1, whoosh(0.7, True), 0.7); chime(SEND + 0.2, 0.1, 76)
+put(SEND + 0.5, whoosh(1.0, False), 0.4); sparkle(SEND + 0.5, 8, 0.06, 91); put(SEND + 1.5, tick(0, 0) if False else hp(noise(0.03), 1500) * np.exp(-t_(0.03) * 150), 0.5)
+put(SEND + 0.5, pad(midi(40), e("n08") - SEND, 1.0), 0.4)
+# untouched: a clock in an empty dusty room
+for i in range(int((e("n09") - s("n09")) / 0.5) + 2): tick(s("n09") + i * 0.5, 0.25, i % 2 == 0)
+put(s("n09"), pad(midi(33), e("n09") - s("n09") + 0.4, 0.8), 0.5)
 # tens of billions: a big swell and a coin shower
-choir(s("n11"), WARM[0], e("n11") - s("n11") + 0.3, 0.45); put(s("n11"), subdrop(1.5), 0.7); stab(at_("n11", 0.3), WARM[0], 0.5, 1.6)
-for i in range(30): clink(s("n11") + 0.3 + i * 0.09, 0.08, 91 + (i * 7) % 15)
-# the hunt: a tense march and crowd
-march(s("n12"), e("n12"), MINOR, 0.8, half=True); crowd(s("n12"), e("n12"), 0.35)
-for i in range(3): put(at_("n12", 0.55) + i * 0.35, thump(0.2), 0.7); put(at_("n12", 0.55) + i * 0.35, crack(0.15), 0.3)
-# the proof: a heavy lock
-heartbeat(s("n13") + 0.2, 3, 0.5)
-V = at_("n13", 0.72); put(V, thump(0.2), 1.0); put(V + 0.08, crack(0.2), 0.6); put(V, subdrop(1.4), 0.9); stab(V, MINOR[0], 0.5, 1.2)
-# the street: an easy groove, footsteps of passers-by
-groove(s("n14"), s("n15"), WARM, minor=True); crowd(s("n14"), e("n14"), 0.15)
+choir(s("n10"), WARM[0], e("n10") - s("n10") + 0.4, 0.5); put(s("n10"), subdrop(1.5), 0.8); stab(s("n10") + 0.4, WARM[0], 0.55, 1.6)
+for i in range(30): clink(s("n10") + 0.3 + i * 0.08, 0.08, 91 + (i * 7) % 15)
+# the hunt: a tense march, then a press room: shutters, the NO PROOF stamp
+march(s("n11"), e("n11"), MINOR, 0.8, half=True)
+POD = at_("n11", 0.42); crowd(POD, e("n11"), 0.3)
+for i in range(10): put(POD + 0.2 + i * 0.23 + hash01(i) * 0.1, hp(noise(0.04), 3000) * np.exp(-t_(0.04) * 90), 0.3, -0.5 + hash01(i + 9))
+NO = at_("n11", 0.86); put(NO, thump(0.2), 1.0); put(NO, crack(0.2), 0.7); put(NO, subdrop(1.0), 0.8)
+# the proof: heartbeat, then the bars slam
+heartbeat(s("n12") + 0.2, 3, 0.5)
+V = at_("n12", 0.62) + 0.85; put(V, thump(0.2), 1.0); put(V + 0.06, crack(0.2), 0.6); put(V, subdrop(1.2), 0.9); stab(V, MINOR[0], 0.5, 1.2)
+# the statue: birds-in-the-park brightness, a shimmer when the kid sees themselves
+groove(s("n13"), e("n13") + 0.2, WARM, minor=True)
+LK = at_("n13", 0.5); sparkle(LK, 10, 0.08, 91); choir(LK, WARM[0], e("n13") - LK + 0.3, 0.35)
+# the street: an easy groove, the city
+groove(s("n14"), s("n15"), WARM); crowd(s("n14"), e("n14"), 0.18)
 # the ending: a music box over a warm pad
 for i in range(int((TOTAL - s("n15")) / 0.4)):
     put(s("n15") + i * 0.4, bell(midi([76, 79, 84, 79, 77, 81, 84, 81][i % 8]), 1.0), 0.1 * max(0.0, 1 - i * 0.4 / (TOTAL - s("n15") + 0.5)))
-put(s("n15"), pad(midi(48), TOTAL - s("n15"), 1.0), 0.5); chime(TOTAL - 1.2, 0.08, 84)
+put(s("n15"), pad(midi(48), TOTAL - s("n15"), 1.0), 0.5); chime(TOTAL - 1.4, 0.08, 84)
 
 # ---------------------------------------------------------------- master
 mix = mix[: int(TOTAL * SR)]

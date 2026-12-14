@@ -3,7 +3,7 @@
 "i": 0,
 "text": "What if you were secretly",
 "start": 0.0,
-"end": 1.32,
+"end": 1.16,
 "words": [
 {
 "t": "What",
@@ -29,28 +29,104 @@
 },
 {
 "i": 1,
-"text": "Satoshi Nakamoto?",
-"start": 1.32,
-"end": 2.8,
+"text": "Satoshi Nakamoto,",
+"start": 1.16,
+"end": 2.52,
 "words": [
 {
 "t": "Satoshi",
 "hl": "power"
 },
 {
-"t": "Nakamoto?",
+"t": "Nakamoto,",
 "hl": "power"
 }
 ]
 },
 {
 "i": 2,
-"text": "So it's 2008,",
-"start": 3.15,
-"end": 4.43,
+"text": "and there's billions of dollars",
+"start": 2.52,
+"end": 3.54,
 "words": [
 {
-"t": "So",
+"t": "and",
+"hl": null
+},
+{
+"t": "there's",
+"hl": null
+},
+{
+"t": "billions",
+"hl": "power"
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "dollars",
+"hl": null
+}
+]
+},
+{
+"i": 3,
+"text": "on your laptop",
+"start": 3.54,
+"end": 4.16,
+"words": [
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "laptop",
+"hl": null
+}
+]
+},
+{
+"i": 4,
+"text": "that you can never touch?",
+"start": 4.16,
+"end": 5.77,
+"words": [
+{
+"t": "that",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "can",
+"hl": null
+},
+{
+"t": "never",
+"hl": "alarm"
+},
+{
+"t": "touch?",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 5,
+"text": "Because it's 2008,",
+"start": 5.82,
+"end": 6.94,
+"words": [
+{
+"t": "Because",
 "hl": null
 },
 {
@@ -64,10 +140,10 @@
 ]
 },
 {
-"i": 3,
-"text": "and the banks are literally collapsing,",
-"start": 4.43,
-"end": 6.32,
+"i": 6,
+"text": "and the banks are",
+"start": 6.94,
+"end": 7.8,
 "words": [
 {
 "t": "and",
@@ -84,50 +160,30 @@
 {
 "t": "are",
 "hl": null
+}
+]
 },
+{
+"i": 7,
+"text": "literally collapsing.",
+"start": 7.8,
+"end": 9.22,
+"words": [
 {
 "t": "literally",
 "hl": null
 },
 {
-"t": "collapsing,",
+"t": "collapsing.",
 "hl": "alarm"
 }
 ]
 },
 {
-"i": 4,
-"text": "and everybody's losing their money.",
-"start": 6.32,
-"end": 8.1,
-"words": [
-{
-"t": "and",
-"hl": null
-},
-{
-"t": "everybody's",
-"hl": null
-},
-{
-"t": "losing",
-"hl": null
-},
-{
-"t": "their",
-"hl": null
-},
-{
-"t": "money.",
-"hl": null
-}
-]
-},
-{
-"i": 5,
+"i": 8,
 "text": "So you post this",
-"start": 8.45,
-"end": 9.11,
+"start": 9.27,
+"end": 10.11,
 "words": [
 {
 "t": "So",
@@ -148,10 +204,10 @@
 ]
 },
 {
-"i": 6,
+"i": 9,
 "text": "nine-page paper online,",
-"start": 9.11,
-"end": 10.27,
+"start": 10.11,
+"end": 12.01,
 "words": [
 {
 "t": "nine-page",
@@ -168,29 +224,13 @@
 ]
 },
 {
-"i": 7,
-"text": "about a new kind of money",
-"start": 10.27,
-"end": 11.83,
+"i": 10,
+"text": "about money",
+"start": 12.01,
+"end": 12.49,
 "words": [
 {
 "t": "about",
-"hl": null
-},
-{
-"t": "a",
-"hl": null
-},
-{
-"t": "new",
-"hl": null
-},
-{
-"t": "kind",
-"hl": null
-},
-{
-"t": "of",
 "hl": null
 },
 {
@@ -200,10 +240,10 @@
 ]
 },
 {
-"i": 8,
+"i": 11,
 "text": "that no bank controls.",
-"start": 11.83,
-"end": 13.27,
+"start": 12.49,
+"end": 13.89,
 "words": [
 {
 "t": "that",
@@ -224,10 +264,10 @@
 ]
 },
 {
-"i": 9,
+"i": 12,
 "text": "Bitcoin.",
-"start": 13.27,
-"end": 13.95,
+"start": 13.89,
+"end": 14.57,
 "words": [
 {
 "t": "Bitcoin.",
@@ -236,10 +276,10 @@
 ]
 },
 {
-"i": 10,
-"text": "But you don't use your real name.",
-"start": 14.3,
-"end": 15.5,
+"i": 13,
+"text": "But you never use",
+"start": 14.62,
+"end": 15.8,
 "words": [
 {
 "t": "But",
@@ -250,13 +290,21 @@
 "hl": null
 },
 {
-"t": "don't",
-"hl": null
+"t": "never",
+"hl": "alarm"
 },
 {
 "t": "use",
 "hl": null
+}
+]
 },
+{
+"i": 14,
+"text": "your real name.",
+"start": 15.8,
+"end": 16.76,
+"words": [
 {
 "t": "your",
 "hl": null
@@ -272,50 +320,50 @@
 ]
 },
 {
-"i": 11,
-"text": "You just call yourself",
-"start": 15.5,
-"end": 16.21,
+"i": 15,
+"text": "And nobody ever",
+"start": 16.76,
+"end": 17.54,
 "words": [
 {
-"t": "You",
+"t": "And",
 "hl": null
 },
 {
-"t": "just",
-"hl": null
+"t": "nobody",
+"hl": "alarm"
 },
 {
-"t": "call",
-"hl": null
-},
-{
-"t": "yourself",
+"t": "ever",
 "hl": null
 }
 ]
 },
 {
-"i": 12,
-"text": "Satoshi Nakamoto.",
-"start": 16.21,
-"end": 17.59,
+"i": 16,
+"text": "sees your face.",
+"start": 17.54,
+"end": 18.73,
 "words": [
 {
-"t": "Satoshi",
-"hl": "power"
+"t": "sees",
+"hl": null
 },
 {
-"t": "Nakamoto.",
-"hl": "power"
+"t": "your",
+"hl": null
+},
+{
+"t": "face.",
+"hl": "alarm"
 }
 ]
 },
 {
-"i": 13,
+"i": 17,
 "text": "Then in January 2009,",
-"start": 17.94,
-"end": 19.4,
+"start": 19.08,
+"end": 21.04,
 "words": [
 {
 "t": "Then",
@@ -336,10 +384,10 @@
 ]
 },
 {
-"i": 14,
-"text": "you mine the very first block.",
-"start": 19.4,
-"end": 21.23,
+"i": 18,
+"text": "you mine the very first block,",
+"start": 21.04,
+"end": 22.86,
 "words": [
 {
 "t": "you",
@@ -362,27 +410,19 @@
 "hl": "power"
 },
 {
-"t": "block.",
+"t": "block,",
 "hl": "power"
 }
 ]
 },
 {
-"i": 15,
-"text": "And you hide a newspaper headline",
-"start": 21.23,
-"end": 22.53,
+"i": 19,
+"text": "with a newspaper headline",
+"start": 22.86,
+"end": 24.26,
 "words": [
 {
-"t": "And",
-"hl": null
-},
-{
-"t": "you",
-"hl": null
-},
-{
-"t": "hide",
+"t": "with",
 "hl": null
 },
 {
@@ -400,11 +440,15 @@
 ]
 },
 {
-"i": 16,
-"text": "inside it,",
-"start": 22.53,
-"end": 23.19,
+"i": 20,
+"text": "hidden inside it,",
+"start": 24.26,
+"end": 25.22,
 "words": [
+{
+"t": "hidden",
+"hl": null
+},
 {
 "t": "inside",
 "hl": null
@@ -416,10 +460,10 @@
 ]
 },
 {
-"i": 17,
+"i": 21,
 "text": "about banks getting bailed out.",
-"start": 23.19,
-"end": 24.91,
+"start": 25.22,
+"end": 27.03,
 "words": [
 {
 "t": "about",
@@ -444,10 +488,10 @@
 ]
 },
 {
-"i": 18,
+"i": 22,
 "text": "And back then,",
-"start": 25.26,
-"end": 26.08,
+"start": 27.38,
+"end": 28.34,
 "words": [
 {
 "t": "And",
@@ -464,15 +508,11 @@
 ]
 },
 {
-"i": 19,
-"text": "one bitcoin is worth",
-"start": 26.08,
-"end": 27.34,
+"i": 23,
+"text": "bitcoin is worth",
+"start": 28.34,
+"end": 29.22,
 "words": [
-{
-"t": "one",
-"hl": null
-},
 {
 "t": "bitcoin",
 "hl": null
@@ -488,10 +528,10 @@
 ]
 },
 {
-"i": 20,
+"i": 24,
 "text": "basically nothing.",
-"start": 27.34,
-"end": 28.98,
+"start": 29.22,
+"end": 30.42,
 "words": [
 {
 "t": "basically",
@@ -504,10 +544,10 @@
 ]
 },
 {
-"i": 21,
+"i": 25,
 "text": "Like, one guy literally pays",
-"start": 29.33,
-"end": 30.69,
+"start": 30.42,
+"end": 31.6,
 "words": [
 {
 "t": "Like,",
@@ -532,10 +572,10 @@
 ]
 },
 {
-"i": 22,
+"i": 26,
 "text": "ten thousand bitcoin",
-"start": 30.69,
-"end": 32.03,
+"start": 31.6,
+"end": 33.28,
 "words": [
 {
 "t": "ten",
@@ -552,10 +592,10 @@
 ]
 },
 {
-"i": 23,
+"i": 27,
 "text": "for two pizzas.",
-"start": 32.03,
-"end": 33.06,
+"start": 33.28,
+"end": 34.56,
 "words": [
 {
 "t": "for",
@@ -563,7 +603,7 @@
 },
 {
 "t": "two",
-"hl": "power"
+"hl": null
 },
 {
 "t": "pizzas.",
@@ -572,10 +612,10 @@
 ]
 },
 {
-"i": 24,
+"i": 28,
 "text": "But you keep mining,",
-"start": 33.41,
-"end": 34.53,
+"start": 34.91,
+"end": 35.93,
 "words": [
 {
 "t": "But",
@@ -596,13 +636,13 @@
 ]
 },
 {
-"i": 25,
-"text": "and people think you end up",
-"start": 34.53,
-"end": 35.45,
+"i": 29,
+"text": "until people think",
+"start": 35.93,
+"end": 36.89,
 "words": [
 {
-"t": "and",
+"t": "until",
 "hl": null
 },
 {
@@ -612,35 +652,35 @@
 {
 "t": "think",
 "hl": null
-},
-{
-"t": "you",
-"hl": null
-},
-{
-"t": "end",
-"hl": null
-},
-{
-"t": "up",
-"hl": null
 }
 ]
 },
 {
-"i": 26,
-"text": "with around a million bitcoin,",
-"start": 35.45,
-"end": 36.71,
+"i": 30,
+"text": "you've got around",
+"start": 36.89,
+"end": 37.67,
 "words": [
 {
-"t": "with",
+"t": "you've",
+"hl": null
+},
+{
+"t": "got",
 "hl": null
 },
 {
 "t": "around",
 "hl": null
+}
+]
 },
+{
+"i": 31,
+"text": "a million bitcoin,",
+"start": 37.67,
+"end": 38.41,
+"words": [
 {
 "t": "a",
 "hl": null
@@ -656,10 +696,10 @@
 ]
 },
 {
-"i": 27,
+"i": 32,
 "text": "just sitting on your laptop.",
-"start": 36.71,
-"end": 38.23,
+"start": 38.41,
+"end": 39.92,
 "words": [
 {
 "t": "just",
@@ -684,10 +724,10 @@
 ]
 },
 {
-"i": 28,
+"i": 33,
 "text": "Then in 2011,",
-"start": 38.58,
-"end": 39.38,
+"start": 40.27,
+"end": 41.09,
 "words": [
 {
 "t": "Then",
@@ -704,10 +744,10 @@
 ]
 },
 {
-"i": 29,
+"i": 34,
 "text": "you send one last message,",
-"start": 39.38,
-"end": 40.9,
+"start": 41.09,
+"end": 42.29,
 "words": [
 {
 "t": "you",
@@ -732,10 +772,10 @@
 ]
 },
 {
-"i": 30,
+"i": 35,
 "text": "saying you've moved on",
-"start": 40.9,
-"end": 42.14,
+"start": 42.29,
+"end": 43.33,
 "words": [
 {
 "t": "saying",
@@ -756,10 +796,10 @@
 ]
 },
 {
-"i": 31,
+"i": 36,
 "text": "to other things.",
-"start": 42.14,
-"end": 43.1,
+"start": 43.33,
+"end": 44.15,
 "words": [
 {
 "t": "to",
@@ -776,10 +816,10 @@
 ]
 },
 {
-"i": 32,
+"i": 37,
 "text": "And you just disappear.",
-"start": 43.1,
-"end": 44.24,
+"start": 44.15,
+"end": 45.45,
 "words": [
 {
 "t": "And",
@@ -800,10 +840,10 @@
 ]
 },
 {
-"i": 33,
+"i": 38,
 "text": "And you never touch those coins.",
-"start": 44.59,
-"end": 46.37,
+"start": 45.8,
+"end": 47.22,
 "words": [
 {
 "t": "And",
@@ -832,10 +872,10 @@
 ]
 },
 {
-"i": 34,
+"i": 39,
 "text": "Not even once.",
-"start": 46.37,
-"end": 47.47,
+"start": 47.22,
+"end": 48.06,
 "words": [
 {
 "t": "Not",
@@ -852,25 +892,17 @@
 ]
 },
 {
-"i": 35,
-"text": "Now those coins are worth",
-"start": 47.82,
-"end": 49.0,
+"i": 40,
+"text": "Now they're worth",
+"start": 48.41,
+"end": 49.35,
 "words": [
 {
 "t": "Now",
 "hl": null
 },
 {
-"t": "those",
-"hl": null
-},
-{
-"t": "coins",
-"hl": null
-},
-{
-"t": "are",
+"t": "they're",
 "hl": null
 },
 {
@@ -880,14 +912,14 @@
 ]
 },
 {
-"i": 36,
+"i": 41,
 "text": "tens of billions of dollars.",
-"start": 49.0,
-"end": 51.18,
+"start": 49.35,
+"end": 51.55,
 "words": [
 {
 "t": "tens",
-"hl": null
+"hl": "power"
 },
 {
 "t": "of",
@@ -908,66 +940,10 @@
 ]
 },
 {
-"i": 37,
-"text": "You'd be one of the richest people",
-"start": 51.18,
-"end": 52.3,
-"words": [
-{
-"t": "You'd",
-"hl": null
-},
-{
-"t": "be",
-"hl": null
-},
-{
-"t": "one",
-"hl": null
-},
-{
-"t": "of",
-"hl": null
-},
-{
-"t": "the",
-"hl": null
-},
-{
-"t": "richest",
-"hl": "power"
-},
-{
-"t": "people",
-"hl": null
-}
-]
-},
-{
-"i": 38,
-"text": "on the planet.",
-"start": 52.3,
-"end": 53.22,
-"words": [
-{
-"t": "on",
-"hl": null
-},
-{
-"t": "the",
-"hl": null
-},
-{
-"t": "planet.",
-"hl": null
-}
-]
-},
-{
-"i": 39,
+"i": 42,
 "text": "And people are going crazy",
-"start": 53.57,
-"end": 54.84,
+"start": 51.9,
+"end": 53.04,
 "words": [
 {
 "t": "And",
@@ -992,10 +968,10 @@
 ]
 },
 {
-"i": 40,
-"text": "trying to figure out who you are.",
-"start": 54.84,
-"end": 56.74,
+"i": 43,
+"text": "trying to find you.",
+"start": 53.04,
+"end": 54.52,
 "words": [
 {
 "t": "trying",
@@ -1006,39 +982,23 @@
 "hl": null
 },
 {
-"t": "figure",
+"t": "find",
 "hl": null
 },
 {
-"t": "out",
-"hl": null
-},
-{
-"t": "who",
-"hl": "power"
-},
-{
-"t": "you",
-"hl": null
-},
-{
-"t": "are.",
+"t": "you.",
 "hl": null
 }
 ]
 },
 {
-"i": 41,
-"text": "Some people even claim to be you,",
-"start": 56.74,
-"end": 58.42,
+"i": 44,
+"text": "Some even claim to be you,",
+"start": 54.52,
+"end": 55.96,
 "words": [
 {
 "t": "Some",
-"hl": null
-},
-{
-"t": "people",
 "hl": null
 },
 {
@@ -1047,7 +1007,7 @@
 },
 {
 "t": "claim",
-"hl": null
+"hl": "alarm"
 },
 {
 "t": "to",
@@ -1064,10 +1024,10 @@
 ]
 },
 {
-"i": 42,
+"i": 45,
 "text": "but they can never prove it.",
-"start": 58.42,
-"end": 59.78,
+"start": 55.96,
+"end": 57.34,
 "words": [
 {
 "t": "but",
@@ -1091,15 +1051,15 @@
 },
 {
 "t": "it.",
-"hl": null
+"hl": "alarm"
 }
 ]
 },
 {
-"i": 43,
+"i": 46,
 "text": "Because the only real proof",
-"start": 60.13,
-"end": 61.69,
+"start": 57.69,
+"end": 59.03,
 "words": [
 {
 "t": "Because",
@@ -1124,10 +1084,10 @@
 ]
 },
 {
-"i": 44,
+"i": 47,
 "text": "is moving those early coins.",
-"start": 61.69,
-"end": 63.41,
+"start": 59.03,
+"end": 60.65,
 "words": [
 {
 "t": "is",
@@ -1152,10 +1112,10 @@
 ]
 },
 {
-"i": 45,
+"i": 48,
 "text": "And you never do.",
-"start": 63.41,
-"end": 64.83,
+"start": 60.65,
+"end": 61.65,
 "words": [
 {
 "t": "And",
@@ -1176,10 +1136,134 @@
 ]
 },
 {
-"i": 46,
+"i": 49,
+"text": "They even build",
+"start": 62.0,
+"end": 62.54,
+"words": [
+{
+"t": "They",
+"hl": null
+},
+{
+"t": "even",
+"hl": null
+},
+{
+"t": "build",
+"hl": null
+}
+]
+},
+{
+"i": 50,
+"text": "a statue of you,",
+"start": 62.54,
+"end": 63.54,
+"words": [
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "statue",
+"hl": "power"
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "you,",
+"hl": null
+}
+]
+},
+{
+"i": 51,
+"text": "with a mirror for a face.",
+"start": 63.54,
+"end": 65.39,
+"words": [
+{
+"t": "with",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "mirror",
+"hl": "power"
+},
+{
+"t": "for",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "face.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 52,
+"text": "So everyone who looks at it",
+"start": 65.39,
+"end": 66.53,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "everyone",
+"hl": null
+},
+{
+"t": "who",
+"hl": null
+},
+{
+"t": "looks",
+"hl": null
+},
+{
+"t": "at",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+}
+]
+},
+{
+"i": 53,
+"text": "sees themselves.",
+"start": 66.53,
+"end": 67.51,
+"words": [
+{
+"t": "sees",
+"hl": null
+},
+{
+"t": "themselves.",
+"hl": "power"
+}
+]
+},
+{
+"i": 54,
 "text": "So every day,",
-"start": 65.18,
-"end": 66.42,
+"start": 67.86,
+"end": 68.79,
 "words": [
 {
 "t": "So",
@@ -1196,10 +1280,10 @@
 ]
 },
 {
-"i": 47,
+"i": 55,
 "text": "you just walk around",
-"start": 66.42,
-"end": 67.36,
+"start": 68.79,
+"end": 69.77,
 "words": [
 {
 "t": "you",
@@ -1220,10 +1304,10 @@
 ]
 },
 {
-"i": 48,
+"i": 56,
 "text": "like a normal person,",
-"start": 67.36,
-"end": 68.3,
+"start": 69.77,
+"end": 70.59,
 "words": [
 {
 "t": "like",
@@ -1244,10 +1328,10 @@
 ]
 },
 {
-"i": 49,
+"i": 57,
 "text": "and nobody knows.",
-"start": 68.3,
-"end": 69.81,
+"start": 70.59,
+"end": 72.31,
 "words": [
 {
 "t": "and",
@@ -1264,10 +1348,10 @@
 ]
 },
 {
-"i": 50,
+"i": 58,
 "text": "So, would you keep",
-"start": 70.16,
-"end": 71.02,
+"start": 72.66,
+"end": 73.62,
 "words": [
 {
 "t": "So,",
@@ -1288,10 +1372,10 @@
 ]
 },
 {
-"i": 51,
+"i": 59,
 "text": "the secret forever?",
-"start": 71.02,
-"end": 72.18,
+"start": 73.62,
+"end": 74.7,
 "words": [
 {
 "t": "the",
@@ -1308,10 +1392,10 @@
 ]
 },
 {
-"i": 52,
+"i": 60,
 "text": "Or would you tell the world",
-"start": 72.18,
-"end": 73.15,
+"start": 74.7,
+"end": 75.66,
 "words": [
 {
 "t": "Or",
@@ -1340,10 +1424,10 @@
 ]
 },
 {
-"i": 53,
+"i": 61,
 "text": "it was you?",
-"start": 73.15,
-"end": 73.97,
+"start": 75.66,
+"end": 76.52,
 "words": [
 {
 "t": "it",
