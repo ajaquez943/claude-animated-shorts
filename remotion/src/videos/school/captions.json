@@ -1,1 +1,1666 @@
-[{"text": "What if school only taught you", "start": 0.1, "end": 9.77, "i": 0, "words": [{"t": "What", "hl": null}, {"t": "if", "hl": null}, {"t": "school", "hl": null}, {"t": "only", "hl": null}, {"t": "taught", "hl": null}, {"t": "you", "hl": null}]}, {"text": "Like, no algebra. No poems. Ju", "start": 10.12, "end": 14.78, "i": 1, "words": [{"t": "Like,", "hl": null}, {"t": "no", "hl": null}, {"t": "algebra.", "hl": null}, {"t": "No", "hl": null}, {"t": "poems.", "hl": null}, {"t": "Ju", "hl": null}]}, {"text": "And by graduation, one kid in ", "start": 15.13, "end": 20.8, "i": 2, "words": [{"t": "And", "hl": null}, {"t": "by", "hl": null}, {"t": "graduation,", "hl": null}, {"t": "one", "hl": null}, {"t": "kid", "hl": null}, {"t": "in", "hl": null}]}, {"text": "First period is Money. You get", "start": 21.15, "end": 29.48, "i": 3, "words": [{"t": "First", "hl": null}, {"t": "period", "hl": null}, {"t": "is", "hl": null}, {"t": "Money.", "hl": null}, {"t": "You", "hl": null}, {"t": "get", "hl": null}]}, {"text": "Second period is Cooking. And ", "start": 29.83, "end": 33.83, "i": 4, "words": [{"t": "Second", "hl": null}, {"t": "period", "hl": null}, {"t": "is", "hl": null}, {"t": "Cooking.", "hl": null}, {"t": "And", "hl": null}]}, {"text": "Then Car class. Change a flat ", "start": 34.18, "end": 38.85, "i": 5, "words": [{"t": "Then", "hl": null}, {"t": "Car", "hl": null}, {"t": "class.", "hl": null}, {"t": "Change", "hl": null}, {"t": "a", "hl": null}, {"t": "flat", "hl": null}]}, {"text": "And there's this class where y", "start": 39.2, "end": 46.53, "i": 6, "words": [{"t": "And", "hl": null}, {"t": "there's", "hl": null}, {"t": "this", "hl": null}, {"t": "class", "hl": null}, {"t": "where", "hl": null}, {"t": "y", "hl": null}]}, {"text": "Oh, and every kid gets a house", "start": 46.88, "end": 53.55, "i": 7, "words": [{"t": "Oh,", "hl": null}, {"t": "and", "hl": null}, {"t": "every", "hl": null}, {"t": "kid", "hl": null}, {"t": "gets", "hl": null}, {"t": "a", "hl": null}, {"t": "house", "hl": null}]}, {"text": "But here's the crazy part. The", "start": 53.9, "end": 58.23, "i": 8, "words": [{"t": "But", "hl": null}, {"t": "here's", "hl": null}, {"t": "the", "hl": null}, {"t": "crazy", "hl": null}, {"t": "part.", "hl": null}, {"t": "The", "hl": null}]}, {"text": "Smart choices, it grows. Dumb ", "start": 58.58, "end": 61.25, "i": 9, "words": [{"t": "Smart", "hl": null}, {"t": "choices,", "hl": null}, {"t": "it", "hl": null}, {"t": "grows.", "hl": null}, {"t": "Dumb", "hl": null}]}, {"text": "So by October, like, half the ", "start": 61.6, "end": 65.6, "i": 10, "words": [{"t": "So", "hl": null}, {"t": "by", "hl": null}, {"t": "October,", "hl": null}, {"t": "like,", "hl": null}, {"t": "half", "hl": null}, {"t": "the", "hl": null}]}, {"text": "But this one quiet kid in the ", "start": 65.95, "end": 72.62, "i": 11, "words": [{"t": "But", "hl": null}, {"t": "this", "hl": null}, {"t": "one", "hl": null}, {"t": "quiet", "hl": null}, {"t": "kid", "hl": null}, {"t": "in", "hl": null}, {"t": "the", "hl": null}]}, {"text": "Then the final exam drops. A t", "start": 72.97, "end": 80.3, "i": 12, "words": [{"t": "Then", "hl": null}, {"t": "the", "hl": null}, {"t": "final", "hl": null}, {"t": "exam", "hl": null}, {"t": "drops.", "hl": null}, {"t": "A", "hl": null}, {"t": "t", "hl": null}]}, {"text": "By graduation, you can cook, f", "start": 80.65, "end": 85.65, "i": 13, "words": [{"t": "By", "hl": null}, {"t": "graduation,", "hl": null}, {"t": "you", "hl": null}, {"t": "can", "hl": null}, {"t": "cook,", "hl": null}, {"t": "f", "hl": null}]}, {"text": "And the quiet kid? He's richer", "start": 86.0, "end": 91.67, "i": 14, "words": [{"t": "And", "hl": null}, {"t": "the", "hl": null}, {"t": "quiet", "hl": null}, {"t": "kid?", "hl": null}, {"t": "He's", "hl": null}, {"t": "richer", "hl": null}]}, {"text": "So, would you trade algebra fo", "start": 92.02, "end": 97.35, "i": 15, "words": [{"t": "So,", "hl": null}, {"t": "would", "hl": null}, {"t": "you", "hl": null}, {"t": "trade", "hl": null}, {"t": "algebra", "hl": null}, {"t": "fo", "hl": null}]}]
+[
+{
+"i": 0,
+"text": "What if school only taught you",
+"start": 0.0,
+"end": 1.34,
+"words": [
+{
+"t": "What",
+"hl": null
+},
+{
+"t": "if",
+"hl": null
+},
+{
+"t": "school",
+"hl": null
+},
+{
+"t": "only",
+"hl": null
+},
+{
+"t": "taught",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+}
+]
+},
+{
+"i": 1,
+"text": "what you actually need in life,",
+"start": 1.34,
+"end": 2.68,
+"words": [
+{
+"t": "what",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "actually",
+"hl": "power"
+},
+{
+"t": "need",
+"hl": "power"
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "life,",
+"hl": "power"
+}
+]
+},
+{
+"i": 2,
+"text": "and on day one,",
+"start": 2.68,
+"end": 3.32,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "day",
+"hl": null
+},
+{
+"t": "one,",
+"hl": null
+}
+]
+},
+{
+"i": 3,
+"text": "they just hand you",
+"start": 3.32,
+"end": 3.88,
+"words": [
+{
+"t": "they",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "hand",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+}
+]
+},
+{
+"i": 4,
+"text": "a stack of real bills",
+"start": 3.88,
+"end": 4.76,
+"words": [
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "stack",
+"hl": null
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "real",
+"hl": null
+},
+{
+"t": "bills",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 5,
+"text": "and say, \"pay these\"?",
+"start": 4.76,
+"end": 6.35,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "say,",
+"hl": null
+},
+{
+"t": "\"pay",
+"hl": null
+},
+{
+"t": "these\"?",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 6,
+"text": "Like, no algebra.",
+"start": 6.55,
+"end": 7.77,
+"words": [
+{
+"t": "Like,",
+"hl": null
+},
+{
+"t": "no",
+"hl": null
+},
+{
+"t": "algebra.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 7,
+"text": "No poems.",
+"start": 7.77,
+"end": 8.45,
+"words": [
+{
+"t": "No",
+"hl": null
+},
+{
+"t": "poems.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 8,
+"text": "Just rent, taxes,",
+"start": 8.45,
+"end": 9.47,
+"words": [
+{
+"t": "Just",
+"hl": null
+},
+{
+"t": "rent,",
+"hl": "power"
+},
+{
+"t": "taxes,",
+"hl": "power"
+}
+]
+},
+{
+"i": 9,
+"text": "and how to not get scammed.",
+"start": 9.47,
+"end": 11.18,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "how",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "not",
+"hl": null
+},
+{
+"t": "get",
+"hl": null
+},
+{
+"t": "scammed.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 10,
+"text": "And by graduation,",
+"start": 11.38,
+"end": 12.64,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "by",
+"hl": null
+},
+{
+"t": "graduation,",
+"hl": null
+}
+]
+},
+{
+"i": 11,
+"text": "one kid in your class",
+"start": 12.64,
+"end": 13.48,
+"words": [
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "kid",
+"hl": null
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "class",
+"hl": null
+}
+]
+},
+{
+"i": 12,
+"text": "is literally going to be",
+"start": 13.48,
+"end": 14.76,
+"words": [
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "going",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "be",
+"hl": null
+}
+]
+},
+{
+"i": 13,
+"text": "richer than the principal.",
+"start": 14.76,
+"end": 16.2,
+"words": [
+{
+"t": "richer",
+"hl": "power"
+},
+{
+"t": "than",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "principal.",
+"hl": "power"
+}
+]
+},
+{
+"i": 14,
+"text": "First period is Money.",
+"start": 16.55,
+"end": 17.95,
+"words": [
+{
+"t": "First",
+"hl": null
+},
+{
+"t": "period",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "Money.",
+"hl": "power"
+}
+]
+},
+{
+"i": 15,
+"text": "You get your first paycheck,",
+"start": 17.95,
+"end": 19.08,
+"words": [
+{
+"t": "You",
+"hl": null
+},
+{
+"t": "get",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "first",
+"hl": null
+},
+{
+"t": "paycheck,",
+"hl": "power"
+}
+]
+},
+{
+"i": 16,
+"text": "and taxes just eat",
+"start": 19.08,
+"end": 20.22,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "taxes",
+"hl": "power"
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "eat",
+"hl": null
+}
+]
+},
+{
+"i": 17,
+"text": "a third of it.",
+"start": 20.22,
+"end": 21.36,
+"words": [
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "third",
+"hl": "alarm"
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "it.",
+"hl": null
+}
+]
+},
+{
+"i": 18,
+"text": "And the whole class is like,",
+"start": 21.36,
+"end": 22.66,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "whole",
+"hl": null
+},
+{
+"t": "class",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "like,",
+"hl": null
+}
+]
+},
+{
+"i": 19,
+"text": "wait, what?",
+"start": 22.66,
+"end": 23.9,
+"words": [
+{
+"t": "wait,",
+"hl": null
+},
+{
+"t": "what?",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 20,
+"text": "Second period is Cooking.",
+"start": 24.25,
+"end": 25.73,
+"words": [
+{
+"t": "Second",
+"hl": null
+},
+{
+"t": "period",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "Cooking.",
+"hl": "power"
+}
+]
+},
+{
+"i": 21,
+"text": "And if you burn it,",
+"start": 25.73,
+"end": 27.09,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "if",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "burn",
+"hl": "alarm"
+},
+{
+"t": "it,",
+"hl": null
+}
+]
+},
+{
+"i": 22,
+"text": "that's your lunch.",
+"start": 27.09,
+"end": 28.07,
+"words": [
+{
+"t": "that's",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "lunch.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 23,
+"text": "Then Car class.",
+"start": 28.42,
+"end": 29.68,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "Car",
+"hl": "power"
+},
+{
+"t": "class.",
+"hl": null
+}
+]
+},
+{
+"i": 24,
+"text": "Change a flat tire,",
+"start": 29.68,
+"end": 30.48,
+"words": [
+{
+"t": "Change",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "flat",
+"hl": null
+},
+{
+"t": "tire,",
+"hl": null
+}
+]
+},
+{
+"i": 25,
+"text": "in the rain,",
+"start": 30.48,
+"end": 31.28,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "rain,",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 26,
+"text": "in under ten minutes.",
+"start": 31.28,
+"end": 32.86,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "under",
+"hl": null
+},
+{
+"t": "ten",
+"hl": "power"
+},
+{
+"t": "minutes.",
+"hl": "power"
+}
+]
+},
+{
+"i": 27,
+"text": "And there's this class",
+"start": 33.21,
+"end": 34.23,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "there's",
+"hl": null
+},
+{
+"t": "this",
+"hl": null
+},
+{
+"t": "class",
+"hl": null
+}
+]
+},
+{
+"i": 28,
+"text": "where you randomly have to",
+"start": 34.23,
+"end": 35.51,
+"words": [
+{
+"t": "where",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "randomly",
+"hl": null
+},
+{
+"t": "have",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+}
+]
+},
+{
+"i": 29,
+"text": "call customer service",
+"start": 35.51,
+"end": 36.39,
+"words": [
+{
+"t": "call",
+"hl": null
+},
+{
+"t": "customer",
+"hl": null
+},
+{
+"t": "service",
+"hl": null
+}
+]
+},
+{
+"i": 30,
+"text": "and get a refund.",
+"start": 36.39,
+"end": 37.99,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "get",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "refund.",
+"hl": "power"
+}
+]
+},
+{
+"i": 31,
+"text": "The hold music",
+"start": 37.99,
+"end": 38.69,
+"words": [
+{
+"t": "The",
+"hl": null
+},
+{
+"t": "hold",
+"hl": null
+},
+{
+"t": "music",
+"hl": null
+}
+]
+},
+{
+"i": 32,
+"text": "lasts forty minutes.",
+"start": 38.69,
+"end": 40.15,
+"words": [
+{
+"t": "lasts",
+"hl": null
+},
+{
+"t": "forty",
+"hl": "alarm"
+},
+{
+"t": "minutes.",
+"hl": "power"
+}
+]
+},
+{
+"i": 33,
+"text": "Oh, and every kid",
+"start": 40.5,
+"end": 41.72,
+"words": [
+{
+"t": "Oh,",
+"hl": null
+},
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "every",
+"hl": null
+},
+{
+"t": "kid",
+"hl": null
+}
+]
+},
+{
+"i": 34,
+"text": "gets a houseplant on day one.",
+"start": 41.72,
+"end": 43.56,
+"words": [
+{
+"t": "gets",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "houseplant",
+"hl": "power"
+},
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "day",
+"hl": null
+},
+{
+"t": "one.",
+"hl": null
+}
+]
+},
+{
+"i": 35,
+"text": "Keep it alive all year,",
+"start": 43.56,
+"end": 45.02,
+"words": [
+{
+"t": "Keep",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "alive",
+"hl": "power"
+},
+{
+"t": "all",
+"hl": null
+},
+{
+"t": "year,",
+"hl": null
+}
+]
+},
+{
+"i": 36,
+"text": "or you repeat the grade.",
+"start": 45.02,
+"end": 46.32,
+"words": [
+{
+"t": "or",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "repeat",
+"hl": "alarm"
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "grade.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 37,
+"text": "But here's the crazy part.",
+"start": 46.67,
+"end": 47.95,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "here's",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "crazy",
+"hl": "alarm"
+},
+{
+"t": "part.",
+"hl": null
+}
+]
+},
+{
+"i": 38,
+"text": "There are no grades.",
+"start": 47.95,
+"end": 49.11,
+"words": [
+{
+"t": "There",
+"hl": null
+},
+{
+"t": "are",
+"hl": null
+},
+{
+"t": "no",
+"hl": null
+},
+{
+"t": "grades.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 39,
+"text": "Just a bank account.",
+"start": 49.11,
+"end": 50.13,
+"words": [
+{
+"t": "Just",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "bank",
+"hl": "power"
+},
+{
+"t": "account.",
+"hl": "power"
+}
+]
+},
+{
+"i": 40,
+"text": "Smart choices, it grows.",
+"start": 50.48,
+"end": 52.28,
+"words": [
+{
+"t": "Smart",
+"hl": null
+},
+{
+"t": "choices,",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "grows.",
+"hl": "power"
+}
+]
+},
+{
+"i": 41,
+"text": "Dumb ones, it shrinks.",
+"start": 52.28,
+"end": 53.77,
+"words": [
+{
+"t": "Dumb",
+"hl": null
+},
+{
+"t": "ones,",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "shrinks.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 42,
+"text": "So by October,",
+"start": 54.12,
+"end": 55.3,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "by",
+"hl": null
+},
+{
+"t": "October,",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 43,
+"text": "like, half the class",
+"start": 55.3,
+"end": 56.44,
+"words": [
+{
+"t": "like,",
+"hl": null
+},
+{
+"t": "half",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "class",
+"hl": null
+}
+]
+},
+{
+"i": 44,
+"text": "has blown everything",
+"start": 56.44,
+"end": 57.63,
+"words": [
+{
+"t": "has",
+"hl": null
+},
+{
+"t": "blown",
+"hl": null
+},
+{
+"t": "everything",
+"hl": null
+}
+]
+},
+{
+"i": 45,
+"text": "on sneakers.",
+"start": 57.63,
+"end": 58.42,
+"words": [
+{
+"t": "on",
+"hl": null
+},
+{
+"t": "sneakers.",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 46,
+"text": "But this one quiet kid",
+"start": 58.77,
+"end": 60.01,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "this",
+"hl": null
+},
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "quiet",
+"hl": "power"
+},
+{
+"t": "kid",
+"hl": null
+}
+]
+},
+{
+"i": 47,
+"text": "in the back",
+"start": 60.01,
+"end": 60.41,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "back",
+"hl": null
+}
+]
+},
+{
+"i": 48,
+"text": "doesn't spend a single dollar.",
+"start": 60.41,
+"end": 61.81,
+"words": [
+{
+"t": "doesn't",
+"hl": null
+},
+{
+"t": "spend",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "single",
+"hl": "power"
+},
+{
+"t": "dollar.",
+"hl": null
+}
+]
+},
+{
+"i": 49,
+"text": "He just invests it,",
+"start": 61.81,
+"end": 62.73,
+"words": [
+{
+"t": "He",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "invests",
+"hl": "power"
+},
+{
+"t": "it,",
+"hl": null
+}
+]
+},
+{
+"i": 50,
+"text": "every single week.",
+"start": 62.73,
+"end": 64.27,
+"words": [
+{
+"t": "every",
+"hl": null
+},
+{
+"t": "single",
+"hl": "power"
+},
+{
+"t": "week.",
+"hl": "power"
+}
+]
+},
+{
+"i": 51,
+"text": "Then the final exam drops.",
+"start": 64.62,
+"end": 66.24,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "final",
+"hl": "alarm"
+},
+{
+"t": "exam",
+"hl": "alarm"
+},
+{
+"t": "drops.",
+"hl": null
+}
+]
+},
+{
+"i": 52,
+"text": "A text that says",
+"start": 66.24,
+"end": 67.26,
+"words": [
+{
+"t": "A",
+"hl": null
+},
+{
+"t": "text",
+"hl": null
+},
+{
+"t": "that",
+"hl": null
+},
+{
+"t": "says",
+"hl": null
+}
+]
+},
+{
+"i": 53,
+"text": "\"you just won a free iPhone.\"",
+"start": 67.26,
+"end": 68.9,
+"words": [
+{
+"t": "\"you",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "won",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "free",
+"hl": "alarm"
+},
+{
+"t": "iPhone.\"",
+"hl": "alarm"
+}
+]
+},
+{
+"i": 54,
+"text": "And literally half the school",
+"start": 68.9,
+"end": 70.06,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+},
+{
+"t": "half",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "school",
+"hl": null
+}
+]
+},
+{
+"i": 55,
+"text": "clicks it.",
+"start": 70.06,
+"end": 70.79,
+"words": [
+{
+"t": "clicks",
+"hl": "alarm"
+},
+{
+"t": "it.",
+"hl": null
+}
+]
+},
+{
+"i": 56,
+"text": "By graduation,",
+"start": 71.14,
+"end": 72.16,
+"words": [
+{
+"t": "By",
+"hl": null
+},
+{
+"t": "graduation,",
+"hl": null
+}
+]
+},
+{
+"i": 57,
+"text": "you can cook,",
+"start": 72.16,
+"end": 73.02,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "can",
+"hl": null
+},
+{
+"t": "cook,",
+"hl": "power"
+}
+]
+},
+{
+"i": 58,
+"text": "fix your car,",
+"start": 73.02,
+"end": 73.92,
+"words": [
+{
+"t": "fix",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "car,",
+"hl": "power"
+}
+]
+},
+{
+"i": 59,
+"text": "and do your taxes",
+"start": 73.92,
+"end": 74.7,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "do",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "taxes",
+"hl": "power"
+}
+]
+},
+{
+"i": 60,
+"text": "in ten minutes.",
+"start": 74.7,
+"end": 75.92,
+"words": [
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "ten",
+"hl": "power"
+},
+{
+"t": "minutes.",
+"hl": "power"
+}
+]
+},
+{
+"i": 61,
+"text": "And the quiet kid?",
+"start": 76.27,
+"end": 77.67,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "quiet",
+"hl": "power"
+},
+{
+"t": "kid?",
+"hl": "power"
+}
+]
+},
+{
+"i": 62,
+"text": "He's richer than the principal.",
+"start": 77.67,
+"end": 79.03,
+"words": [
+{
+"t": "He's",
+"hl": null
+},
+{
+"t": "richer",
+"hl": "power"
+},
+{
+"t": "than",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "principal.",
+"hl": "power"
+}
+]
+},
+{
+"i": 63,
+"text": "And his plant",
+"start": 79.03,
+"end": 80.21,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "his",
+"hl": null
+},
+{
+"t": "plant",
+"hl": null
+}
+]
+},
+{
+"i": 64,
+"text": "is basically a tree now.",
+"start": 80.21,
+"end": 81.89,
+"words": [
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "basically",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "tree",
+"hl": "power"
+},
+{
+"t": "now.",
+"hl": "power"
+}
+]
+},
+{
+"i": 65,
+"text": "So, would you trade",
+"start": 82.24,
+"end": 83.62,
+"words": [
+{
+"t": "So,",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "trade",
+"hl": null
+}
+]
+},
+{
+"i": 66,
+"text": "algebra for this?",
+"start": 83.62,
+"end": 84.7,
+"words": [
+{
+"t": "algebra",
+"hl": "power"
+},
+{
+"t": "for",
+"hl": null
+},
+{
+"t": "this?",
+"hl": "power"
+}
+]
+},
+{
+"i": 67,
+"text": "Or would you miss",
+"start": 84.7,
+"end": 85.56,
+"words": [
+{
+"t": "Or",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "miss",
+"hl": null
+}
+]
+},
+{
+"i": 68,
+"text": "learning stuff",
+"start": 85.56,
+"end": 86.34,
+"words": [
+{
+"t": "learning",
+"hl": null
+},
+{
+"t": "stuff",
+"hl": null
+}
+]
+},
+{
+"i": 69,
+"text": "you'll never use?",
+"start": 86.34,
+"end": 87.62,
+"words": [
+{
+"t": "you'll",
+"hl": null
+},
+{
+"t": "never",
+"hl": "alarm"
+},
+{
+"t": "use?",
+"hl": "alarm"
+}
+]
+}
+]

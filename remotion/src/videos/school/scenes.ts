@@ -186,17 +186,17 @@ export const boardSet = (T0: number, CROSS: number, T1: number): Set2 => {
       const x1 = ramp(T, CROSS - 0.2, CROSS + 0.2), w = ramp(T, CROSS + 0.3, T1 - 0.4);
       r.board.draw(`${fq(T)}`, (g) => {
         chalk(g); g.fillStyle = "#e8f4ec"; g.strokeStyle = "#e8f4ec";
-        g.font = `800 70px ${FNT}`; g.globalAlpha = 0.9; g.fillText("ALGEBRA", 560, 90); g.fillText("POEMS", 1140, 90);
+        g.font = `800 70px ${FNT}`; g.globalAlpha = 0.9; g.fillText("ALGEBRA", 560, 140); g.fillText("POEMS", 1140, 140);
         g.globalAlpha = 1; g.strokeStyle = RED; g.lineWidth = 20;
-        for (const x of [560, 1140]) { g.beginPath(); g.moveTo(x - 200, 100); g.lineTo(x - 200 + 400 * x1, 80); g.stroke(); }
+        for (const x of [560, 1140]) { g.beginPath(); g.moveTo(x - 200, 150); g.lineTo(x - 200 + 400 * x1, 130); g.stroke(); }
         const items: [string, string][] = [["RENT", GOLD], ["TAXES", GOLD], ["DON'T GET SCAMMED", "#7affb0"]];
         g.font = `900 92px ${FNT}`;
-        items.forEach(([s, col], i) => { const k = ramp(w, i / 3, (i + 1) / 3); if (k <= 0) return; g.fillStyle = col; g.globalAlpha = k; g.save(); g.translate(850, 250 + i * 150); g.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); g.fillText(s, 0, 0); g.restore(); });
+        items.forEach(([s, col], i) => { const k = ramp(w, i / 3, (i + 1) / 3); if (k <= 0) return; g.fillStyle = col; g.globalAlpha = k; g.save(); g.translate(850, 280 + i * 130); g.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k); g.fillText(s, 0, 0); g.restore(); });
         g.globalAlpha = 1;
       });
       r.seats.forEach((st) => seatPose(st, T, { look: 0, nod: -0.05, face: T > CROSS ? "grin" : "flat" }));
       r.teacher.root.position.set(1.85, 0, -2.0); r.teacher.root.rotation.y = -0.4; r.teacher.pose({ T, point: 1, talk: 1, face: "grin" });
-      return camLerp(cam([0.3, 1.45, 2.6], [0, 1.7, -2.6], 46, 5.0), cam([0.15, 1.55, 1.6], [0, 1.75, -2.6], 46, 4.2), ease(ramp(T, T0, T1)));
+      return camLerp(cam([0.3, 1.5, 2.9], [0, 1.3, -2.6], 46, 5.4), cam([0.15, 1.55, 2.1], [0, 1.3, -2.6], 46, 4.7), ease(ramp(T, T0, T1)));
     },
   };
 };
@@ -245,7 +245,7 @@ export const payCheckSet = (T0: number, EAT: number, SHOCK: number, T1: number):
       r.seats.forEach((st) => seatPose(st, T, { face: T > SHOCK ? "shock" : "smile", lean: T > SHOCK ? -0.12 : 0, armsUp: st !== yd && T > SHOCK ? 0.35 * ramp(T, SHOCK, SHOCK + 0.3) : 0, look: T > SHOCK ? (st.x - yd.x) * 0.15 : 0 }));
       r.teacher.pose({ T, talk: 1, face: "grin" });
       const c = T < SHOCK
-        ? camLerp(cam([yd.x + 0.05, 1.25, yd.z - 0.15], [yd.x, 0.75, yd.z - 0.4], 40, 0.55, 3), cam([yd.x + 0.02, 1.18, yd.z - 0.25], [yd.x, 0.75, yd.z - 0.4], 38, 0.45, 3), ease(ramp(T, T0, SHOCK)))
+        ? camLerp(cam([yd.x + 0.05, 2.25, yd.z + 0.1], [yd.x, 0.75, yd.z - 0.4], 44, 1.5, 3), cam([yd.x + 0.02, 2.1, yd.z], [yd.x, 0.75, yd.z - 0.4], 44, 1.4, 3), ease(ramp(T, T0, SHOCK)))
         : camLerp(cam([0.0, 1.5, -2.1], [0.4, 1.0, 1.5], 46, 3.0), cam([0.0, 1.45, -1.8], [0.4, 1.0, 1.5], 46, 2.8), ease(ramp(T, SHOCK, T1)));
       return shake(c, T, SHOCK, 0.03, 0.3);
     },
@@ -383,13 +383,13 @@ export const accountSet = (T0: number, POP: number, SPLIT: number, T1: number): 
         st.plant.set(1, T);
         const dir = i % 2 ? 1 : -1, s = ramp(T, SPLIT, T1);
         const n = 100 * (1 + (dir > 0 ? 1.5 : -0.8) * s * (0.5 + hash(i, 3)));
-        st.tag.mesh.visible = p > 0; st.tag.mesh.scale.setScalar(p * (0.9 + 0.1 * Math.sin(T * 4 + i)));
+        st.tag.mesh.visible = p > 0; st.tag.mesh.scale.setScalar(1.1 * p * (0.9 + 0.1 * Math.sin(T * 4 + i)));
         st.tag.draw(n, T < SPLIT ? INK : dir > 0 ? GREEN : RED, T < SPLIT ? 0 : dir);
         seatPose(st, T, { armsUp: T > SPLIT && dir > 0 ? 0.6 * ramp(T, SPLIT, SPLIT + 0.4) : 0, face: T > SPLIT ? (dir > 0 ? "grin" : "shock") : "smile", look: 0.2 * Math.sin(T + i) });
       });
       const c = T < POP
         ? cam([r.you.x + 0.1, 1.5, r.you.z - 1.5], [r.you.x, 1.4, r.you.z - 0.7], 42, 0.8, 3)
-        : camLerp(cam([0, 2.6, -2.2], [0, 1.2, 1.4], 50, 3.6), cam([0, 2.2, -1.6], [0, 1.3, 1.5], 50, 3.2), ease(ramp(T, POP, T1)));
+        : camLerp(cam([0, 2.7, -2.4], [0, 1.3, 1.4], 58, 3.8), cam([0, 2.6, -2.2], [0, 1.35, 1.5], 58, 3.6), ease(ramp(T, POP, T1)));
       r.seats.forEach((st) => bb(st.tag.mesh, c));
       return shake(c, T, POP, 0.04, 0.3);
     },
@@ -484,7 +484,7 @@ const stage = () => {
   const d = new THREE.DirectionalLight("#fff0d0", 2.6); d.position.set(3, 6, 5); root.add(d); root.add(new THREE.HemisphereLight("#dcecff", "#8ac870", 1.1));
   return root;
 };
-const gradLook = (L: Look): Look => ({ ...L, top: "#1a1a2a", jacket: "#1a1a2a", hood: false });
+const gradLook = (L: Look): Look => ({ ...L, top: "#2a4ad8", jacket: "#2a4ad8", hood: false });
 const capHat = (r: Rig) => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 16), toon("#1a1a2a")); g.add(b); const t = rbox(0.3, 0.02, 0.3, toon("#1a1a2a"), 0.004); t.position.y = 0.04; g.add(t); const tas = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.1, 0.01), toon(GOLD)); tas.position.set(0.13, -0.01, 0.1); g.add(tas); g.position.y = 0.2; r.head.add(g); return g; };
 
 export const gradSet = (T0: number, TOSS: number, T1: number): Set2 => {
@@ -492,7 +492,7 @@ export const gradSet = (T0: number, TOSS: number, T1: number): Set2 => {
   const kids = Array.from({ length: 12 }, (_, i) => { const L = gradLook(i === 5 ? YOU : KIDS[i % KIDS.length]); const r = makePerson(L); r.root.position.set(-2.75 + (i % 6) * 1.1, 0, 0.4 + Math.floor(i / 6) * 1.2); r.root.rotation.y = (hash(i, 1) - 0.5) * 0.3; root.add(r.root); return { r, hat: capHat(r), i }; });
   const props = new THREE.Group(); root.add(props);
   const icons: [string, string][] = [["COOK", "#ffb020"], ["FIX", "#3a8aff"], ["TAXES", GREEN]];
-  const tiles = icons.map(([e, col], j) => { const c = new Card(0.9, { dw: 400, dh: 400, ax: 200, ay: 200, res: 1 }); c.draw("t", (g) => { g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, 380, 380, 60); g.fill(); g.stroke(); g.fillStyle = "#ffffff"; g.font = `900 ${e.length > 4 ? 100 : 120}px ${FNT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(e, 200, 210); g.strokeStyle = "#ffffff"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(140, 300); g.lineTo(185, 345); g.lineTo(265, 260); g.stroke(); }); props.add(c.mesh); return { c, j }; });
+  const tiles = icons.map(([e, col], j) => { const c = new Card(0.8, { dw: 400, dh: 400, ax: 200, ay: 200, res: 1 }); c.draw("t", (g) => { g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = 14; g.beginPath(); g.roundRect(10, 10, 380, 380, 60); g.fill(); g.stroke(); g.fillStyle = "#ffffff"; g.font = `900 ${e.length > 4 ? 100 : 120}px ${FNT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(e, 200, 210); g.strokeStyle = "#ffffff"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(140, 300); g.lineTo(185, 345); g.lineTo(265, 260); g.stroke(); }); props.add(c.mesh); return { c, j }; });
   return {
     root, light: "day", bg: "#3a8aff",
     update: (t, T) => {
@@ -501,8 +501,8 @@ export const gradSet = (T0: number, TOSS: number, T1: number): Set2 => {
         r.pose({ T, armsUp: toss > -0.3 ? 1 : 0, face: "grin", look: Math.sin(T + i) * 0.2 });
         if (toss > 0) { const k = toss; hat.position.set(Math.sin(i) * 0.4 * k, 0.2 + 3 * k - 2.2 * k * k * 0.5, Math.cos(i) * 0.3 * k); hat.rotation.set(k * 5 + i, k * 3, 0); } else { hat.position.set(0, 0.2, 0); hat.rotation.set(0, 0, 0); }
       });
-      tiles.forEach(({ c, j }) => { const k = ramp(T, T0 + 0.25 + j * 0.45, T0 + 0.55 + j * 0.45); c.mesh.position.set(-1.6 + j * 1.6, 2.2 + 0.05 * Math.sin(T * 3 + j), -1.4); c.mesh.scale.setScalar(k * (1 + 0.15 * spike(T, T0 + 0.55 + j * 0.45, 0.3))); c.mesh.visible = k > 0 && T < TOSS + 0.2; });
-      const c = camLerp(cam([0.3, 1.5, 6.2], [0, 1.9, 0.8], 46, 5.4), cam([0.2, 1.1, 5.0], [0, 2.4, 0.6], 50, 4.6), ease(ramp(T, T0, T1)));
+      tiles.forEach(({ c, j }) => { const k = ramp(T, T0 + 0.25 + j * 0.45, T0 + 0.55 + j * 0.45); c.mesh.position.set(-1.15 + j * 1.15, 2.3 + 0.05 * Math.sin(T * 3 + j), -1.4); c.mesh.scale.setScalar(k * (1 + 0.15 * spike(T, T0 + 0.55 + j * 0.45, 0.3))); c.mesh.visible = k > 0 && T < TOSS + 0.2; });
+      const c = camLerp(cam([0.3, 1.5, 6.2], [0, 1.9, 0.8], 46, 5.4), cam([0.2, 1.35, 5.0], [0, 1.8, 0.6], 50, 4.6), ease(ramp(T, T0, T1)));
       tiles.forEach(({ c: cc }) => bb(cc.mesh, c)); return c;
     },
   };
@@ -511,11 +511,11 @@ export const gradSet = (T0: number, TOSS: number, T1: number): Set2 => {
 // ================================================================ n15 the quiet kid on stage: richer than the principal, his plant's a tree
 export const richSet = (T0: number, TREE: number, T1: number): Set2 => {
   const root = stage();
-  const q = makePerson(gradLook(QUIET)); q.root.position.set(-0.5, 0.6, -2.3); root.add(q.root);
-  const pr = makePerson(PRINCIPAL); pr.root.position.set(0.9, 0.6, -2.5); pr.root.rotation.y = -0.5; root.add(pr.root);
-  const qt = tagCard(), pt = tagCard(); qt.mesh.position.set(-0.5, 3.0, -2.3); pt.mesh.position.set(0.9, 2.9, -2.5); root.add(qt.mesh, pt.mesh);
-  qt.mesh.scale.setScalar(2.2); pt.mesh.scale.setScalar(1.6);
-  const tree = growPlant(); tree.group.position.set(-1.9, 0.6, -2.4); tree.group.scale.setScalar(2.2); root.add(tree.group);
+  const q = makePerson(gradLook(QUIET)); q.root.position.set(-0.35, 0.6, -2.3); root.add(q.root);
+  const pr = makePerson(PRINCIPAL); pr.root.position.set(0.6, 0.6, -2.5); pr.root.rotation.y = -0.5; root.add(pr.root);
+  const qt = tagCard(), pt = tagCard(); qt.mesh.position.set(-0.35, 2.75, -2.3); pt.mesh.position.set(0.65, 2.6, -2.5); root.add(qt.mesh, pt.mesh);
+  qt.mesh.scale.setScalar(1.7); pt.mesh.scale.setScalar(1.2);
+  const tree = growPlant(); tree.group.position.set(-1.25, 0.6, -2.5); tree.group.scale.setScalar(1.9); root.add(tree.group);
   const confetti: THREE.Mesh[] = []; for (let i = 0; i < 120; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.1), new THREE.MeshBasicMaterial({ color: ["#ff3a4a", GOLD, "#3a8aff", GREEN, "#ff8ab0"][i % 5], side: THREE.DoubleSide })); root.add(m); confetti.push(m); }
   return {
     root, light: "day", bg: "#3a8aff",
@@ -527,8 +527,8 @@ export const richSet = (T0: number, TREE: number, T1: number): Set2 => {
       pr.pose({ T, face: T > T0 + 0.8 ? "shock" : "flat", look: -0.7, lean: -0.1 });
       confetti.forEach((m, i) => { const y = 5 - ((T * 1.2 + hash(i, 1) * 5) % 5); m.position.set((hash(i, 2) - 0.5) * 6, y, -2 + (hash(i, 3) - 0.5) * 4); m.rotation.set(T * 3 + i, T * 2 + i * 2, 0); });
       const c = T < TREE
-        ? camLerp(cam([0.6, 1.8, 3.6], [0.1, 2.2, -2.4], 46, 5.8), cam([0.4, 1.7, 2.8], [0.1, 2.3, -2.4], 46, 5.0), ease(ramp(T, T0, TREE)))
-        : camLerp(cam([0.6, 1.6, 4.2], [-0.8, 2.4, -2.4], 50, 6.0), cam([0.5, 1.5, 3.8], [-0.8, 2.5, -2.4], 52, 5.6), ease(ramp(T, TREE, T1)));
+        ? camLerp(cam([0.3, 1.9, 1.5], [0.1, 1.95, -2.4], 46, 3.9), cam([0.2, 1.9, 1.0], [0.1, 2.0, -2.4], 46, 3.4), ease(ramp(T, T0, TREE)))
+        : camLerp(cam([-0.3, 1.9, 1.6], [-0.75, 2.15, -2.4], 48, 4.0), cam([-0.4, 1.85, 1.2], [-0.75, 2.2, -2.4], 48, 3.6), ease(ramp(T, TREE, T1)));
       bb(qt.mesh, c); bb(pt.mesh, c); return c;
     },
   };
