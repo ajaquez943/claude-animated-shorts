@@ -17,8 +17,9 @@ out += 0.05 * hp(lp(rng.standard_normal(t.size), 9000), 900)
 br = 0.5 + 0.5 * np.sin(2 * np.pi * 0.7 * t - 1.5)
 growl = lp(rng.standard_normal(t.size), 180) * (1 + 0.6 * np.sin(2 * np.pi * 23 * t))
 out += 0.9 * growl * br * env(0.0, 1.65, 0.3, 0.15)
-# stomp at 2.0 (street shot): sub thump + debris
-for at, g in ((2.0, 1.0), (1.6, 0.45)):
+# stomps in the street shot (Blender walk plants at 1.733 s and 2.733 s): sub thump + debris
+STOMPS = ((1.733, 0.75), (2.733, 1.0))
+for at, g in STOMPS:
     k = t - at; m = k >= 0
     thump = np.where(m, np.sin(2 * np.pi * (38 + 25 * np.exp(-k * 9)) * k) * np.exp(-k * 4.5), 0)
     debris = np.where(m, bp(rng.standard_normal(t.size), 300, 3000) * np.exp(-np.maximum(k, 0) * 6), 0)
