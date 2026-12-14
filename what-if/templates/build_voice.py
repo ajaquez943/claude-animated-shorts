@@ -34,8 +34,8 @@ for k, who, text in L:
     if who in FX:
         subprocess.run(["ffmpeg","-loglevel","error","-y","-i",src,"-af",FX[who],f"lines/{k}_fx.wav"],check=True); src = f"lines/{k}_fx.wav"
     w, sr = sf.read(src); w = w if w.ndim == 1 else w[:, 0]
-    # HOOK.md rule 6: keep the intro tight, so no pause over 0.15 s before 0:15
-    if caps: t += 0.15 if t < 15 else (0.45 if k in SHOT else (0.25 if who != "N" else 0.3))
+    # HOOK.md rule 6: keep the intro tight, so ~0.3 s pauses before 0:15 (0.15 s sounded choppy)
+    if caps: t += 0.3 if t < 15 else (0.45 if k in SHOT else (0.25 if who != "N" else 0.3))
     dur = len(w) / SR; segs.append((t, w)); anchors[k] = [round(t,3), round(t+dur,3)]
     toks = text.split()
     if who != "N":

@@ -55,8 +55,8 @@ report(gaps.max() <= 3.2, "A new shot every <= 3 s before 0:15",
 if anchors:
     ks = sorted(anchors)
     g = [(b, anchors[b][0] - anchors[a][1]) for a, b in zip(ks, ks[1:]) if anchors[b][0] < 15]
-    bad = [f"{k} {x:.2f}s" for k, x in g if x > 0.2]
-    report(not bad, "Voice gaps <= 0.2 s before 0:15", "ok" if not bad else ", ".join(bad))
+    bad = [f"{k} {x:.2f}s" for k, x in g if x > 0.35]
+    report(not bad, "Voice gaps <= 0.35 s before 0:15", "ok" if not bad else ", ".join(bad))
 
 # 9. captions from frame 0
 report(caps[0]["start"] <= 0.1, "Captions on screen from frame 0", f"first caption at {caps[0]['start']} s")

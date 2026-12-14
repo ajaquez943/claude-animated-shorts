@@ -3,7 +3,7 @@
 "i": 0,
 "text": "What if you were secretly",
 "start": 0.0,
-"end": 1.16,
+"end": 1.2,
 "words": [
 {
 "t": "What",
@@ -30,8 +30,8 @@
 {
 "i": 1,
 "text": "Satoshi Nakamoto,",
-"start": 1.16,
-"end": 2.52,
+"start": 1.2,
+"end": 2.76,
 "words": [
 {
 "t": "Satoshi",
@@ -46,8 +46,8 @@
 {
 "i": 2,
 "text": "and there's billions of dollars",
-"start": 2.52,
-"end": 3.54,
+"start": 2.76,
+"end": 3.96,
 "words": [
 {
 "t": "and",
@@ -74,8 +74,8 @@
 {
 "i": 3,
 "text": "on your laptop",
-"start": 3.54,
-"end": 4.16,
+"start": 3.96,
+"end": 4.6,
 "words": [
 {
 "t": "on",
@@ -94,8 +94,8 @@
 {
 "i": 4,
 "text": "that you can never touch?",
-"start": 4.16,
-"end": 5.77,
+"start": 4.6,
+"end": 6.01,
 "words": [
 {
 "t": "that",
@@ -122,8 +122,8 @@
 {
 "i": 5,
 "text": "Because it's 2008,",
-"start": 5.82,
-"end": 6.94,
+"start": 6.21,
+"end": 7.27,
 "words": [
 {
 "t": "Because",
@@ -142,8 +142,8 @@
 {
 "i": 6,
 "text": "and the banks are",
-"start": 6.94,
-"end": 7.8,
+"start": 7.27,
+"end": 8.27,
 "words": [
 {
 "t": "and",
@@ -166,8 +166,8 @@
 {
 "i": 7,
 "text": "literally collapsing.",
-"start": 7.8,
-"end": 9.22,
+"start": 8.27,
+"end": 9.62,
 "words": [
 {
 "t": "literally",
@@ -182,8 +182,8 @@
 {
 "i": 8,
 "text": "So you post this",
-"start": 9.27,
-"end": 10.11,
+"start": 9.82,
+"end": 10.86,
 "words": [
 {
 "t": "So",
@@ -206,8 +206,8 @@
 {
 "i": 9,
 "text": "nine-page paper online,",
-"start": 10.11,
-"end": 12.01,
+"start": 10.86,
+"end": 12.34,
 "words": [
 {
 "t": "nine-page",
@@ -226,8 +226,8 @@
 {
 "i": 10,
 "text": "about money",
-"start": 12.01,
-"end": 12.49,
+"start": 12.34,
+"end": 12.84,
 "words": [
 {
 "t": "about",
@@ -242,8 +242,8 @@
 {
 "i": 11,
 "text": "that no bank controls.",
-"start": 12.49,
-"end": 13.89,
+"start": 12.84,
+"end": 14.16,
 "words": [
 {
 "t": "that",
@@ -266,8 +266,8 @@
 {
 "i": 12,
 "text": "Bitcoin.",
-"start": 13.89,
-"end": 14.57,
+"start": 14.16,
+"end": 14.75,
 "words": [
 {
 "t": "Bitcoin.",
@@ -278,8 +278,8 @@
 {
 "i": 13,
 "text": "But you never use",
-"start": 14.62,
-"end": 15.8,
+"start": 14.95,
+"end": 15.75,
 "words": [
 {
 "t": "But",
@@ -302,8 +302,8 @@
 {
 "i": 14,
 "text": "your real name.",
-"start": 15.8,
-"end": 16.76,
+"start": 15.75,
+"end": 16.59,
 "words": [
 {
 "t": "your",
@@ -322,8 +322,8 @@
 {
 "i": 15,
 "text": "And nobody ever",
-"start": 16.76,
-"end": 17.54,
+"start": 16.59,
+"end": 17.21,
 "words": [
 {
 "t": "And",
@@ -342,8 +342,8 @@
 {
 "i": 16,
 "text": "sees your face.",
-"start": 17.54,
-"end": 18.73,
+"start": 17.21,
+"end": 18.28,
 "words": [
 {
 "t": "sees",
@@ -362,8 +362,8 @@
 {
 "i": 17,
 "text": "Then in January 2009,",
-"start": 19.08,
-"end": 21.04,
+"start": 18.63,
+"end": 20.63,
 "words": [
 {
 "t": "Then",
@@ -386,8 +386,8 @@
 {
 "i": 18,
 "text": "you mine the very first block,",
-"start": 21.04,
-"end": 22.86,
+"start": 20.63,
+"end": 22.27,
 "words": [
 {
 "t": "you",
@@ -418,8 +418,8 @@
 {
 "i": 19,
 "text": "with a newspaper headline",
-"start": 22.86,
-"end": 24.26,
+"start": 22.27,
+"end": 23.49,
 "words": [
 {
 "t": "with",
@@ -442,8 +442,8 @@
 {
 "i": 20,
 "text": "hidden inside it,",
-"start": 24.26,
-"end": 25.22,
+"start": 23.49,
+"end": 24.47,
 "words": [
 {
 "t": "hidden",
@@ -462,8 +462,8 @@
 {
 "i": 21,
 "text": "about banks getting bailed out.",
-"start": 25.22,
-"end": 27.03,
+"start": 24.47,
+"end": 26.27,
 "words": [
 {
 "t": "about",
@@ -490,8 +490,8 @@
 {
 "i": 22,
 "text": "And back then,",
-"start": 27.38,
-"end": 28.34,
+"start": 26.62,
+"end": 27.6,
 "words": [
 {
 "t": "And",
@@ -510,8 +510,8 @@
 {
 "i": 23,
 "text": "bitcoin is worth",
-"start": 28.34,
-"end": 29.22,
+"start": 27.6,
+"end": 28.28,
 "words": [
 {
 "t": "bitcoin",
@@ -530,8 +530,8 @@
 {
 "i": 24,
 "text": "basically nothing.",
-"start": 29.22,
-"end": 30.42,
+"start": 28.28,
+"end": 29.5,
 "words": [
 {
 "t": "basically",
@@ -546,8 +546,8 @@
 {
 "i": 25,
 "text": "Like, one guy literally pays",
-"start": 30.42,
-"end": 31.6,
+"start": 29.5,
+"end": 30.44,
 "words": [
 {
 "t": "Like,",
@@ -574,8 +574,8 @@
 {
 "i": 26,
 "text": "ten thousand bitcoin",
-"start": 31.6,
-"end": 33.28,
+"start": 30.44,
+"end": 31.88,
 "words": [
 {
 "t": "ten",
@@ -594,8 +594,8 @@
 {
 "i": 27,
 "text": "for two pizzas.",
-"start": 33.28,
-"end": 34.56,
+"start": 31.88,
+"end": 33.17,
 "words": [
 {
 "t": "for",
@@ -614,8 +614,8 @@
 {
 "i": 28,
 "text": "But you keep mining,",
-"start": 34.91,
-"end": 35.93,
+"start": 33.52,
+"end": 34.42,
 "words": [
 {
 "t": "But",
@@ -638,8 +638,8 @@
 {
 "i": 29,
 "text": "until people think",
-"start": 35.93,
-"end": 36.89,
+"start": 34.42,
+"end": 35.28,
 "words": [
 {
 "t": "until",
@@ -658,8 +658,8 @@
 {
 "i": 30,
 "text": "you've got around",
-"start": 36.89,
-"end": 37.67,
+"start": 35.28,
+"end": 36.02,
 "words": [
 {
 "t": "you've",
@@ -678,8 +678,8 @@
 {
 "i": 31,
 "text": "a million bitcoin,",
-"start": 37.67,
-"end": 38.41,
+"start": 36.02,
+"end": 36.68,
 "words": [
 {
 "t": "a",
@@ -698,8 +698,8 @@
 {
 "i": 32,
 "text": "just sitting on your laptop.",
-"start": 38.41,
-"end": 39.92,
+"start": 36.68,
+"end": 38.21,
 "words": [
 {
 "t": "just",
@@ -726,8 +726,8 @@
 {
 "i": 33,
 "text": "Then in 2011,",
-"start": 40.27,
-"end": 41.09,
+"start": 38.56,
+"end": 40.12,
 "words": [
 {
 "t": "Then",
@@ -746,8 +746,8 @@
 {
 "i": 34,
 "text": "you send one last message,",
-"start": 41.09,
-"end": 42.29,
+"start": 40.12,
+"end": 41.34,
 "words": [
 {
 "t": "you",
@@ -774,8 +774,8 @@
 {
 "i": 35,
 "text": "saying you've moved on",
-"start": 42.29,
-"end": 43.33,
+"start": 41.34,
+"end": 42.54,
 "words": [
 {
 "t": "saying",
@@ -798,8 +798,8 @@
 {
 "i": 36,
 "text": "to other things.",
-"start": 43.33,
-"end": 44.15,
+"start": 42.54,
+"end": 43.38,
 "words": [
 {
 "t": "to",
@@ -818,8 +818,8 @@
 {
 "i": 37,
 "text": "And you just disappear.",
-"start": 44.15,
-"end": 45.45,
+"start": 43.38,
+"end": 44.71,
 "words": [
 {
 "t": "And",
@@ -842,8 +842,8 @@
 {
 "i": 38,
 "text": "And you never touch those coins.",
-"start": 45.8,
-"end": 47.22,
+"start": 45.06,
+"end": 46.66,
 "words": [
 {
 "t": "And",
@@ -874,8 +874,8 @@
 {
 "i": 39,
 "text": "Not even once.",
-"start": 47.22,
-"end": 48.06,
+"start": 46.66,
+"end": 47.68,
 "words": [
 {
 "t": "Not",
@@ -894,8 +894,8 @@
 {
 "i": 40,
 "text": "Now they're worth",
-"start": 48.41,
-"end": 49.35,
+"start": 48.03,
+"end": 48.78,
 "words": [
 {
 "t": "Now",
@@ -914,8 +914,8 @@
 {
 "i": 41,
 "text": "tens of billions of dollars.",
-"start": 49.35,
-"end": 51.55,
+"start": 48.78,
+"end": 50.96,
 "words": [
 {
 "t": "tens",
@@ -942,8 +942,8 @@
 {
 "i": 42,
 "text": "And people are going crazy",
-"start": 51.9,
-"end": 53.04,
+"start": 51.31,
+"end": 52.67,
 "words": [
 {
 "t": "And",
@@ -970,8 +970,8 @@
 {
 "i": 43,
 "text": "trying to find you.",
-"start": 53.04,
-"end": 54.52,
+"start": 52.67,
+"end": 54.31,
 "words": [
 {
 "t": "trying",
@@ -994,8 +994,8 @@
 {
 "i": 44,
 "text": "Some even claim to be you,",
-"start": 54.52,
-"end": 55.96,
+"start": 54.31,
+"end": 55.97,
 "words": [
 {
 "t": "Some",
@@ -1026,8 +1026,8 @@
 {
 "i": 45,
 "text": "but they can never prove it.",
-"start": 55.96,
-"end": 57.34,
+"start": 55.97,
+"end": 57.41,
 "words": [
 {
 "t": "but",
@@ -1058,8 +1058,8 @@
 {
 "i": 46,
 "text": "Because the only real proof",
-"start": 57.69,
-"end": 59.03,
+"start": 57.76,
+"end": 59.04,
 "words": [
 {
 "t": "Because",
@@ -1086,8 +1086,8 @@
 {
 "i": 47,
 "text": "is moving those early coins.",
-"start": 59.03,
-"end": 60.65,
+"start": 59.04,
+"end": 60.58,
 "words": [
 {
 "t": "is",
@@ -1114,8 +1114,8 @@
 {
 "i": 48,
 "text": "And you never do.",
-"start": 60.65,
-"end": 61.65,
+"start": 60.58,
+"end": 61.69,
 "words": [
 {
 "t": "And",
@@ -1138,8 +1138,8 @@
 {
 "i": 49,
 "text": "They even build",
-"start": 62.0,
-"end": 62.54,
+"start": 62.04,
+"end": 62.6,
 "words": [
 {
 "t": "They",
@@ -1158,8 +1158,8 @@
 {
 "i": 50,
 "text": "a statue of you,",
-"start": 62.54,
-"end": 63.54,
+"start": 62.6,
+"end": 63.78,
 "words": [
 {
 "t": "a",
@@ -1182,8 +1182,8 @@
 {
 "i": 51,
 "text": "with a mirror for a face.",
-"start": 63.54,
-"end": 65.39,
+"start": 63.78,
+"end": 65.58,
 "words": [
 {
 "t": "with",
@@ -1214,8 +1214,8 @@
 {
 "i": 52,
 "text": "So everyone who looks at it",
-"start": 65.39,
-"end": 66.53,
+"start": 65.58,
+"end": 66.88,
 "words": [
 {
 "t": "So",
@@ -1246,8 +1246,8 @@
 {
 "i": 53,
 "text": "sees themselves.",
-"start": 66.53,
-"end": 67.51,
+"start": 66.88,
+"end": 67.91,
 "words": [
 {
 "t": "sees",
@@ -1262,8 +1262,8 @@
 {
 "i": 54,
 "text": "So every day,",
-"start": 67.86,
-"end": 68.79,
+"start": 68.26,
+"end": 69.32,
 "words": [
 {
 "t": "So",
@@ -1282,8 +1282,8 @@
 {
 "i": 55,
 "text": "you just walk around",
-"start": 68.79,
-"end": 69.77,
+"start": 69.32,
+"end": 70.16,
 "words": [
 {
 "t": "you",
@@ -1306,8 +1306,8 @@
 {
 "i": 56,
 "text": "like a normal person,",
-"start": 69.77,
-"end": 70.59,
+"start": 70.16,
+"end": 71.32,
 "words": [
 {
 "t": "like",
@@ -1330,8 +1330,8 @@
 {
 "i": 57,
 "text": "and nobody knows.",
-"start": 70.59,
-"end": 72.31,
+"start": 71.32,
+"end": 72.39,
 "words": [
 {
 "t": "and",
@@ -1350,8 +1350,8 @@
 {
 "i": 58,
 "text": "So, would you keep",
-"start": 72.66,
-"end": 73.62,
+"start": 72.74,
+"end": 73.74,
 "words": [
 {
 "t": "So,",
@@ -1374,8 +1374,8 @@
 {
 "i": 59,
 "text": "the secret forever?",
-"start": 73.62,
-"end": 74.7,
+"start": 73.74,
+"end": 75.0,
 "words": [
 {
 "t": "the",
@@ -1394,8 +1394,8 @@
 {
 "i": 60,
 "text": "Or would you tell the world",
-"start": 74.7,
-"end": 75.66,
+"start": 75.0,
+"end": 75.94,
 "words": [
 {
 "t": "Or",
@@ -1426,8 +1426,8 @@
 {
 "i": 61,
 "text": "it was you?",
-"start": 75.66,
-"end": 76.52,
+"start": 75.94,
+"end": 76.79,
 "words": [
 {
 "t": "it",

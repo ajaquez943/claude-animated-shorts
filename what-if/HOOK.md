@@ -18,7 +18,7 @@ The story itself holds people. The opening loses them. These rules apply to ever
 3. **No spoken spoiler warning.** Put it on screen as a small "SPOILERS" tag during the hook. It costs no time.
 4. **No backstory before the first event.** Exposition is told over action shots, never over a calm establishing shot.
 5. **In the first 15 seconds, cut every 1.5–2.5 s.** No shot runs longer than 3 s before 0:15. Use punch-ins and camera moves inside a shot when there isn't a new set.
-6. **Tight voice in the intro.** Gaps between lines before 0:15 are 0.15 s, not 0.45 s (`build.py`: `SHOT` gaps only after n04).
+6. **Tight voice in the intro, but never rushed.** Gaps between lines before 0:15 are about 0.3 s, not 0.45 s (`build_voice.py` does this). 0.15 s was tried on Satoshi v2 and sounded choppy.
 7. **Change something big at about 0:05,** where the second drop starts: a new location, a hard light change, or an impact.
 8. **Open a loop.** Somewhere in the first 10 s, tease something the viewer only gets at the end ("…and it's not even the craziest part").
 9. **Captions are on screen from frame 0.**
