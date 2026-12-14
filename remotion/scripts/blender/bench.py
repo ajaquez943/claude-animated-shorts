@@ -32,7 +32,10 @@ cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.ob
 cam.data.lens = 22; cam.location = (2, -10, 2)
 cam.rotation_euler = (Vector((0, 120, 60)) - cam.location).to_track_quat("-Z", "Y").to_euler()
 # 4) render settings: EEVEE on the GPU, vertical 1080x1920
-sc.render.engine = "BLENDER_EEVEE_NEXT"; sc.eevee.taa_render_samples = 32
+engines = [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items]
+sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engines else "BLENDER_EEVEE"   # 4.x vs 5.x name
+sc.eevee.taa_render_samples = 32
+print("Blender", bpy.app.version_string, "engine", sc.render.engine)
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 times = []
 for f in range(3):
@@ -40,6 +43,6 @@ for f in range(3):
     sc.render.filepath = os.path.join(HERE, f"bench_{f}.png")
     t = time.time(); bpy.ops.render.render(write_still=True); times.append(time.time() - t)
 print("\n==== BENCHMARK ====")
-print("GPU:", bpy.context.preferences.system.gpu_backend if hasattr(bpy.context.preferences.system, "gpu_backend") else "?")
+print("Blender", bpy.app.version_string, "| GPU:", getattr(bpy.context.preferences.system, "gpu_backend", "?"))
 print("seconds per frame:", [round(x, 1) for x in times])
 print("estimated full 75 s video (2250 frames):", round(min(times[1:]) * 2250 / 60), "minutes")
