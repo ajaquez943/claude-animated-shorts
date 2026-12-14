@@ -9,6 +9,8 @@ description: Make a ~55-65 s vertical "What If You…?" cartoon short starring t
 > new script must follow `HOOK.md`. Build the voice with `templates/build_voice.py`, which keeps the intro tight.
 > Before delivering, run `python what-if/templates/hook_check.py <video.mp4> <captions.json> <anchors.json>`.
 > It must print `HOOK CHECK: PASS`. Never deliver an episode that fails it.
+> **House voice:** `templates/voice_gen.py` (Chatterbox, `am_puck` reference, exaggeration 0.45, cfg 0.5: the calmer take the user picked),
+> then `templates/voice_check.py`, then `templates/build_voice.py`.
 
 This skill changes **what** the short is about and **who** is in it. Making the short (world, ink, lens, grade, sound,
 renders, QA) is unchanged: follow `../SKILL.md` from step 3 on, and use these files in place of its topic and script steps.
