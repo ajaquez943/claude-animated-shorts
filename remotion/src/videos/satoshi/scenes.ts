@@ -82,7 +82,7 @@ const sitPose = (r: Room, T: number, extra: Partial<Parameters<Rig["pose"]>[0]> 
 /** A: wide, low and moving: you at the desk, mirror face lit by the screen, the heap of coins glowing behind you */
 export const hookSet = (T0: number, B: number, C: number, T1: number): Set3 => {
   const r = room({ heap: true });
-  const heap = coinPile(5000, 0.045); heap.mesh.position.set(0, 0, -1.4); r.root.add(heap.mesh);
+  const heap = coinPile(5000, 0.045); heap.mesh.position.set(0, 0, -1.72); r.root.add(heap.mesh);
   heap.set((i) => { const v = heapPos(i, 5000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
   const heapGlow = new THREE.PointLight("#ffb040", 1.0, 3, 1.4); heapGlow.position.set(0, 1.6, -1.1); r.root.add(heapGlow);
   return {
@@ -300,7 +300,7 @@ export const pizzaSet = (T0: number, PIZZA: number, T1: number): Set3 => {
 // ================================================================ 7. mining: coins pour off the laptop into the heap behind you
 export const mineSet = (T0: number, WIDE: number, T1: number): Set3 => {
   const r = room({ heap: true });
-  const N = 6000, heap = coinPile(N, 0.045); heap.mesh.position.set(0, 0, -1.4); r.root.add(heap.mesh);
+  const N = 6000, heap = coinPile(N, 0.045); heap.mesh.position.set(0, 0, -1.72); r.root.add(heap.mesh);
   const fly = coinPile(36, 0.045); r.root.add(fly.mesh);
   const hg = new THREE.PointLight("#ffb040", 1.0, 3, 1.4); hg.position.set(0, 1.6, -1.1); r.root.add(hg);
   return {
@@ -320,16 +320,19 @@ export const mineSet = (T0: number, WIDE: number, T1: number): Set3 => {
 // ================================================================ 8. 2011: the last message, then you vanish
 export const goneSet = (T0: number, MAIL: number, SEND: number, T1: number): Set3 => {
   const r = room({ heap: true });
-  const heap = coinPile(6000, 0.045); heap.mesh.position.set(0, 0, -1.4); r.root.add(heap.mesh); heap.set((i) => { const v = heapPos(i, 6000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
-  const sparks = coinPile(1, 0.001); void sparks;
+  const heap = coinPile(6000, 0.045); heap.mesh.position.set(0, 0, -1.72); r.root.add(heap.mesh); heap.set((i) => { const v = heapPos(i, 6000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
+  const sparks = coinPile(60, 0.02); r.root.add(sparks.mesh);
   return {
     root: r.root, light: "golden", bg: "#070a18", fog: null, pre: pre(r),
     update: (t, T) => {
       const yr = T < T0 + 0.5 ? 2009 : T < T0 + 0.8 ? 2010 : 2011; r.cal.draw(yr, ramp(T, T0 + 0.3, T0 + 0.9) % 0.5);
       r.lt.screen.draw(`${fq(T)}`, (g) => ui(g, T < SEND ? "mail" : "sent", T, ramp(T, MAIL + 0.1, SEND - 0.3)));
-      const go = ease(ramp(T, SEND + 0.5, SEND + 1.3));
-      sitPose(r, T, { nod: 0.2 }); r.you.root.scale.setScalar(Math.max(0.001, 1 - go)); r.you.root.position.y = go * 0.6; r.you.root.visible = go < 0.99 && !(T > MAIL && T < SEND + 0.2);
-      r.seat.spin.rotation.y = go * Math.PI * 3 * (1 - 0.3 * go);
+      const up = ease(ramp(T, SEND + 0.35, SEND + 0.9)), go = ease(ramp(T, SEND + 1.0, SEND + 1.35));
+      sitPose(r, T, { nod: 0.2 - 0.25 * up, sit: 1 - up, type: 1 - up }); r.you.root.position.z = -0.84 + 0.12 * up;
+      r.you.root.scale.set(1 - 0.9 * go, 1 + 0.25 * go, 1 - 0.9 * go); r.you.root.visible = go < 0.99 && !(T > MAIL && T < SEND + 0.2);
+      r.seat.spin.rotation.y = up * 0.5;
+      sparks.set((i) => { const k = ramp(T, SEND + 1.0, SEND + 2.2); if (k <= 0 || k >= 1) return null; const a = hash(i, 1) * 6.283, rr = 0.15 + k * (0.3 + hash(i, 2) * 0.5); return [Math.cos(a) * rr, 0.4 + hash(i, 3) * 1.4 + k * 0.4, -0.72 + Math.sin(a) * rr * 0.6, T * 5 + i, i, 0]; });
+      sparks.mesh.scale.setScalar(1);
       r.lampL.light.intensity = T > SEND + 1.5 ? 0 : 2.2; (r.lampL.bulb.material as THREE.MeshBasicMaterial).color.setScalar(T > SEND + 1.5 ? 0.3 : 2.2);
       if (T < MAIL) return camLerp(cam([0.3, 1.7, 0.5], [-0.25, 1.85, -1.7], 40, 2.3, 2), cam([0.25, 1.75, 0.2], [-0.3, 1.9, -1.7], 40, 2.0, 2), ease(ramp(T, T0, MAIL)));
       if (T < SEND + 0.2) return camLerp(cam([0.0, 0.98, -1.12], [0, 0.87, -0.42], 40, 0.7, 4), cam([0.0, 0.95, -0.95], [0, 0.87, -0.42], 40, 0.53, 4), ease(ramp(T, MAIL, SEND)));
@@ -341,7 +344,7 @@ export const goneSet = (T0: number, MAIL: number, SEND: number, T1: number): Set
 // ================================================================ 9. untouched: dust, cobwebs, the laptop shut, the years flip
 export const dustSet = (T0: number, T1: number): Set3 => {
   const r = room({ dusty: true });
-  const heap = coinPile(6000, 0.045); heap.mesh.position.set(0, 0, -1.4); r.root.add(heap.mesh); heap.set((i) => { const v = heapPos(i, 6000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
+  const heap = coinPile(6000, 0.045); heap.mesh.position.set(0, 0, -1.72); r.root.add(heap.mesh); heap.set((i) => { const v = heapPos(i, 6000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
   r.you.root.visible = false; r.lt.lid.rotation.x = -Math.PI / 2 + 0.02; r.seat.spin.rotation.y = 0.7;
   return {
     root: r.root, light: "golden", bg: "#0e0c14", fog: null,
@@ -523,7 +526,7 @@ import { coin } from "./kit";
 // ================================================================ 15. the end: back at the desk; you turn and the mirror looks at us
 export const endSet = (T0: number, TURN: number, T1: number): Set3 => {
   const r = room({ heap: true });
-  const heap = coinPile(6000, 0.045); heap.mesh.position.set(0, 0, -1.4); r.root.add(heap.mesh); heap.set((i) => { const v = heapPos(i, 6000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
+  const heap = coinPile(6000, 0.045); heap.mesh.position.set(0, 0, -1.72); r.root.add(heap.mesh); heap.set((i) => { const v = heapPos(i, 6000, 1.5, 1.7, 1); if (v) v[2] *= 0.35; return v; });
   return {
     root: r.root, light: "golden", bg: "#070a18", fog: null, pre: pre(r),
     update: (t, T) => {
