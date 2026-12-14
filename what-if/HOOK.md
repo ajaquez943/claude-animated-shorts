@@ -22,6 +22,11 @@ The story itself holds people. The opening loses them. These rules apply to ever
 7. **Change something big at about 0:05,** where the second drop starts: a new location, a hard light change, or an impact.
 8. **Open a loop.** Somewhere in the first 10 s, tease something the viewer only gets at the end ("…and it's not even the craziest part").
 9. **Captions are on screen from frame 0.**
+10. **Lead with the situation, not the name, when the name isn't famous to everyone.** If a viewer might not know who the person is (a real person, a niche character, a deep-lore event), the first line has to work without that knowledge. Open with the crazy situation in plain words, then bring the name in on line 2.
+    - Test: cover up the name. Does the first line still make someone want to stay? If not, rewrite it.
+    - Bad: "What if you were secretly Satoshi Nakamoto, and there's billions of dollars on your laptop that you can never touch?"
+    - Good: "What if you had ten billion dollars in your account, but you could never take it out?" then n02: "Because you're secretly Satoshi Nakamoto, the guy who invented Bitcoin."
+    - Household names (Goku, Luffy, Spider-Man) can still open with the name.
 
 ## Openers rewritten under these rules
 
@@ -35,5 +40,6 @@ The story itself holds people. The opening loses them. These rules apply to ever
 - n02 "Like, everybody can shoot fire and lightning. Except you."
 
 **Satoshi Nakamoto**
-- n01 "What if you were secretly Satoshi Nakamoto, and there's ten billion dollars on your laptop that you can never touch?" (the money counter exploding over the laptop at 0:00)
-- n02 "Because it's 2008, and the banks are literally collapsing…"
+- n01 "What if you had ten billion dollars in your account, but you could never take it out?" (the money counter exploding over the laptop at 0:00)
+- n02 "Because you're secretly Satoshi Nakamoto, the guy who invented Bitcoin." (rule 10: the name comes second)
+- n03 "And it all started in 2008, when the banks were literally collapsing…"
