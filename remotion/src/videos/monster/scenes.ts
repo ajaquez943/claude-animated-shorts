@@ -146,7 +146,7 @@ export const chargeSet = (T0: number, T1: number): Set2 => {
   nightLights(root, [80, 80, -300]);
   const blue = new THREE.PointLight("#7ad8ff", 0, 260, 1.2); root.add(blue);
   const rn = rain(root, 900, 34);
-  const CH = T0 + 0.3, ROAR = T0 + 1.8;
+  const CH = T0 + 0.15, ROAR = T0 + (T1 - T0) * 0.55;
   return {
     root, light: "day", bg: "#05070e", fog: new THREE.Fog("#1a1a2e", 70, 520),
     update: (t, T) => {
@@ -154,7 +154,7 @@ export const chargeSet = (T0: number, T1: number): Set2 => {
       K.pose({ T, walk: 0.25, lean: 0.1, roar: ramp(T, ROAR - 0.3, ROAR + 0.3), lookUp: 0.3 * ramp(T, ROAR - 0.3, ROAR + 0.3), charge });
       root.updateMatrixWorld(true); const hp = K.head.getWorldPosition(new THREE.Vector3()); blue.position.set(hp.x, hp.y - 10, hp.z); blue.intensity = charge * 260;
       sl.forEach((m, i) => { m.rotation.z = Math.sin(T * 0.3 + i * 2) * 0.3; m.rotation.x = 0.1; });
-      let c: Cam2 = camLerp({ pos: [-14, 6, 20], look: [4, 70, -150], fov: 56, focus: 60, cInf: 0.5 }, { pos: [-10, 4, 8], look: [6, 80, -150], fov: 58, focus: 60, cInf: 0.5 }, ease(ramp(T, T0, T1)));
+      let c: Cam2 = camLerp({ pos: [-22, 8, 30], look: [6, 82, -150], fov: 58, focus: 60, cInf: 0.5 }, { pos: [-20, 6, 18], look: [8, 92, -150], fov: 60, focus: 60, cInf: 0.5 }, ease(ramp(T, T0, T1)));
       c = shake(c, T, ROAR, 0.22, 1.2);
       rn(T, new THREE.Vector3(c.pos[0], c.pos[1] + 6, c.pos[2] - 10));
       return c;
