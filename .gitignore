@@ -1,2 +1,3 @@
 remotion/scripts/blender/bench_*.png
 blender/out/
+__pycache__/
