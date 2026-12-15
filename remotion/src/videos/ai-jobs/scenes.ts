@@ -8,6 +8,7 @@ import { hash, toon } from "../satoshi/kit";
 import { Look, Rig, makePerson, rbox } from "../satoshi/rig";
 import { chair, glow, mug, FNT } from "../satoshi/props3d";
 import { KIDS, TEACHER, bb, classroom, seatPose } from "../school/scenes";
+import { awning, bench, building, city, clouds, cooler, deskMug, deskPlant, motes, pendant, poster, pottedPlant, rug, shelf, streetLamp, tree, wallClock } from "./decor";
 
 type V3 = [number, number, number];
 const cam = (pos: V3, look: V3, fov = 40, focus?: number, cInf = 2): Cam2 => ({ pos, look, fov, focus, cInf });
@@ -185,13 +186,7 @@ const tagUI = (g: CanvasRenderingContext2D, txt: string, col: string) => {
   g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; let fs = 86; g.font = `900 ${fs}px ${FNT}`; while (g.measureText(txt).width > 520) { fs -= 4; g.font = `900 ${fs}px ${FNT}`; } g.fillText(txt, 300, 92);
 };
 /** skyline boxes outside a window wall */
-const skyline = (root: THREE.Group, z: number, spread = 16, n = 16, y0 = 0) => {
-  const cols = ["#7ab8ff", "#a8c8f0", "#8aa8e8", "#c8d8f8", "#6a98e8"];
-  for (let i = 0; i < n; i++) {
-    const h = 3 + hash(i, 1) * 9, w = 1 + hash(i, 2) * 1.6; const b = rbox(w, h, w, toon(cols[i % 5]), 0.02);
-    b.position.set(-spread / 2 + (i / (n - 1)) * spread + (hash(i, 3) - 0.5), y0 + h / 2, z - hash(i, 4) * 4); root.add(b);
-  }
-};
+const skyline = (root: THREE.Group, z: number, spread = 16, n = 16, y0 = 0) => { city(root, z, spread, n, y0); clouds(root, z - 10, y0 + 12, spread * 1.4, 7); };
 const dayLights = (root: THREE.Group, dir: V3 = [3, 6, 5], k = 2.6) => {
   const d = new THREE.DirectionalLight("#fff4dc", k); d.position.set(...dir); root.add(d);
   root.add(new THREE.HemisphereLight("#e8f4ff", "#c8b090", 1.15));
@@ -212,9 +207,21 @@ const office = () => {
   const ROWS = [-2.6, -1.2, 0.2, 1.6], COLS = [-2.4, -0.8, 0.8, 2.4], BOTC = ["#3ac8e8", "#ff6a9a", "#7a5aff", "#2ed46a"];
   ROWS.forEach((z, r) => COLS.forEach((x, c) => { desks.push(officeDesk(root, x, z, i, WORKERS[(i * 5 + r) % WORKERS.length], BOTC[(r + c) % 4])); i++; }));
   for (const x of [-4.2, 4.2]) { const pl = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), toon("#2ec85a")); pl.scale.set(1, 1.4, 1); pl.position.set(x, 1.0, -3.6); root.add(pl); const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.2, 0.5, 16), toon("#ff7a3a")); pot.position.set(x, 0.25, -3.6); root.add(pot); }
+  // dressing: side walls with posters, a shelf and a clock; pendant lamps; a rug; a water cooler; desk mugs and plants
+  for (const sx of [-1, 1]) { const w = rbox(0.15, 3.6, 9, toon(sx < 0 ? "#ffcf3a" : "#ff8ab0"), 0.01); w.position.set(sx * 4.6, 1.8, -0.3); root.add(w); }
+  ([["GOALS", "#3a8aff", "chart"], ["TEAM", "#2ec88a", "smile"], ["FOCUS", "#7a5aff", "bolt"]] as const).forEach(([t, c, ic], i) => { const pz = poster(0.8, t, c, "#ffffff", ic); pz.mesh.position.set(-4.5, 1.9, -2.4 + i * 1.5); pz.mesh.rotation.y = Math.PI / 2; root.add(pz.mesh); });
+  ([["IDEAS", "#ff6a3a", "star"], ["WIN!", "#3ac8e8", "chart"]] as const).forEach(([t, c, ic], i) => { const pz = poster(0.8, t, c, "#ffffff", ic); pz.mesh.position.set(4.5, 1.9, -1.8 + i * 1.6); pz.mesh.rotation.y = -Math.PI / 2; root.add(pz.mesh); });
+  const sh = shelf(1.4); sh.position.set(4.42, 1.2, 1.6); sh.rotation.y = -Math.PI / 2; root.add(sh);
+  const clk = wallClock(0.32); clk.position.set(-4.5, 2.9, 0.6); clk.rotation.y = Math.PI / 2; root.add(clk);
+  const lamps: THREE.Group[] = [];
+  for (const x of [-2.4, -0.8, 0.8, 2.4]) for (const z of [-1.9, -0.5, 0.9]) { const pd = pendant(0.9, ["#ffcf3a", "#ff6a9a", "#3ac8e8"][(Math.round(x) + Math.round(z) + 9) % 3]); pd.position.set(x, 3.9, z); root.add(pd); lamps.push(pd); }
+  root.add(Object.assign(rug(9, 7, "#9ab8e8", "#7a98d8"), {}));
+  const cl = cooler(); cl.position.set(3.9, 0, 3.0); root.add(cl);
+  const pp = pottedPlant(1.4); pp.position.set(-3.9, 0, 3.0); root.add(pp);
+  desks.forEach((d) => { if (hash(d.i, 11) > 0.4) { const m = deskMug(["#ff3a4a", "#ffcf3a", "#3ac8e8", "#2ed46a"][d.i % 4]); m.position.set(d.x + 0.33, 0.76, d.z + 0.12); root.add(m); } if (hash(d.i, 12) > 0.55) { const pl = deskPlant(); pl.position.set(d.x - 0.36, 0.76, d.z + 0.15); root.add(pl); } });
   dayLights(root, [3, 6, 5]);
   const fill = new THREE.PointLight("#ffffff", 3, 10, 1.2); fill.position.set(0, 3, 4); root.add(fill);
-  return { root, desks };
+  return { root, desks, lamps };
 };
 /** human (0) to robot (1) swap at time at: the person spins down, the robot pops up */
 const flip = (d: Desk, T: number, at: number) => {
@@ -247,6 +254,7 @@ export const hookSet = (T0: number, CUT1: number, CUT2: number, T1: number): Set
       if (T < CUT1) c = camLerp(cam([0.4, 4.6, 6.2], [0, 0.6, -0.8], 52, 6.4), cam([0.2, 4.0, 5.2], [0, 0.7, -0.9], 52, 5.6), ease(ramp(T, T0, CUT1)));
       else if (T < CUT2) c = camLerp(cam([mine.x - 1.1, 1.35, mine.z + 1.4], [mine.x + 0.1, 1.2, mine.z - 0.4], 44, 1.8), cam([mine.x - 0.85, 1.3, mine.z + 1.15], [mine.x + 0.1, 1.2, mine.z - 0.4], 44, 1.5), ease(ramp(T, CUT1, CUT2)));
       else c = camLerp(cam([0, 8.5, 2.0], [0, 0, -0.6], 50, 8.5), cam([0, 7.2, 1.6], [0, 0, -0.6], 54, 7.2), ease(ramp(T, CUT2, T1)));
+      o.lamps.forEach((l) => (l.visible = T < CUT2));
       o.desks.forEach((d) => bb(d.tag.mesh, c));
       return c;
     },
@@ -288,6 +296,9 @@ export const montageSet = (T0: number, B: number, C: number, D: number, T1: numb
   const wall = rbox(8, 3.6, 0.15, toon("#2a3a5a"), 0.01); wall.position.set(0, 1.8, -2); A.add(wall);
   const big = new Card(5.2, { dw: 1000, dh: 625, ax: 500, ay: 312, res: 1 }); big.mesh.position.set(0, 1.9, -1.9); big.tint(1.2, 1.2, 1.2); A.add(big.mesh);
   const longDesk = rbox(3.6, 0.05, 0.7, toon("#f4f4f0"), 0.01); longDesk.position.set(0, 0.74, 0); A.add(longDesk);
+  for (const x of [-3.4, 3.4]) { const pp = pottedPlant(1.5, "#ffcf3a"); pp.position.set(x, 0, -1.4); A.add(pp); }
+  for (const x of [-1.2, 0, 1.2]) { const pd = pendant(0.6, "#ff6a3a"); pd.position.set(x, 3.6, 0.4); A.add(pd); }
+  { const m = deskMug("#3ac8e8"); m.position.set(-0.55, 0.765, 0.15); A.add(m); const pl = deskPlant(); pl.position.set(0.6, 0.765, 0.1); A.add(pl); }
   const lf = rbox(3.5, 0.5, 0.03, toon("#ff6a3a"), 0.01); lf.position.set(0, 0.45, 0.33); A.add(lf);
   const bots = [-1.1, 0.0].map((x, i) => { const b = makeBot(i ? "#ff6a9a" : "#3ac8e8"); b.root.position.set(x, 0, -0.5); A.add(b.root); return b; });
   // second pair of arms on each robot
@@ -301,6 +312,8 @@ export const montageSet = (T0: number, B: number, C: number, D: number, T1: numb
   for (const sx of [-1, 1]) { const side = rbox(10, 0.1, 80, toon("#5ac85a"), 0.01); side.position.set(sx * 8, -0.06, -20); Bg.add(side); }
   const dashes: THREE.Mesh[] = []; for (let i = 0; i < 20; i++) { const d = rbox(0.15, 0.02, 1.6, toon("#ffd23a"), 0.004); d.position.set(0, 0.005, 10 - i * 4); Bg.add(d); dashes.push(d); }
   skyline(Bg, -40, 50, 22, 0);
+  for (const sx of [-1, 1]) { const sw = rbox(1.6, 0.16, 80, toon("#d8d0c4"), 0.01); sw.position.set(sx * 3.8, 0.02, -20); Bg.add(sw); }
+  for (let i = 0; i < 9; i++) for (const sx of [-1, 1]) { const tr = tree(1.1 + hash(i, sx + 3) * 0.4); tr.position.set(sx * (5.2 + hash(i, sx) * 0.8), 0, 6 - i * 6); Bg.add(tr); if (i % 2 === 0) { const lp2 = streetLamp(3.4); lp2.position.set(sx * 3.3, 0, 3 - i * 6); lp2.rotation.y = sx > 0 ? Math.PI : 0; Bg.add(lp2); } }
   const truck = new THREE.Group(); Bg.add(truck);
   const cab = rbox(2.2, 1.7, 1.8, toon("#ff3a4a"), 0.12); cab.position.set(0, 1.35, 0); truck.add(cab);
   const wind = rbox(1.9, 0.75, 0.05, toon("#bfe4ff"), 0.02); wind.position.set(0, 1.65, 0.9); truck.add(wind);
@@ -329,6 +342,9 @@ export const montageSet = (T0: number, B: number, C: number, D: number, T1: numb
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.04, 8, 32), toon(INK)); clk.add(rim);
   const hh = rbox(0.04, 0.22, 0.02, toon(INK), 0.01); hh.geometry.translate(0, 0.11, 0); hh.position.z = 0.04; clk.add(hh);
   const mh = rbox(0.03, 0.32, 0.02, toon(RED), 0.01); mh.geometry.translate(0, 0.16, 0); mh.position.z = 0.05; clk.add(mh);
+  ([["SMILE", "#ff6a9a", "smile"], ["5 STARS", "#ffcf3a", "star"]] as const).forEach(([tx, c2, ic], i) => { const pz = poster(0.75, tx, c2, "#ffffff", ic); pz.mesh.position.set(-2.4 + i * 1.0, 2.3, -1.9); Cg.add(pz.mesh); });
+  for (const x of [-3.6, 3.6]) { const pp = pottedPlant(1.4, "#ff6a3a"); pp.position.set(x, 0, -1.4); Cg.add(pp); }
+  for (const x of [-1.4, 0, 1.4]) { const pd = pendant(0.5, "#ffcf3a"); pd.position.set(x, 3.6, 0.2); Cg.add(pd); }
   const brk = sign(1.1, "BREAK ROOM: CLOSED", "#ff3a4a"); brk.mesh.position.set(1.9, 1.9, -1.9); Cg.add(brk.mesh);
   dayLights(root, [3, 6, 5]);
   return {
@@ -370,6 +386,8 @@ export const listSet = (T0: number, MID: number, T1: number): Set2 => {
   const helper = makeHelper(); helper.root.position.set(0.2, 0, 0.6); root.add(helper.root);
   const spot = new THREE.SpotLight("#ffe8b0", 40, 10, 0.5, 0.6, 1); spot.position.set(0, 5, 2); spot.target.position.set(0, 1.6, -0.6); root.add(spot, spot.target);
   root.add(new THREE.HemisphereLight("#8a6aff", "#2a1a4a", 1.0));
+  for (let i = 0; i < 60; i++) { const st = new THREE.Mesh(new THREE.SphereGeometry(0.02 + hash(i, 1) * 0.03, 6, 4), glow("#fff2c0", 1.4 + hash(i, 2))); st.position.set((hash(i, 3) - 0.5) * 12, 0.5 + hash(i, 4) * 6, -3 - hash(i, 5) * 4); root.add(st); }
+  const dust = motes(root, 40, [3, 3, 2], [0, 1.8, 0], "#ffe08a");
   const halo = new THREE.Mesh(new THREE.CircleGeometry(1.4, 48), new THREE.MeshBasicMaterial({ color: "#ffcf3a", transparent: true, opacity: 0.25 })); halo.position.set(0, 2.0, -0.8); root.add(halo);
   return {
     root, light: "day", bg: "#2a1050",
@@ -384,7 +402,7 @@ export const listSet = (T0: number, MID: number, T1: number): Set2 => {
         g.filter = "none"; g.globalAlpha = 1;
         g.fillStyle = GOLD; g.font = `900 120px ${FNT}`; for (let i = 0; i < 4; i++) g.fillText("?", 70, 340 + i * 160);
       });
-      halo.scale.setScalar(1 + 0.05 * Math.sin(T * 4));
+      halo.scale.setScalar(1 + 0.05 * Math.sin(T * 4)); dust(T);
       helper.set({ T, face: "think", tilt: 0.3 * Math.sin(T * 1.5), hop: 0.3 });
       helper.root.rotation.y = 0.2 * Math.sin(T);
       return T < MID
@@ -419,6 +437,20 @@ export const hospitalSet = (T0: number, BUT: number, T1: number): Set2 => {
     g.lineWidth = 10; for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(300, 90 + i * 55); g.quadraticCurveTo(300 + s * 170, 70 + i * 55, 300 + s * 200, 120 + i * 55); g.stroke(); }
   });
   const scanner = makeBot("#3ac8e8"); scanner.root.position.set(-1.3, 0, -1.2); scanner.root.rotation.y = Math.PI - 0.3; root.add(scanner.root);
+  // dressing: monitor, IV stand, curtain, window with clouds, poster, clock, plant, cabinet
+  const mon = new Card(0.5, { dw: 500, dh: 360, ax: 250, ay: 180, res: 0.6 }); mon.mesh.position.set(1.45, 1.55, -1.3); mon.mesh.rotation.y = -0.5; mon.tint(1.3, 1.3, 1.3); root.add(mon.mesh);
+  const monB = rbox(0.56, 0.42, 0.06, toon("#2a3040"), 0.02); monB.position.set(1.47, 1.55, -1.33); monB.rotation.y = -0.5; root.add(monB);
+  const monP = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.35, 8), toon("#8a9aaa")); monP.position.set(1.5, 0.68, -1.36); root.add(monP);
+  const iv = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.9, 8), toon("#c8ccd6")); iv.position.set(-0.1, 0.95, -1.6); root.add(iv);
+  const bag = rbox(0.16, 0.24, 0.04, new THREE.MeshToonMaterial({ color: "#bfe8ff", transparent: true, opacity: 0.85 }), 0.03); bag.position.set(-0.1, 1.75, -1.6); root.add(bag);
+  const cur = rbox(0.05, 2.4, 1.8, toon("#ffd8e8"), 0.02); cur.position.set(2.2, 1.3, -1.1); root.add(cur);
+  for (let i = 0; i < 6; i++) { const f = rbox(0.06, 2.4, 0.04, toon("#ffb8d0"), 0.01); f.position.set(2.18, 1.3, -1.9 + i * 0.32); root.add(f); }
+  const win = rbox(0.05, 1.0, 1.4, toon("#9ad8ff"), 0.01); win.position.set(-2.9, 1.9, 0.2); root.add(win);
+  const wfr = rbox(0.06, 0.06, 1.4, toon("#ffffff"), 0.01); wfr.position.set(-2.88, 1.9, 0.2); root.add(wfr);
+  const ps = poster(0.6, "CARE", "#ff6a9a", "#ffffff", "heart"); ps.mesh.position.set(0.3, 2.3, -2.1); root.add(ps.mesh);
+  const hc = wallClock(0.25); hc.position.set(1.2, 2.7, -2.1); root.add(hc);
+  const hp = pottedPlant(1.2, "#3a8aff"); hp.position.set(-2.5, 0, -1.7); root.add(hp);
+  const cab2 = rbox(0.8, 0.9, 0.45, toon("#ffffff"), 0.03); cab2.position.set(-2.4, 0.45, -0.6); root.add(cab2);
   const ok = sign(0.9, "SCAN: 100%", GREEN, "#ffffff", 800, 220); ok.mesh.position.set(-1.6, 2.55, -1.95); root.add(ok.mesh);
   const heart = sign(0.5, "<3", "#ff6a9a", "#ffffff", 400, 260); heart.mesh.position.set(0.1, 1.9, -0.7); root.add(heart.mesh);
   dayLights(root, [3, 6, 5]);
@@ -426,6 +458,7 @@ export const hospitalSet = (T0: number, BUT: number, T1: number): Set2 => {
     root, light: "day", bg: "#8ad0ff",
     update: (t, T) => {
       scanner.set({ T, face: T < BUT ? "scan" : "dot", reach: 0.5, look: 0 });
+      mon.draw(`${fq(T)}`, (g) => { g.fillStyle = "#0a1a1a"; g.fillRect(0, 0, 500, 360); g.strokeStyle = "#3aff8a"; g.lineWidth = 8; g.beginPath(); for (let x = 0; x <= 500; x += 5) { const ph = (x / 500 * 3 + T * 1.2) % 1; const y = ph > 0.45 && ph < 0.5 ? 120 : ph >= 0.5 && ph < 0.55 ? 260 : 190; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.fillStyle = "#3aff8a"; g.font = `900 56px ${FNT}`; g.fillText("72", 380, 80); });
       ok.mesh.scale.setScalar(pop(T, T0 + 0.9, 0.3));
       const h = ease(ramp(T, BUT + 0.15, BUT + 0.8));
       patient.pose({ T, sit: 1, seat: 0.5, face: h > 0.5 ? "smile" : "shock", look: -0.6 * h, reach: 0.35 * h, tilt: 0.1 });
@@ -482,6 +515,18 @@ export const sinkSet = (T0: number, T1: number): Set2 => {
   const counter = rbox(2.5, 0.06, 0.66, toon("#ffcf3a"), 0.01); counter.position.set(0, 0.9, -1.2); root.add(counter);
   const tap = rbox(0.05, 0.3, 0.05, toon("#c8ccd6"), 0.01); tap.position.set(0, 1.08, -1.4); root.add(tap);
   const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 12), toon("#c8ccd6")); pipe.position.set(0, 0.55, -1.35); root.add(pipe);
+  // dressing: upper cabinets, fridge, stove, fruit bowl, hanging pans, a plant, a curtain on the window
+  for (const x of [-0.85, 0.85]) { const up = rbox(0.8, 0.7, 0.35, toon("#ffffff"), 0.02); up.position.set(x, 2.35, -1.38); root.add(up); const kn = rbox(0.04, 0.12, 0.02, toon("#c8ccd6"), 0.005); kn.position.set(x + (x < 0 ? 0.3 : -0.3), 2.15, -1.19); root.add(kn); }
+  const fr = rbox(0.8, 1.9, 0.7, toon("#e8f4ff"), 0.05); fr.position.set(-1.75, 0.95, -1.15); root.add(fr);
+  const frl = rbox(0.78, 0.02, 0.02, toon("#8a9aaa"), 0.005); frl.position.set(-1.75, 1.3, -0.79); root.add(frl);
+  ["#ff3a4a", "#ffcf3a", "#3ac8e8"].forEach((c, i) => { const mg = rbox(0.08, 0.08, 0.01, toon(c), 0.02); mg.position.set(-1.9 + i * 0.12, 1.55 - i * 0.07, -0.79); root.add(mg); });
+  const stove = rbox(0.7, 0.9, 0.62, toon("#2a3040"), 0.02); stove.position.set(1.6, 0.45, -1.2); root.add(stove);
+  for (const x of [1.45, 1.75]) { const bn = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 16), toon("#4a4e58")); bn.position.set(x, 0.91, -1.2); root.add(bn); }
+  const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), toon("#ff8a5a", undefined, { side: THREE.DoubleSide })); bowl.position.set(-0.75, 1.08, -1.1); root.add(bowl);
+  ["#ff3a4a", "#ffcf3a", "#2ec85a", "#ff8a2a"].forEach((c, i) => { const fu = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), toon(c)); fu.position.set(-0.8 + (i % 2) * 0.1, 1.0 + Math.floor(i / 2) * 0.06, -1.12 + (i % 2) * 0.04); root.add(fu); });
+  const pl2 = pottedPlant(0.55, "#ff6a9a"); pl2.position.set(0.75, 0.93, -1.3); root.add(pl2);
+  for (const x of [-0.3, 0.1]) { const pan = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.05, 16), toon("#c8843a")); pan.rotation.x = Math.PI / 2; pan.position.set(x + 1.3, 2.0, -1.5); root.add(pan); }
+  const ct = rbox(0.5, 0.9, 0.03, toon("#ff8ab0"), 0.02); ct.position.set(-2.15, 1.9, -1.46); root.add(ct);
   const clock = sign(0.7, "2:00 AM", "#1a1a24", RED, 600, 260); clock.mesh.position.set(1.4, 2.0, -1.5); root.add(clock.mesh);
   const win = rbox(1.0, 0.8, 0.05, toon("#0a1430"), 0.01); win.position.set(-1.6, 1.9, -1.5); root.add(win);
   const moon = new THREE.Mesh(new THREE.CircleGeometry(0.14, 24), glow("#fff4c8", 1.6)); moon.position.set(-1.4, 2.05, -1.46); root.add(moon);
@@ -495,6 +540,7 @@ export const sinkSet = (T0: number, T1: number): Set2 => {
   const spot = new THREE.SpotLight("#fff4c8", 30, 4, 0.45, 0.5, 1); root.add(spot, spot.target); spot.target.position.set(0, 0.4, -1.15);
   root.add(new THREE.HemisphereLight("#5a7ad8", "#2a1a3a", 0.9));
   const lamp = new THREE.PointLight("#ffd08a", 4, 6, 1.4); lamp.position.set(1.5, 2.4, 0.5); root.add(lamp);
+  const under = new THREE.PointLight("#ffe8b0", 2, 2.5, 1.5); under.position.set(0, 1.9, -1.1); root.add(under);
   return {
     root, light: "golden", bg: "#0a1430",
     update: (t, T) => {
@@ -515,7 +561,18 @@ const street = () => {
   const fl = rbox(16, 0.1, 10, toon("#d8d0c4"), 0.01); fl.position.set(0, -0.05, 0); root.add(fl);
   const road = rbox(16, 0.1, 3, toon("#3a3e48"), 0.01); road.position.set(0, -0.04, 3.6); root.add(road);
   const fronts = ["#ff6a3a", "#2ec88a", "#ffd23a", "#7a5aff", "#ff6a9a"];
-  fronts.forEach((c, i) => { const b = rbox(3, 4 + hash(i, 1) * 2, 1.5, toon(c), 0.03); b.position.set(-6 + i * 3, 2 + hash(i, 1), -2.6); root.add(b); const w = rbox(2, 1.4, 0.05, toon("#bfe4ff"), 0.02); w.position.set(-6 + i * 3, 1.2, -1.82); root.add(w); });
+  fronts.forEach((c, i) => {
+    const h = 4.5 + hash(i, 1) * 2.5, b = building(3, h, 1.5, c, i + 20); b.position.set(-6 + i * 3, 0, -2.6); root.add(b);
+    const base = rbox(3.02, 1.9, 1.52, toon(c), 0.03); base.position.set(-6 + i * 3, 0.95, -2.6); root.add(base);
+    const w = rbox(2, 1.3, 0.05, toon("#bfe4ff"), 0.02); w.position.set(-6 + i * 3 - 0.3, 1.0, -1.82); root.add(w);
+    const dr = rbox(0.6, 1.5, 0.05, toon("#2a3a5a"), 0.02); dr.position.set(-6 + i * 3 + 1.0, 0.75, -1.82); root.add(dr);
+    const aw = awning(2.9, ["#ff3a4a", "#2ec88a", "#3a8aff", "#ff8a2a", "#7a5aff"][i]); aw.position.set(-6 + i * 3, 1.95, -1.55); root.add(aw);
+  });
+  city(root, -9, 26, 14, 0); clouds(root, -14, 7, 22, 6);
+  for (const x of [-2.8, 2.8]) { const tr = tree(1.2); tr.position.set(x, 0, -0.9); root.add(tr); }
+  for (const x of [-4.6, 4.6]) { const lp2 = streetLamp(3.2); lp2.position.set(x, 0, 2.0); root.add(lp2); }
+  const bn = bench(); bn.position.set(2.2, 0, -1.2); root.add(bn);
+  for (const x of [-1.6, 1.6]) { const pp = pottedPlant(1.0, "#ffcf3a"); pp.position.set(x, 0, -1.5); root.add(pp); }
   const hire = sign(2.0, "HIRING: HUMANS", "#ffffff", "#c8203a", 1200, 300); hire.mesh.position.set(0, 2.9, -1.7); root.add(hire.mesh);
   dayLights(root, [3, 6, 5]);
   return { root, hire };
