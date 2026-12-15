@@ -1,30 +1,32 @@
-# What If AI Took Everybody's Job? (draft)
+# What If AI Took Every Job It's Better At? (draft v2)
 
-You show up to work in 2035 and a robot has your desk. Target length is 45–50 s: the analytics showed 90 s episodes stall at about 65% average viewed. Follows what-if/HOOK.md:
-- Rule 2: the stakes are in line 1 (a robot at your desk, wearing your name tag).
-- Rule 7: n02 is the hard change at about 0:05 (cut out to a whole city run by robots).
-- Rule 8: n02 opens a loop ("not even the craziest part"), which n05–n07 pay off.
-- Callback object: your name tag (n01, then n08 when the robot hands it back).
-- Loop: n09 ends on "still knows how?" and the video cuts straight back to the robot at your desk, with no fade.
+AI takes over the jobs it does better than people, and only the human jobs are left, so that's where everyone has to go. Target length is 45–50 s, because the analytics showed 90 s episodes stall at about 65% average viewed. Follows what-if/HOOK.md:
+- Rule 2: the stakes are in line 1 (half the jobs on Earth vanish overnight).
+- Rule 7: n02 is the hard change at about 0:05 (cut to robots doing every office, road and call-center job).
+- Rule 8: n03 opens a loop (a short list of jobs AI can't do), which n07 pays off.
+- Callback object: a little helper robot that takes your laptop in n02, then in n06 holds the flashlight while you fix the sink.
+- Loop: n09 ends with no fade and cuts straight back to the n01 opening.
 
-- **n01** What if you showed up to work, and a robot was literally sitting at your desk, wearing your name tag?
-- **n02** Because it's 2035, AI just took everybody's job, and that's not even the craziest part.
-- **n03** The cashier? Robot. The truck driver? Robot. Your doctor is an app that just says "drink water."
-- **n04** Even your boss got replaced. And the robot boss is honestly nicer.
-- **n05** Then one day, every robot in the city randomly freezes.
-- **n06** And nobody remembers how to do anything anymore. Except you.
-- **n07** So now you're the most important person on Earth. Your new job? Turning them off and on again.
-- **n08** And the robot at your desk hands your name tag back.
-- **n09** So, would you let AI do your job? Or be the last human who still knows how?
+- **n01** What if AI took every job it does better than you, and overnight, half the jobs on Earth just vanished?
+- **n02** Spreadsheets, driving, customer service. AI does it faster, and it never takes a lunch break.
+- **n03** But there's a short list of jobs AI literally can't do.
+- **n04** A robot can read an X-ray, but it can't hold your hand before surgery.
+- **n05** It can plan a lesson, but it can't tell when a kid's having a bad day.
+- **n06** And it's definitely not crawling under your sink at 2 a.m.
+- **n07** So the new dream jobs are nurses, teachers, plumbers, coaches. Real people, real hands.
+- **n08** And everyone still fighting robots for spreadsheet jobs? They're just losing.
+- **n09** So, would you train for a human job? Or try to out-work the robots?
 
-About 128 words, so roughly 48 s with the tight gaps.
+About 125 words, so roughly 48 s with the tight gaps.
 
 ## Visual notes (Remotion + three.js, same cel look as the school episode)
-- 0:00: an office, and a chunky, friendly robot in your chair, typing with 4 arms. Your name tag is on its chest. You're in the doorway holding a coffee.
-- n02: a hard cut to a city street full of robots: delivery bots, a robot crossing guard, screens everywhere. Bright, vivid colors.
-- n03: three fast cuts: a robot cashier, a truck with no driver, a phone screen that reads DRINK WATER.
-- n04: a robot boss hands you a cupcake and a pink slip.
-- n05: everything stops mid-motion. Red ERROR faces on every screen, and the city goes quiet.
-- n06–n07: you walk through the frozen city, unplug a robot and plug it back in. It reboots with a happy chime and the whole city lights up again. People cheer.
-- n08: back at the office, the robot peels off your name tag and gives it back with a little bow.
+- 0:00: a huge office floor where every desk flips at once from a person to a robot. Job tags pop and vanish over the city skyline. Big motion on frame 1.
+- n02: three fast cuts: robot arms on a spreadsheet wall, a driverless truck, a robot headset at a call center. The little helper robot grabs your laptop.
+- n03: everything dims and a glowing short list unrolls (the items are blurred so it stays a tease).
+- n04: a hospital. The robot scans the X-ray, then a nurse holds a nervous patient's hand.
+- n05: a classroom. The robot's screen is full of a lesson plan, and a teacher kneels next to a sad kid.
+- n06: night, a kitchen. You're under the sink with a wrench; the helper robot holds the flashlight and shrugs.
+- n07: a bright montage of nurse, teacher, plumber and coach, with "HIRING: HUMANS" signs going up.
+- n08: an office where people and robots race at spreadsheets. The robots win instantly, and the humans' screens go red.
+- n09: you, in work clothes, holding the wrench, with the helper robot beside you.
 - Original robot designs only: no real brands, logos, or people.
