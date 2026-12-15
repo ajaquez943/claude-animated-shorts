@@ -18,6 +18,7 @@ renders, QA) is unchanged: follow `../SKILL.md` from step 3 on, and use these fi
 | File | What it is |
 |---|---|
 | `HOOK.md` | **The first-10-seconds rules (mandatory).** Override the hook row in FORMAT.md |
+| `LOOK.md` | **Length (35-55 s, looping) and the dressed-set detail level (mandatory).** Override older lengths here and in FORMAT.md |
 | `FORMAT.md` | The script formula, beat timing and visual language for every What If short |
 | `MASCOT.md` | Who "You" is, the outfit, the power-glow rules, what never to draw |
 | `PREMISES.md` | 20 premises, each with the real-science catch and a source to verify |

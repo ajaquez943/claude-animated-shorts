@@ -1,6 +1,6 @@
 # What If You…? format
 
-> **Read HOOK.md first.** Its first-10-seconds rules override the hook row below.
+> **Read HOOK.md and LOOK.md first.** HOOK.md's first-10-seconds rules override the hook row below; LOOK.md's 35-55 s length and set-detail rules override the shape below.
 
 
 ## Shape (55-65 s, 200-235 words, ~3.7 words/s, voice from frame 1, ends on the last word)
