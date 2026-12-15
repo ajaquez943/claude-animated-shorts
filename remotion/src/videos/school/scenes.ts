@@ -66,7 +66,7 @@ export const growPlant = () => {
   set(1); return { group: g, set };
 };
 /** a floating balance tag over someone's head (billboard card). draw(n, col) */
-const tagCard = () => {
+export const tagCard = () => {
   const c = new Card(0.62, { dw: 640, dh: 220, ax: 320, ay: 220, res: 1 });
   return {
     mesh: c.mesh,
@@ -81,9 +81,9 @@ const tagCard = () => {
     }),
   };
 };
-const bb = (o: THREE.Object3D, c: Cam2) => o.lookAt(c.pos[0], o.getWorldPosition(new THREE.Vector3()).y, c.pos[2]);
+export const bb = (o: THREE.Object3D, c: Cam2) => o.lookAt(c.pos[0], o.getWorldPosition(new THREE.Vector3()).y, c.pos[2]);
 /** a sheet of paper card (bill, paycheck, text) */
-const sheet = (w: number, dw: number, dh: number) => new Card(w, { dw, dh, ax: dw / 2, ay: dh / 2, res: 1 });
+export const sheet = (w: number, dw: number, dh: number) => new Card(w, { dw, dh, ax: dw / 2, ay: dh / 2, res: 1 });
 const bill = (g: CanvasRenderingContext2D, title: string, amt: string, col: string) => {
   g.fillStyle = "#fbfaf4"; g.fillRect(0, 0, 400, 520); g.strokeStyle = INK; g.lineWidth = 10; g.strokeRect(5, 5, 390, 510);
   g.fillStyle = col; g.fillRect(5, 5, 390, 110); g.fillStyle = "#ffffff"; g.font = `900 60px ${FNT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(title, 200, 62);
@@ -142,9 +142,9 @@ export const classroom = (o: { plants?: boolean; tags?: boolean; wall?: string }
   const fill = new THREE.PointLight("#ffffff", 3, 9, 1.2); fill.position.set(1, 2.8, 3.5); root.add(fill);
   return { root, seats, you: seats[10], quiet: seats[15], teacher, board, door };
 };
-const seatPose = (s: Seat, T: number, extra: Partial<Pose> = {}) =>
+export const seatPose = (s: Seat, T: number, extra: Partial<Pose> = {}) =>
   s.rig.pose({ T, sit: 1, seat: 0.46, nod: 0.08, look: Math.sin(T * 0.7 + s.x * 3) * 0.15, ...extra });
-const chalk = (g: CanvasRenderingContext2D) => { g.clearRect(0, 0, 1700, 660); g.textAlign = "center"; g.textBaseline = "middle"; g.lineCap = "round"; };
+export const chalk = (g: CanvasRenderingContext2D) => { g.clearRect(0, 0, 1700, 660); g.textAlign = "center"; g.textBaseline = "middle"; g.lineCap = "round"; };
 
 // ================================================================ n01 hook: a stack of real bills slams on your desk
 export const hookSet = (T0: number, SLAM: number, T1: number): Set2 => {

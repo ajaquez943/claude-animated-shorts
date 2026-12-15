@@ -18,6 +18,8 @@ import { TOTAL as PH_TOTAL } from "./videos/pearl/story";
 import { Kaiju } from "./videos/kaiju/Kaiju";
 import { Satoshi } from "./videos/satoshi/Satoshi";
 import { School } from "./videos/school/School";
+import { AiJobs } from "./videos/ai-jobs/AiJobs";
+import { TOTAL as AI_TOTAL } from "./videos/ai-jobs/story";
 import { TOTAL as SC_TOTAL } from "./videos/school/story";
 import { Monster } from "./videos/monster/Monster";
 import { TOTAL as MO_TOTAL } from "./videos/monster/story";
@@ -44,6 +46,7 @@ export const Root: React.FC = () => (
     <Composition id="Monster" component={Monster} durationInFrames={MO_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Satoshi" component={Satoshi} durationInFrames={SN_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="School" component={School} durationInFrames={SC_TOTAL} fps={FPS} width={1080} height={1920} />
+    <Composition id="AiJobs" component={AiJobs} durationInFrames={AI_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Kaiju" component={Kaiju} durationInFrames={KJ_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Titan" component={Titan} durationInFrames={AT_TOTAL} fps={FPS} width={1080} height={1920} />
     <Composition id="Married" component={Married} durationInFrames={MC_TOTAL} fps={FPS} width={1080} height={1920} />
