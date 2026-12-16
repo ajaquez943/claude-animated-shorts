@@ -1,0 +1,870 @@
+[
+{
+"i": 0,
+"text": "What if you woke up one day,",
+"start": 0.04,
+"end": 2.54,
+"words": [
+{
+"t": "What",
+"hl": null
+},
+{
+"t": "if",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "woke",
+"hl": null
+},
+{
+"t": "up",
+"hl": null
+},
+{
+"t": "one",
+"hl": null
+},
+{
+"t": "day,",
+"hl": null
+}
+]
+},
+{
+"i": 1,
+"text": "and you could randomly hear",
+"start": 2.54,
+"end": 4.33,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "could",
+"hl": null
+},
+{
+"t": "randomly",
+"hl": null
+},
+{
+"t": "hear",
+"hl": null
+}
+]
+},
+{
+"i": 2,
+"text": "everyone's thoughts?",
+"start": 4.33,
+"end": 5.04,
+"words": [
+{
+"t": "everyone's",
+"hl": null
+},
+{
+"t": "thoughts?",
+"hl": null
+}
+]
+},
+{
+"i": 3,
+"text": "At first,",
+"start": 4.63,
+"end": 5.34,
+"words": [
+{
+"t": "At",
+"hl": null
+},
+{
+"t": "first,",
+"hl": null
+}
+]
+},
+{
+"i": 4,
+"text": "you think you're going crazy.",
+"start": 5.34,
+"end": 7.13,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "think",
+"hl": null
+},
+{
+"t": "you're",
+"hl": null
+},
+{
+"t": "going",
+"hl": null
+},
+{
+"t": "crazy.",
+"hl": null
+}
+]
+},
+{
+"i": 5,
+"text": "Your dog is literally",
+"start": 7.13,
+"end": 8.55,
+"words": [
+{
+"t": "Your",
+"hl": null
+},
+{
+"t": "dog",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "literally",
+"hl": null
+}
+]
+},
+{
+"i": 6,
+"text": "thinking about bacon.",
+"start": 8.55,
+"end": 9.63,
+"words": [
+{
+"t": "thinking",
+"hl": null
+},
+{
+"t": "about",
+"hl": null
+},
+{
+"t": "bacon.",
+"hl": null
+}
+]
+},
+{
+"i": 7,
+"text": "Then at school,",
+"start": 8.85,
+"end": 9.93,
+"words": [
+{
+"t": "Then",
+"hl": null
+},
+{
+"t": "at",
+"hl": null
+},
+{
+"t": "school,",
+"hl": null
+}
+]
+},
+{
+"i": 8,
+"text": "the girl you like",
+"start": 9.93,
+"end": 11.35,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "girl",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "like",
+"hl": null
+}
+]
+},
+{
+"i": 9,
+"text": "smiles and says hi.",
+"start": 11.35,
+"end": 12.78,
+"words": [
+{
+"t": "smiles",
+"hl": null
+},
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "says",
+"hl": null
+},
+{
+"t": "hi.",
+"hl": null
+}
+]
+},
+{
+"i": 10,
+"text": "But in her head?",
+"start": 12.78,
+"end": 14.21,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "her",
+"hl": null
+},
+{
+"t": "head?",
+"hl": null
+}
+]
+},
+{
+"i": 11,
+"text": "\"He's chopped.\"",
+"start": 14.21,
+"end": 14.93,
+"words": [
+{
+"t": "\"He's",
+"hl": null
+},
+{
+"t": "chopped.\"",
+"hl": null
+}
+]
+},
+{
+"i": 12,
+"text": "And right then,",
+"start": 13.8,
+"end": 14.87,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "right",
+"hl": null
+},
+{
+"t": "then,",
+"hl": null
+}
+]
+},
+{
+"i": 13,
+"text": "this other girl walks by,",
+"start": 14.87,
+"end": 16.65,
+"words": [
+{
+"t": "this",
+"hl": null
+},
+{
+"t": "other",
+"hl": null
+},
+{
+"t": "girl",
+"hl": null
+},
+{
+"t": "walks",
+"hl": null
+},
+{
+"t": "by,",
+"hl": null
+}
+]
+},
+{
+"i": 14,
+"text": "and you hear her think,",
+"start": 16.65,
+"end": 18.44,
+"words": [
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "hear",
+"hl": null
+},
+{
+"t": "her",
+"hl": null
+},
+{
+"t": "think,",
+"hl": null
+}
+]
+},
+{
+"i": 15,
+"text": "\"He's actually so cute.\"",
+"start": 18.44,
+"end": 19.87,
+"words": [
+{
+"t": "\"He's",
+"hl": null
+},
+{
+"t": "actually",
+"hl": null
+},
+{
+"t": "so",
+"hl": null
+},
+{
+"t": "cute.\"",
+"hl": null
+}
+]
+},
+{
+"i": 16,
+"text": "But you don't even notice her.",
+"start": 19.1,
+"end": 21.24,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "don't",
+"hl": null
+},
+{
+"t": "even",
+"hl": null
+},
+{
+"t": "notice",
+"hl": null
+},
+{
+"t": "her.",
+"hl": null
+}
+]
+},
+{
+"i": 17,
+"text": "Because \"chopped\"",
+"start": 21.24,
+"end": 21.95,
+"words": [
+{
+"t": "Because",
+"hl": null
+},
+{
+"t": "\"chopped\"",
+"hl": null
+}
+]
+},
+{
+"i": 18,
+"text": "is just stuck in your head.",
+"start": 21.95,
+"end": 24.1,
+"words": [
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "just",
+"hl": null
+},
+{
+"t": "stuck",
+"hl": null
+},
+{
+"t": "in",
+"hl": null
+},
+{
+"t": "your",
+"hl": null
+},
+{
+"t": "head.",
+"hl": null
+}
+]
+},
+{
+"i": 19,
+"text": "So you start working out.",
+"start": 23.68,
+"end": 25.47,
+"words": [
+{
+"t": "So",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "start",
+"hl": null
+},
+{
+"t": "working",
+"hl": null
+},
+{
+"t": "out.",
+"hl": null
+}
+]
+},
+{
+"i": 20,
+"text": "Every single day.",
+"start": 25.47,
+"end": 26.54,
+"words": [
+{
+"t": "Every",
+"hl": null
+},
+{
+"t": "single",
+"hl": null
+},
+{
+"t": "day.",
+"hl": null
+}
+]
+},
+{
+"i": 21,
+"text": "For a whole year.",
+"start": 26.54,
+"end": 27.97,
+"words": [
+{
+"t": "For",
+"hl": null
+},
+{
+"t": "a",
+"hl": null
+},
+{
+"t": "whole",
+"hl": null
+},
+{
+"t": "year.",
+"hl": null
+}
+]
+},
+{
+"i": 22,
+"text": "And when you walk",
+"start": 27.55,
+"end": 28.98,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "when",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "walk",
+"hl": null
+}
+]
+},
+{
+"i": 23,
+"text": "back into school,",
+"start": 28.98,
+"end": 30.05,
+"words": [
+{
+"t": "back",
+"hl": null
+},
+{
+"t": "into",
+"hl": null
+},
+{
+"t": "school,",
+"hl": null
+}
+]
+},
+{
+"i": 24,
+"text": "the girl who called you chopped",
+"start": 30.05,
+"end": 32.2,
+"words": [
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "girl",
+"hl": null
+},
+{
+"t": "who",
+"hl": null
+},
+{
+"t": "called",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "chopped",
+"hl": null
+}
+]
+},
+{
+"i": 25,
+"text": "stops and thinks,",
+"start": 32.2,
+"end": 33.27,
+"words": [
+{
+"t": "stops",
+"hl": null
+},
+{
+"t": "and",
+"hl": null
+},
+{
+"t": "thinks,",
+"hl": null
+}
+]
+},
+{
+"i": 26,
+"text": "\"Wait... who is that?\"",
+"start": 33.27,
+"end": 34.7,
+"words": [
+{
+"t": "\"Wait...",
+"hl": null
+},
+{
+"t": "who",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "that?\"",
+"hl": null
+}
+]
+},
+{
+"i": 27,
+"text": "But the other girl?",
+"start": 33.57,
+"end": 35.0,
+"words": [
+{
+"t": "But",
+"hl": null
+},
+{
+"t": "the",
+"hl": null
+},
+{
+"t": "other",
+"hl": null
+},
+{
+"t": "girl?",
+"hl": null
+}
+]
+},
+{
+"i": 28,
+"text": "Same thought as day one.",
+"start": 35.0,
+"end": 36.78,
+"words": [
+{
+"t": "Same",
+"hl": null
+},
+{
+"t": "thought",
+"hl": null
+},
+{
+"t": "as",
+"hl": null
+},
+{
+"t": "day",
+"hl": null
+},
+{
+"t": "one.",
+"hl": null
+}
+]
+},
+{
+"i": 29,
+"text": "\"He's actually so cute.\"",
+"start": 36.78,
+"end": 38.21,
+"words": [
+{
+"t": "\"He's",
+"hl": null
+},
+{
+"t": "actually",
+"hl": null
+},
+{
+"t": "so",
+"hl": null
+},
+{
+"t": "cute.\"",
+"hl": null
+}
+]
+},
+{
+"i": 30,
+"text": "And this time,",
+"start": 37.8,
+"end": 38.87,
+"words": [
+{
+"t": "And",
+"hl": null
+},
+{
+"t": "this",
+"hl": null
+},
+{
+"t": "time,",
+"hl": null
+}
+]
+},
+{
+"i": 31,
+"text": "you actually listen.",
+"start": 38.87,
+"end": 39.94,
+"words": [
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "actually",
+"hl": null
+},
+{
+"t": "listen.",
+"hl": null
+}
+]
+},
+{
+"i": 32,
+"text": "So, would you want to hear",
+"start": 39.88,
+"end": 42.03,
+"words": [
+{
+"t": "So,",
+"hl": null
+},
+{
+"t": "would",
+"hl": null
+},
+{
+"t": "you",
+"hl": null
+},
+{
+"t": "want",
+"hl": null
+},
+{
+"t": "to",
+"hl": null
+},
+{
+"t": "hear",
+"hl": null
+}
+]
+},
+{
+"i": 33,
+"text": "what people really think of you?",
+"start": 42.03,
+"end": 44.17,
+"words": [
+{
+"t": "what",
+"hl": null
+},
+{
+"t": "people",
+"hl": null
+},
+{
+"t": "really",
+"hl": null
+},
+{
+"t": "think",
+"hl": null
+},
+{
+"t": "of",
+"hl": null
+},
+{
+"t": "you?",
+"hl": null
+}
+]
+},
+{
+"i": 34,
+"text": "Or is it better",
+"start": 44.17,
+"end": 45.6,
+"words": [
+{
+"t": "Or",
+"hl": null
+},
+{
+"t": "is",
+"hl": null
+},
+{
+"t": "it",
+"hl": null
+},
+{
+"t": "better",
+"hl": null
+}
+]
+},
+{
+"i": 35,
+"text": "not knowing?",
+"start": 45.6,
+"end": 46.31,
+"words": [
+{
+"t": "not",
+"hl": null
+},
+{
+"t": "knowing?",
+"hl": null
+}
+]
+}
+]
