@@ -10,7 +10,7 @@ import { KIDS, bb } from "../school/scenes";
 import { bench, city, clouds, deskMug, motes, pendant, poster, pottedPlant, rug, shelf, streetLamp, tree, wallClock } from "../ai-jobs/decor";
 
 type V3 = [number, number, number];
-const cam = (pos: V3, look: V3, fov = 40, focus?: number, cInf = 2): Cam2 => ({ pos, look, fov, focus, cInf });
+const cam = (pos: V3, look: V3, fov = 40, focus?: number, cInf = 0.8): Cam2 => ({ pos, look, fov, focus, cInf });
 const fq = (T: number) => Math.round(T * 30);
 const pop = (T: number, at: number, d = 0.35) => { const k = Math.max(0, Math.min(1, (T - at) / d)); return k <= 0 ? 0 : k >= 1 ? 1 : ease(k) + 0.25 * Math.sin(k * Math.PI) * (1 - k) * 2; };
 const INK = "#16121a", RED = "#ff3a4a", PINK = "#ff8ab8";
@@ -129,7 +129,7 @@ export const bedroomSet = (T0: number, C1: number, C2: number, P: number, DOG: n
     root: b.root, light: "day", bg: "#6ab8ff",
     update: (t, T) => {
       const panic = T > P;
-      you.pose({ T, sit: 1, seat: 0.5, face: T < C1 ? "flat" : "shock", armsUp: T > P && T < DOG ? 0.5 + 0.05 * Math.sin(T * 9) : 0, look: panic ? Math.sin(T * 3) * 0.6 : 0, nod: T < C1 ? 0.15 : -0.05, talk: 0 });
+      you.pose({ T, sit: 1, seat: 0.5, face: T < C1 ? "flat" : "shock", armsUp: T > P && T < DOG ? 0.95 : 0, look: panic ? Math.sin(T * 3) * 0.6 : 0, nod: T < C1 ? 0.15 : -0.05, talk: 0 });
       flood.forEach(({ c, i }) => {
         const st = T0 + 0.2 + i * 0.12, k = Math.max(0, T - st);
         c.mesh.visible = k > 0 && T < DOG;
@@ -181,11 +181,12 @@ const hallway = (later = false) => {
   for (let i = 0; i < 3; i++) { const mul = rbox(0.06, 3.2, 0.16, toon("#ffffff"), 0.01); mul.position.set(-1.1 + i * 1.1, 1.6, -11.95); root.add(mul); }
   const trophy = rbox(0.4, 1.4, 1.2, new THREE.MeshToonMaterial({ color: "#bfe4ff", transparent: true, opacity: 0.55 }), 0.02); trophy.position.set(-1.98, 0.95, -3.4); root.add(trophy);
   for (let i = 0; i < 3; i++) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.04, 0.2, 12), glow("#ffcf3a", 1.1)); cup.position.set(-1.98, 0.9 + (i % 2) * 0.4, -3.75 + i * 0.35); root.add(cup); }
-  for (let z = 6; z > -12; z -= 3) { const pd = pendant(0.5, "#ffffff"); pd.position.set(0, 3.7, z); root.add(pd); }
+  const ceil = rbox(4.7, 0.12, 20, toon("#f6f4ee"), 0.01); ceil.position.set(0, 3.26, -2); root.add(ceil);
+  for (let i = 0; i < 7; i++) { const lp = rbox(1.2, 0.03, 0.45, glow("#ffffff", 1.3), 0.01); lp.position.set(0, 3.19, 6 - i * 3); root.add(lp); }
   const fount = rbox(0.35, 0.3, 0.4, toon("#c8ccd6"), 0.03); fount.position.set(2.0, 0.9, -2.9); root.add(fount);
   const pp = pottedPlant(1.3, "#ff6a3a"); pp.position.set(-1.8, 0, -10.8); root.add(pp); const pp2 = pottedPlant(1.3, "#3a8aff"); pp2.position.set(1.8, 0, -10.8); root.add(pp2);
   // background students with their own little thoughts
-  const extras = [[-1.3, -5.2, 0.6], [1.2, -6.4, -2.4], [-0.9, -8.6, 2.6], [1.4, -3.6, -1.8]].map(([x, z, ry], i) => {
+  const extras = [[-1.3, -5.2, 0.6], [1.2, -6.4, -2.4], [-0.9, -8.6, 2.6], later ? [-1.4, -7.2, 1.4] : [1.4, -3.6, -1.8]].map(([x, z, ry], i) => {
     const p = makePerson(KIDS[(i * 2 + 1) % KIDS.length]); p.root.position.set(x, 0, z); p.root.rotation.y = ry; root.add(p.root);
     const th = thought(0.45); th.draw(`e${i}`, (g) => drawThought(g, ["PIZZA?", "SO TIRED", "TEST??", "LOL"][i])); th.mesh.position.set(x + 0.1, 1.95, z); root.add(th.mesh);
     return { p, th, i };
@@ -211,17 +212,17 @@ export const hallDay1Set = (T0: number, HI: number, BUT: number, OTHER_AT: numbe
   const other = makePerson(OTHER); h.root.add(other.root);
   const books = rbox(0.24, 0.08, 0.3, toon("#ff3a4a"), 0.02); other.hand.add(books); books.position.set(0, -0.05, 0.06);
   const hi = speech(0.6, "HI!"); hi.mesh.position.set(-1.2, 1.75, 0.05); h.root.add(hi.mesh);
-  const chop = thought(1.0); chop.draw("c", (g) => drawThought(g, "HE'S\nCHOPPED", { text: RED })); chop.mesh.position.set(-1.35, 1.85, -0.1); h.root.add(chop.mesh);
+  const chop = thought(0.85); chop.draw("c", (g) => drawThought(g, "HE'S\nCHOPPED", { text: RED })); chop.mesh.position.set(-1.5, 1.93, -0.06); h.root.add(chop.mesh);
   const cute = thought(1.05); cute.draw("q", (g) => drawThought(g, "HE'S ACTUALLY\nSO CUTE", { fill: "#ffe0ee", ink: "#c8306a", text: "#c8306a" })); h.root.add(cute.mesh);
   const ghost = thought(0.7); ghost.draw("g", (g) => drawThought(g, "CHOPPED", { fill: "#e8e4f4", text: RED })); h.root.add(ghost.mesh);
   return {
     root: h.root, light: "day", bg: "#6ab8ff",
     update: (t, T) => {
       // you walk up the hall and stop in front of her; at n05 you turn and walk away, head down
-      let wph = walkTo(you, T, [0.3, 4.0], [-0.55, 0.45], T0, HI - 0.1);
+      let wph = walkTo(you, T, [0.3, 4.0], [-0.55, 0.45], T0 - 1.2, HI - 0.1, 1.2);
       if (T < N05) { if (T >= HI - 0.1) you.root.rotation.y = -Math.PI / 2 - 0.5; }
       else wph = walkTo(you, T, [-0.55, 0.45], [0.4, -6.0], N05 + 0.2, T1 + 1.5, 0.7);
-      const hurt = T > BUT + 0.5;
+      const MID = BUT + (OTHER_AT - BUT) * 0.6, hurt = T > MID;
       you.pose({ T, walk: wph, walkAmt: wph ? 1 : 0, face: T < HI ? "smile" : hurt ? "shock" : "grin", nod: T > N05 ? 0.4 : 0, pocket: T > N05 ? 1 : 0 });
       crush.pose({ T, face: "grin", reach: T > HI && T < HI + 1.2 ? 0.6 : 0, point: 0, talk: T > HI && T < HI + 0.6 ? 1 : 0, look: 0.2 });
       crush.root.position.set(-1.45, 0, 0); crush.root.rotation.y = Math.PI / 2 - 0.2;
@@ -235,7 +236,8 @@ export const hallDay1Set = (T0: number, HI: number, BUT: number, OTHER_AT: numbe
       let c: Cam2;
       if (T < HI) c = camLerp(cam([0.6, 1.5, 6.4], [-0.3, 1.3, 1.0], 46, 5.6), cam([0.5, 1.45, 5.2], [-0.4, 1.35, 0.6], 46, 4.6), ease(ramp(T, T0, HI)));
       else if (T < BUT) c = camLerp(cam([0.4, 1.55, 1.6], [-1.3, 1.5, 0.0], 44, 2.0), cam([0.25, 1.55, 1.35], [-1.3, 1.55, 0.0], 44, 1.8), ease(ramp(T, HI, BUT)));
-      else if (T < OTHER_AT) c = camLerp(cam([-1.05, 1.55, -1.3], [-0.5, 1.6, 0.6], 50, 2.0), cam([-1.0, 1.6, -1.1], [-0.45, 1.7, 0.6], 50, 1.8), ease(ramp(T, BUT, OTHER_AT)));
+      else if (T < MID) c = camLerp(cam([0.5, 1.75, -1.45], [-1.55, 1.55, -0.25], 50, 2.3), cam([0.35, 1.75, -1.25], [-1.55, 1.58, -0.25], 50, 2.1), ease(ramp(T, BUT, MID)));
+      else if (T < OTHER_AT) c = camLerp(cam([-1.05, 1.55, -1.3], [-0.5, 1.6, 0.6], 50, 2.0), cam([-1.0, 1.6, -1.1], [-0.45, 1.7, 0.6], 50, 1.8), ease(ramp(T, MID, OTHER_AT)));
       else if (T < N05) c = camLerp(cam([-1.2, 1.5, -1.8], [0.6, 1.5, 1.2], 50, 2.6), cam([-1.1, 1.5, -1.5], [0.6, 1.55, 1.5], 50, 2.4), ease(ramp(T, OTHER_AT, N05)));
       else c = camLerp(cam([0.2, 1.7, -8.2], [0.0, 1.3, -1.0], 44, 6.5), cam([0.2, 1.65, -8.0], [0.2, 1.3, -2.6], 44, 5.0), ease(ramp(T, N05, T1)));
       [hi, chop, cute, ghost].forEach((x) => bb(x.mesh, c)); extrasPose(h, T, c);
@@ -250,16 +252,18 @@ export const workoutSet = (T0: number, B: number, C: number, T1: number): Set2 =
   root.add(backdrop("#ffb06a", "#ffe8c8"));
   // A: garage gym
   const A = new THREE.Group(); root.add(A);
-  const fA = rbox(7, 0.1, 6, toon("#3a3e48"), 0.01); fA.position.y = -0.05; A.add(fA);
-  const mats = rbox(3, 0.02, 2, toon("#2a2c33"), 0.005); mats.position.set(0, 0.01, 0); A.add(mats);
+  const fA = rbox(7, 0.1, 6, toon("#b8c0d0"), 0.01); fA.position.y = -0.05; A.add(fA);
+  const mats = rbox(3, 0.02, 2, toon("#3a8aff"), 0.005); mats.position.set(0, 0.01, 0); A.add(mats);
   const wA = rbox(7, 3.2, 0.15, toon("#ff6a3a"), 0.01); wA.position.set(0, 1.6, -1.8); A.add(wA);
-  const mirror = rbox(2.2, 1.6, 0.04, toon("#bfe4ff"), 0.01); mirror.position.set(0.6, 1.5, -1.7); A.add(mirror);
+  const mirror = rbox(2.2, 1.6, 0.04, toon("#a8d8ff"), 0.01); mirror.position.set(0.6, 1.5, -1.7); A.add(mirror);
+  const mf = rbox(2.3, 1.7, 0.03, toon("#16121a"), 0.01); mf.position.set(0.6, 1.5, -1.72); A.add(mf);
+  for (const [dx, w] of [[-0.3, 0.12], [0.0, 0.05], [0.5, 0.09]]) { const sh = rbox(w, 1.9, 0.01, glow("#ffffff", 1.0), 0.002); sh.position.set(0.6 + dx, 1.5, -1.67); sh.rotation.z = 0.6; sh.scale.y = 0.75; A.add(sh); }
   const rack = rbox(1.4, 0.06, 0.4, toon("#16121a"), 0.01); rack.position.set(-1.9, 0.6, -1.4); A.add(rack);
   for (let i = 0; i < 5; i++) { const db = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 12), toon(["#ff3a4a", "#3a8aff", "#ffcf3a", "#2ec88a", "#7a5aff"][i])); db.rotation.z = Math.PI / 2; db.position.set(-2.45 + i * 0.27, 0.7, -1.4); A.add(db); }
-  const bag = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.0, 16), toon("#ff3a4a")); bag.position.set(2.2, 1.3, -0.8); A.add(bag);
-  const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.2, 6), toon("#c8ccd6")); chain.position.set(2.2, 2.4, -0.8); A.add(chain);
+  const bag = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.0, 16), toon("#ff3a4a")); bag.position.set(-3.0, 1.3, -0.9); A.add(bag);
+  const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.2, 6), toon("#c8ccd6")); chain.position.set(-3.0, 2.4, -0.9); A.add(chain);
   const nd = poster(0.75, "NO DAYS OFF", "#16121a", "#ffcf3a", "bolt"); nd.mesh.position.set(-0.9, 2.1, -1.7); A.add(nd.mesh);
-  const cal = new Card(0.8, { dw: 500, dh: 560, ax: 250, ay: 280, res: 0.7 }); cal.mesh.position.set(2.0, 2.2, -1.7); A.add(cal.mesh);
+  const cal = new Card(1.0, { dw: 500, dh: 560, ax: 250, ay: 280, res: 0.7 }); cal.mesh.position.set(2.3, 1.9, -1.7); A.add(cal.mesh);
   const you = makePerson(YOU_GYM); you.root.position.set(0.2, 0, 0); A.add(you.root);
   const dumb = new THREE.Group(); const dbar = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.22, 8), toon("#c8ccd6")); dbar.rotation.z = Math.PI / 2; dumb.add(dbar); for (const sx of [-1, 1]) { const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 12), toon("#16121a")); pl.rotation.z = Math.PI / 2; pl.position.x = sx * 0.1; dumb.add(pl); } you.hand.add(dumb);
   const sweat = Array.from({ length: 5 }, (_, i) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), glow("#9ad8ff", 1.2)); s.scale.y = 1.5; A.add(s); return { s, i }; });
@@ -280,8 +284,8 @@ export const workoutSet = (T0: number, B: number, C: number, T1: number): Set2 =
   return {
     root, light: "day", bg: "#ffb06a",
     update: (t, T) => {
-      const rep = Math.sin(T * 7);
-      you.pose({ T, armsUp: 0.55 + 0.4 * rep, face: rep > 0.3 ? "shock" : "flat", nod: -0.05 });
+      const rep = Math.sin(T * 4.4), sq = 0.4 * (1 - Math.cos(T * 4.4));
+      you.pose({ T, sit: sq, seat: 0.45, armsUp: 0.48, lean: 0.12 * sq, face: sq > 0.5 ? "shock" : "flat", nod: -0.05 });
       you.root.scale.setScalar(1 + 0.08 * ramp(T, T0, T1));
       sweat.forEach(({ s, i }) => { const k = ((T * 1.3 + i * 0.2) % 1); s.position.set(0.2 + (i - 2) * 0.06, 1.75 - k * 0.6, 0.12); s.visible = T > C - 0.2; });
       const m = T < C ? 0 : Math.min(11, Math.floor((T - C) / ((T1 - C) / 12)));
@@ -290,9 +294,9 @@ export const workoutSet = (T0: number, B: number, C: number, T1: number): Set2 =
       runner.pose({ T, walk: T * 2.6, walkAmt: 1, face: "grin", lean: 0.15 });
       dust(T);
       let c: Cam2;
-      if (T < B) c = camLerp(cam([1.4, 1.4, 2.6], [0.2, 1.3, -0.2], 46, 2.6), cam([1.1, 1.35, 2.1], [0.2, 1.35, -0.2], 46, 2.1), ease(ramp(T, T0, B)));
+      if (T < B) c = camLerp(cam([2.7, 1.55, 2.0], [0.2, 0.95, -0.1], 50, 3.2), cam([2.4, 1.5, 1.7], [0.2, 0.95, -0.1], 50, 2.8), ease(ramp(T, T0, B)));
       else if (T < C) c = cam([60.9, 1.1, rz - 2.4], [60.2, 1.3, rz + 0.5], 50, 2.4);
-      else c = camLerp(cam([1.0, 1.7, 2.4], [1.3, 1.8, -1.2], 48, 3.2), cam([1.4, 1.9, 1.4], [1.7, 2.0, -1.6], 48, 2.4), ease(ramp(T, C, T1)));
+      else c = camLerp(cam([1.9, 1.85, 0.6], [2.25, 1.9, -1.7], 42, 2.3), cam([2.05, 1.88, 0.1], [2.3, 1.9, -1.7], 42, 1.8), ease(ramp(T, C, T1)));
       return c;
     },
   };
@@ -305,9 +309,9 @@ export const hallYearSet = (T0: number, FREEZE: number, N08: number, N09: number
   const crush = makePerson(CRUSH); crush.root.position.set(-1.45, 0, -1.0); crush.root.rotation.y = Math.PI / 2; h.root.add(crush.root);
   const other = makePerson(OTHER); other.root.position.set(1.45, 0, -2.6); other.root.rotation.y = -Math.PI / 2; h.root.add(other.root);
   const books = rbox(0.24, 0.08, 0.3, toon("#ff3a4a"), 0.02); other.hand.add(books); books.position.set(0, -0.05, 0.06);
-  const wait = thought(1.05); wait.draw("w", (g) => drawThought(g, "WAIT...\nWHO IS THAT?", { text: "#2a6ad8" })); wait.mesh.position.set(-1.6, 2.0, -1.1); h.root.add(wait.mesh);
-  const cute = thought(1.05); cute.draw("q", (g) => drawThought(g, "HE'S ACTUALLY\nSO CUTE", { fill: "#ffe0ee", ink: "#c8306a", text: "#c8306a" })); cute.mesh.position.set(1.4, 1.95, -2.55); h.root.add(cute.mesh);
-  const hearts = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), glow(PINK, 1.6)); h.root.add(m); return { m, i }; });
+  const wait = thought(1.05); wait.draw("w", (g) => drawThought(g, "WAIT...\nWHO IS THAT?", { text: "#2a6ad8" })); wait.mesh.position.set(-1.65, 1.95, -1.15); h.root.add(wait.mesh);
+  const cute = thought(0.85); cute.draw("q", (g) => drawThought(g, "HE'S ACTUALLY\nSO CUTE", { fill: "#ffe0ee", ink: "#c8306a", text: "#c8306a" })); cute.mesh.position.set(1.3, 1.92, -2.7); h.root.add(cute.mesh);
+  const hearts = Array.from({ length: 8 }, (_, i) => { const hc = new Card(0.13 + 0.04 * (i % 3), { dw: 120, dh: 110, ax: 60, ay: 55, res: 1 }); hc.draw("h", (g) => { g.fillStyle = i % 2 ? "#ff4a8a" : PINK; g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.moveTo(60, 100); g.bezierCurveTo(-10, 50, 15, -5, 60, 30); g.bezierCurveTo(105, -5, 130, 50, 60, 100); g.fill(); g.stroke(); }); h.root.add(hc.mesh); return { m: hc.mesh, i }; });
   const shine = motes(h.root, 30, [1.4, 2.4, 1.4], [0, 1.2, 2.5], "#fff2c0");
   return {
     root: h.root, light: "day", bg: "#6ab8ff",
@@ -315,22 +319,28 @@ export const hallYearSet = (T0: number, FREEZE: number, N08: number, N09: number
       // slow-motion walk in from the doors, past her, then over to the other girl's locker
       let ph = 0;
       if (T < N09) ph = walkTo(you, T, [0.0, 6.0], [0.0, 0.2], T0, N08 + 0.4, 0.55);
-      else ph = walkTo(you, T, [0.0, 0.2], [0.85, -2.45], N09, N09 + 1.6, 0.8);
-      if (T > N09 + 1.6) you.root.rotation.y = Math.PI / 2 + 0.3;
-      you.pose({ T, walk: ph, walkAmt: ph ? 1 : 0, face: T > N09 + 1.2 ? "grin" : "smile", look: T > FREEZE && T < N08 ? 0.15 : 0, nod: -0.03 });
-      crush.pose({ T, face: T > FREEZE + 0.2 ? "shock" : "smile", look: T > FREEZE ? 0.6 : 0, lean: T > FREEZE ? -0.08 : 0 });
+      else ph = walkTo(you, T, [0.0, 0.2], [0.9, -2.5], N09, N09 + 2.0, 1.0);
+      if (T > N09 + 2.0) you.root.rotation.y = Math.PI / 2 - 0.45;
+      // she turns her head and body to follow you as you pass
+      const cx = -1.45, cz = -1.0, faceYou = Math.atan2(you.root.position.x - cx, you.root.position.z - cz);
+      crush.root.rotation.y = THREE.MathUtils.lerp(Math.PI / 2, Math.min(1.3, faceYou), ease(ramp(T, FREEZE - 0.3, FREEZE + 0.4)));
+      // the other girl turns toward you when you come over
+      const ox = 1.45, oz = -2.6, toYou = Math.atan2(you.root.position.x - ox, you.root.position.z - oz);
+      other.root.rotation.y = T > N09 + 2.0 ? -Math.PI / 2 + 0.45 : THREE.MathUtils.lerp(-Math.PI / 2, toYou, ease(ramp(T, N08 - 0.4, N08 + 0.3)));
+      you.pose({ T, walk: ph, walkAmt: ph ? 1 : 0, face: T > N09 + 1.2 ? "grin" : "smile", look: 0, nod: -0.03 });
+      crush.pose({ T, face: T > FREEZE + 0.2 ? "shock" : "smile", look: 0, nod: -0.05, lean: T > FREEZE ? -0.06 : 0 });
       wait.mesh.visible = T > FREEZE && T < N09 + 1.0; wait.mesh.scale.setScalar(pop(T, FREEZE + 0.15, 0.35));
-      other.pose({ T, face: T > N09 + 1.2 ? "grin" : "smile", look: T > N08 - 0.3 ? -0.5 : 0, reach: 0.2 });
+      other.pose({ T, face: T > N09 + 1.2 ? "grin" : "smile", look: 0, reach: 0.2, talk: T > N10 ? 0.3 : 0 });
       cute.mesh.visible = T > N08 + 0.6 && T < N10 + 0.2; cute.mesh.scale.setScalar(pop(T, N08 + 0.6, 0.35));
-      hearts.forEach(({ m, i }) => { const k = ((T - N09 - 1.4) * 0.5 + i / 8) % 1; m.visible = T > N09 + 1.4; m.position.set(1.15 + Math.sin(i * 2 + T) * 0.3, 1.6 + k * 1.0, -2.5 + Math.cos(i * 3) * 0.2); });
+      hearts.forEach(({ m, i }) => { const k = ((T - N09 - 1.4) * 0.5 + i / 8) % 1; m.visible = T > N09 + 1.4; m.position.set(1.15 + Math.sin(i * 2 + T) * 0.35, 1.5 + k * 1.1, -2.5 + Math.cos(i * 3) * 0.15); m.scale.setScalar(Math.sin(k * Math.PI)); });
       shine(T);
       let c: Cam2;
       if (T < FREEZE) c = camLerp(cam([0.25, 0.9, -1.2], [0.0, 1.45, 3.5], 48, 3.8), cam([0.25, 0.95, -1.0], [0.0, 1.5, 2.6], 48, 3.0), ease(ramp(T, T0, FREEZE)));
-      else if (T < N08) c = camLerp(cam([0.9, 1.5, 0.9], [-1.45, 1.65, -1.0], 46, 3.0), cam([0.7, 1.5, 0.6], [-1.45, 1.7, -1.0], 46, 2.7), ease(ramp(T, FREEZE, N08)));
-      else if (T < N09) c = camLerp(cam([-0.4, 1.6, -0.6], [1.4, 1.6, -2.6], 46, 2.6), cam([-0.2, 1.6, -0.9], [1.4, 1.65, -2.6], 46, 2.3), ease(ramp(T, N08, N09)));
+      else if (T < N08) c = camLerp(cam([-0.3, 1.7, 1.15], [-1.35, 1.5, -1.05], 46, 2.5), cam([-0.4, 1.7, 0.9], [-1.4, 1.52, -1.05], 46, 2.2), ease(ramp(T, FREEZE, N08)));
+      else if (T < N09) c = camLerp(cam([0.0, 1.55, -0.4], [1.4, 1.55, -2.7], 46, 2.6), cam([0.15, 1.55, -0.65], [1.4, 1.58, -2.7], 46, 2.3), ease(ramp(T, N08, N09)));
       else if (T < N10) c = camLerp(cam([-1.3, 1.5, 1.4], [0.6, 1.3, -2.0], 48, 3.8), cam([-1.0, 1.5, 0.9], [0.8, 1.35, -2.3], 48, 3.4), ease(ramp(T, N09, N10)));
-      else c = camLerp(cam([-0.6, 1.55, -0.4], [1.15, 1.45, -2.5], 44, 2.6), cam([-0.3, 1.55, -0.9], [1.15, 1.5, -2.5], 44, 2.0), ease(ramp(T, N10, T1)));
-      [wait, cute].forEach((x) => bb(x.mesh, c)); extrasPose(h, T, c);
+      else c = camLerp(cam([1.12, 1.5, 0.1], [1.15, 1.45, -2.55], 40, 2.6), cam([1.14, 1.5, -0.2], [1.15, 1.48, -2.55], 40, 2.3), ease(ramp(T, N10, T1)));
+      [wait, cute].forEach((x) => bb(x.mesh, c)); hearts.forEach(({ m }) => bb(m, c)); extrasPose(h, T, c, T < FREEZE || (T > N09 && T < N10));
       return c;
     },
   };

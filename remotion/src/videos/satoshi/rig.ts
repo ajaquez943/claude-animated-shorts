@@ -105,7 +105,7 @@ export const makePerson = (L: Look, env: THREE.Texture | null = null): Rig => {
     const hs = L.hairStyle ?? "short";
     if (hs !== "bald") {
       const hm = M(L.hair ?? "#2a2018");
-      const capG = new THREE.SphereGeometry(0.128, 28, 18, 0, Math.PI * 2, 0, hs === "long" ? 1.9 : 1.45);
+      const capG = new THREE.SphereGeometry(0.128, 28, 18, 0, Math.PI * 2, 0, 1.45);
       const hc = new THREE.Mesh(capG, hm); hc.rotation.x = -0.42; hc.position.set(0, 0.012, -0.01); hc.scale.set(1, 1.04, 1.04); head.add(hc);
       if (hs === "side") { const f = sph(0.06, hm, [1.5, 0.45, 0.7], [0.03, 0.085, 0.08]); f.rotation.z = -0.3; head.add(f); }
       if (hs === "spiky") for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.09, 6), hm); const a = (i / 5 - 0.5) * 2.2; c.position.set(Math.sin(a) * 0.09, 0.1, Math.cos(a) * 0.04); c.rotation.set(0.3, 0, -a * 0.5); head.add(c); }
