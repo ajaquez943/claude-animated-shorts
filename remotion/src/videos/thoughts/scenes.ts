@@ -123,7 +123,7 @@ export const bedroomSet = (T0: number, C1: number, C2: number, P: number, DOG: n
   const b = bedroom();
   const you = makePerson(YOU_PJ); you.root.position.set(0.4, 0, -0.5); b.root.add(you.root);
   const pup = dog(); pup.group.position.set(1.1, 0, 0.4); pup.group.rotation.y = -0.9; b.root.add(pup.group);
-  const bacon = thought(0.7); bacon.mesh.position.set(1.25, 0.85, 0.45); b.root.add(bacon.mesh); bacon.draw("b", (g) => drawThought(g, "", { icon: "bacon" }));
+  const bacon = thought(0.7); bacon.mesh.position.set(0.72, 1.02, 0.45); b.root.add(bacon.mesh); bacon.draw("b", (g) => drawThought(g, "", { icon: "bacon" }));
   const flood = Array.from({ length: 26 }, (_, i) => { const c = thought(0.34 + hash(i, 1) * 0.12); c.draw(`f${i}`, (g) => drawThought(g, FLOOD[i % FLOOD.length], { fill: ["#ffffff", "#fff2c0", "#d8f0ff", "#ffe0ee"][i % 4] })); b.root.add(c.mesh); return { c, i }; });
   return {
     root: b.root, light: "day", bg: "#6ab8ff",
@@ -146,7 +146,7 @@ export const bedroomSet = (T0: number, C1: number, C2: number, P: number, DOG: n
       else if (T < C2) c = camLerp(cam([0.75, 1.25, 1.0], [0.35, 1.25, -0.5], 46, 1.4), cam([0.65, 1.22, 0.75], [0.38, 1.27, -0.5], 46, 1.2), ease(ramp(T, C1, C2)));
       else if (T < P) c = camLerp(cam([2.2, 2.6, 2.6], [0.2, 1.6, -0.6], 54, 3.4), cam([1.9, 2.3, 2.2], [0.2, 1.6, -0.6], 54, 3.0), ease(ramp(T, C2, P)));
       else if (T < DOG) c = camLerp(cam([-0.6, 1.0, 1.4], [0.4, 1.15, -0.5], 50, 2.0), cam([-0.4, 1.0, 1.1], [0.4, 1.2, -0.5], 50, 1.7), ease(ramp(T, P, DOG)));
-      else c = camLerp(cam([0.6, 0.75, 1.8], [1.15, 0.6, 0.4], 46, 1.6), cam([0.75, 0.7, 1.5], [1.15, 0.62, 0.4], 46, 1.3), ease(ramp(T, DOG, T1)));
+      else c = camLerp(cam([0.2, 0.9, 2.7], [0.95, 0.85, 0.4], 46, 2.4), cam([0.35, 0.85, 2.3], [0.95, 0.87, 0.4], 46, 2.0), ease(ramp(T, DOG, T1)));
       flood.forEach(({ c: cc }) => bb(cc.mesh, c)); bb(bacon.mesh, c);
       return c;
     },
@@ -305,7 +305,7 @@ export const hallYearSet = (T0: number, FREEZE: number, N08: number, N09: number
   const crush = makePerson(CRUSH); crush.root.position.set(-1.45, 0, -1.0); crush.root.rotation.y = Math.PI / 2; h.root.add(crush.root);
   const other = makePerson(OTHER); other.root.position.set(1.45, 0, -2.6); other.root.rotation.y = -Math.PI / 2; h.root.add(other.root);
   const books = rbox(0.24, 0.08, 0.3, toon("#ff3a4a"), 0.02); other.hand.add(books); books.position.set(0, -0.05, 0.06);
-  const wait = thought(1.05); wait.draw("w", (g) => drawThought(g, "WAIT...\nWHO IS THAT?", { text: "#2a6ad8" })); wait.mesh.position.set(-1.35, 1.9, -1.1); h.root.add(wait.mesh);
+  const wait = thought(1.05); wait.draw("w", (g) => drawThought(g, "WAIT...\nWHO IS THAT?", { text: "#2a6ad8" })); wait.mesh.position.set(-1.6, 2.0, -1.1); h.root.add(wait.mesh);
   const cute = thought(1.05); cute.draw("q", (g) => drawThought(g, "HE'S ACTUALLY\nSO CUTE", { fill: "#ffe0ee", ink: "#c8306a", text: "#c8306a" })); cute.mesh.position.set(1.4, 1.95, -2.55); h.root.add(cute.mesh);
   const hearts = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), glow(PINK, 1.6)); h.root.add(m); return { m, i }; });
   const shine = motes(h.root, 30, [1.4, 2.4, 1.4], [0, 1.2, 2.5], "#fff2c0");
@@ -326,7 +326,7 @@ export const hallYearSet = (T0: number, FREEZE: number, N08: number, N09: number
       shine(T);
       let c: Cam2;
       if (T < FREEZE) c = camLerp(cam([0.25, 0.9, -1.2], [0.0, 1.45, 3.5], 48, 3.8), cam([0.25, 0.95, -1.0], [0.0, 1.5, 2.6], 48, 3.0), ease(ramp(T, T0, FREEZE)));
-      else if (T < N08) c = camLerp(cam([0.6, 1.55, 0.2], [-1.4, 1.55, -1.0], 46, 2.2), cam([0.4, 1.55, 0.0], [-1.4, 1.6, -1.0], 46, 2.0), ease(ramp(T, FREEZE, N08)));
+      else if (T < N08) c = camLerp(cam([0.9, 1.5, 0.9], [-1.45, 1.65, -1.0], 46, 3.0), cam([0.7, 1.5, 0.6], [-1.45, 1.7, -1.0], 46, 2.7), ease(ramp(T, FREEZE, N08)));
       else if (T < N09) c = camLerp(cam([-0.4, 1.6, -0.6], [1.4, 1.6, -2.6], 46, 2.6), cam([-0.2, 1.6, -0.9], [1.4, 1.65, -2.6], 46, 2.3), ease(ramp(T, N08, N09)));
       else if (T < N10) c = camLerp(cam([-1.3, 1.5, 1.4], [0.6, 1.3, -2.0], 48, 3.8), cam([-1.0, 1.5, 0.9], [0.8, 1.35, -2.3], 48, 3.4), ease(ramp(T, N09, N10)));
       else c = camLerp(cam([-0.6, 1.55, -0.4], [1.15, 1.45, -2.5], 44, 2.6), cam([-0.3, 1.55, -0.9], [1.15, 1.5, -2.5], 44, 2.0), ease(ramp(T, N10, T1)));
