@@ -22,6 +22,8 @@ export type Pose2 = Pose & {
   shut?: number;
   /** 0..1 cheek blush */
   blush?: number;
+  /** 0..1 right hand up to the face (pinch the nose, eat, think) */
+  handFace?: number;
 };
 export type Rig2 = Rig & { pose: (p: Pose2) => void };
 
@@ -204,10 +206,11 @@ export const makePerson2 = (L: Look): Rig2 => {
         rx = THREE.MathUtils.lerp(rx, -0.55, ty); ex = THREE.MathUtils.lerp(ex, -1.05 + Math.max(0, Math.sin(T * 17 + i * 2.1)) * 0.12, ty); rz = THREE.MathUtils.lerp(rz, s * 0.1, ty); const ey = -s * (0.55 * ty + 0.6 * (p.pocket ?? 0));
         if (i === 1) { rx = THREE.MathUtils.lerp(rx, -1.25, re); ex = THREE.MathUtils.lerp(ex, -0.2, re); }
         if (i === 1) { rx = THREE.MathUtils.lerp(rx, -1.5, pt); ex = THREE.MathUtils.lerp(ex, 0, pt); }
+        let ry = 0; if (i === 1) { const hf = p.handFace ?? 0; rx = THREE.MathUtils.lerp(rx, -1.2, hf); rz = THREE.MathUtils.lerp(rz, 0, hf); ex = THREE.MathUtils.lerp(ex, -2.35, hf); ry = -0.7 * hf; }
         if (i === 1) { rx = THREE.MathUtils.lerp(rx, -0.3, wv); rz = THREE.MathUtils.lerp(rz, 2.5 + Math.sin(T * 12) * 0.25, wv); ex = THREE.MathUtils.lerp(ex, -0.4, wv); }
         const pk = p.pocket ?? 0; rx = THREE.MathUtils.lerp(rx, -0.25, pk); rz = THREE.MathUtils.lerp(rz, -s * 0.05, pk); ex = THREE.MathUtils.lerp(ex, -1.25, pk);
         rx = THREE.MathUtils.lerp(rx, -2.7 + Math.sin(T * 9 + i) * 0.15, up); rz = THREE.MathUtils.lerp(rz, s * 0.35, up); ex = THREE.MathUtils.lerp(ex, -0.3, up);
-        sh.rotation.set(rx, 0, rz); el.rotation.order = "YXZ"; el.rotation.set(ex, ey, 0);
+        sh.rotation.order = "YXZ"; sh.rotation.set(rx, ry, rz); el.rotation.order = "YXZ"; el.rotation.set(ex, ey, 0);
         hd.rotation.set(-0.15 * (1 - ty), 0, s * 0.1);
       });
       // head: follows look/nod plus a tiny life wobble
