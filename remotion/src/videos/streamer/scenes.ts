@@ -235,7 +235,7 @@ export const roomSet = (K: RoomTimes): Set2 => {
   const hs = headset(); hs.g.position.set(0, 0.02, -0.005); you.head.add(hs.g);
   const hsDesk = headset(); hsDesk.g.position.set(0.6, 0.93, -1.8); hsDesk.g.rotation.set(0.15, -0.5, 0); root.add(hsDesk.g);
   const wing = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.05, 6, 10), toon("#c8642a")); wing.position.set(0, -0.03, 0.04); wing.rotation.x = 1.2; you.hand.add(wing);
-  const driver = makePerson2(DRIVER); driver.root.position.set(3.75, 0, 1.3); driver.root.rotation.y = -Math.PI / 2; root.add(driver.root);
+  const driver = makePerson2(DRIVER); driver.root.position.set(3.15, 0, 1.4); driver.root.rotation.y = -1.22; root.add(driver.root);
   const dBag = bagHand.clone(); driver.hand.add(dBag);
   you.hand.add(bagHand);
   // lights
@@ -269,7 +269,8 @@ export const roomSet = (K: RoomTimes): Set2 => {
       bones.forEach((b, i) => (b.visible = T > K.CHAT + 0.4 + i * 0.35));
       doorPivot.rotation.y = T > K.WINGS && T < K.CHAT ? -ease(ramp(T, K.WINGS, K.WINGS + 0.5)) * 1.4 : 0;
       driver.root.visible = T > K.WINGS - 0.1 && T < K.CHAT;
-      driver.pose({ T, reach: T > K.WINGS + 0.3 ? 1 : 0, face: "smile" });
+      driver.root.position.x = THREE.MathUtils.lerp(3.7, 3.15, ease(ramp(T, K.WINGS + 0.15, K.WINGS + 0.6)));
+      driver.pose({ T, reach: T > K.WINGS + 0.55 ? 1 : 0, face: "smile" });
       chairG.rotation.y = T > K.SCREAM && T < K.OUT ? Math.sin((T - K.SCREAM) * 9) * 0.15 : 0;
       if (T < K.SMELL || T >= K.N09) {
         lie(you);
@@ -299,7 +300,7 @@ export const roomSet = (K: RoomTimes): Set2 => {
         });
       } else {
         // at the door
-        you.root.position.set(2.35, 0, 1.3); you.root.rotation.set(0, Math.PI / 2, 0);
+        you.root.position.set(2.2, 0, 1.75); you.root.rotation.set(0, 1.92, 0);
         you.pose({ T, reach: T > K.WINGS + 0.5 ? 0.8 : 0, face: "grin", eyes: [0.2, 0] });
       }
       // screens
@@ -340,7 +341,7 @@ export const roomSet = (K: RoomTimes): Set2 => {
       else if (T < K.CHESS) c = camLerp(cam([-0.35, 1.55, -0.3], [0.25, 1.75, -2.1], 50, 1.9), cam([-0.3, 1.52, -0.5], [0.25, 1.75, -2.1], 50, 1.7), R(K.FIFTY, K.CHESS));
       else if (T < K.N05) c = camLerp(cam([0.4, 1.45, -1.0], [0, 1.2, -2.3], 46, 1.4), cam([0.35, 1.42, -1.15], [0, 1.2, -2.3], 46, 1.3), R(K.CHESS, K.N05));
       else if (T < K.WINGS) c = camLerp(cam([0.45, 1.32, -1.95], [0, 1.3, -1.15], 46, 0.9), cam([0.4, 1.32, -1.9], [0, 1.32, -1.15], 46, 0.85), R(K.N05, K.WINGS));
-      else if (T < K.CHAT) c = camLerp(cam([1.0, 1.55, 2.9], [2.8, 1.2, 1.25], 50, 2.4), cam([1.2, 1.5, 2.7], [2.8, 1.2, 1.25], 50, 2.2), R(K.WINGS, K.CHAT));
+      else if (T < K.CHAT) c = camLerp(cam([1.45, 1.6, 3.4], [2.75, 1.25, 1.45], 50, 2.4), cam([1.6, 1.55, 3.25], [2.75, 1.25, 1.45], 50, 2.2), R(K.WINGS, K.CHAT));
       else if (T < K.N06) c = camLerp(cam([0, 1.55, -2.15], [0, 1.25, -1.2], 54, 0.95), cam([0, 1.55, -2.1], [0, 1.27, -1.2], 50, 0.9), R(K.CHAT, K.N06));
       else if (T < K.SCREAM) c = camLerp(cam([0.55, 1.5, -0.35], [0, 1.2, -2.3], 50, 1.9), cam([0.45, 1.48, -0.55], [0, 1.2, -2.3], 50, 1.7), R(K.N06, K.SCREAM));
       else if (T < K.N07) c = camLerp(cam([0.3 + sx, 1.35 + sy, -1.95], [0, 1.3, -1.2], 50, 0.8), cam([0.25 + sx, 1.35 + sy, -1.9], [0, 1.32, -1.2], 56, 0.75), R(K.SCREAM, K.OUT));
