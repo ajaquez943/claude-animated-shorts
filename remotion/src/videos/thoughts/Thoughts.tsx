@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { AbsoluteFill, getInputProps, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
-import { EffectComposer } from "@react-three/postprocessing";
+import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, NOINK, noInkFallback } from "../no-pain/ink";
 import { LensBlur } from "../no-pain/lensblur";
@@ -17,8 +17,8 @@ import { DAY_SEA, LOOK } from "../pirate-test/scene";
 import { Cam2 } from "../pirate/sets";
 import { ANIME_DAY, ANIME_NIGHT, CARD_LIGHT, animeCards, updateCardShading, animeShade, animeShadows } from "../reaper/anime";
 
-type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number; anime: number };
-const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 1, anime: 1, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
+type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; captions: boolean; msaa: number; vivid: number; anime: number; ao: number; soft: number };
+const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, captions: true, msaa: 4, vivid: 1, anime: 1, ao: 1, soft: 1, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.6, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -60,6 +60,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   }), [camera, scene]);
   const post = useMemo(() => (
     <EffectComposer multisampling={on.msaa}>
+      {on.ao ? <N8AO aoRadius={0.6} distanceFalloff={0.6} intensity={2.2} aoSamples={24} denoiseSamples={8} denoiseRadius={10} color="#3a2a5a" screenSpaceRadius={false} halfRes={false} /> : <></>}
       {on.ink ? <primitive object={fx.ink} dispose={null} /> : <></>}
       {on.lens ? <primitive object={fx.lens.pre} dispose={null} /> : <></>}
       {on.lens ? <primitive object={fx.lens.main} dispose={null} /> : <></>}
@@ -104,7 +105,7 @@ const Inner: React.FC<{ shot: Shot }> = ({ shot }) => {
   pinkRef.v = (c as Cam2 & { red?: number }).red ?? 0;
   scene.background = new THREE.Color(set.bg);
   scene.fog = set.fog ?? null;
-  if (on.anime > 0 && !gl.shadowMap.enabled) { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; }
+  if (on.anime > 0 && !gl.shadowMap.enabled) { gl.shadowMap.enabled = true; gl.shadowMap.type = on.soft ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; }
   return (
     <>
       <primitive object={set.root} dispose={null} />

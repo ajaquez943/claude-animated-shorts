@@ -5,6 +5,10 @@ import { backdrop, camLerp, ease, ramp, Card } from "../no-pain/kit";
 import { Cam2, Set2 } from "../pirate/sets";
 import { hash, toon } from "../satoshi/kit";
 import { Look, Rig, makePerson, rbox } from "../satoshi/rig";
+import { makePerson2 } from "../satoshi/rig2";
+import { getInputProps } from "remotion";
+/** rig v2 unless the render asks for the old one ({"rig":1}) */
+const person = (L: Look): Rig => ((getInputProps() as { rig?: number }).rig === 1 ? makePerson(L) : makePerson2(L));
 import { glow, FNT } from "../satoshi/props3d";
 import { KIDS, bb } from "../school/scenes";
 import { bench, city, clouds, deskMug, motes, pendant, poster, pottedPlant, rug, shelf, streetLamp, tree, wallClock } from "../ai-jobs/decor";
@@ -121,7 +125,7 @@ const bedroom = () => {
 // n01 + n02: you wake up, thoughts flood in through the window; you panic; the dog thinks about bacon
 export const bedroomSet = (T0: number, C1: number, C2: number, P: number, DOG: number, T1: number): Set2 => {
   const b = bedroom();
-  const you = makePerson(YOU_PJ); you.root.position.set(0.4, 0, -0.5); b.root.add(you.root);
+  const you = person(YOU_PJ); you.root.position.set(0.4, 0, -0.5); b.root.add(you.root);
   const pup = dog(); pup.group.position.set(1.1, 0, 0.4); pup.group.rotation.y = -0.9; b.root.add(pup.group);
   const bacon = thought(0.7); bacon.mesh.position.set(0.72, 1.02, 0.45); b.root.add(bacon.mesh); bacon.draw("b", (g) => drawThought(g, "", { icon: "bacon" }));
   const flood = Array.from({ length: 26 }, (_, i) => { const c = thought(0.34 + hash(i, 1) * 0.12); c.draw(`f${i}`, (g) => drawThought(g, FLOOD[i % FLOOD.length], { fill: ["#ffffff", "#fff2c0", "#d8f0ff", "#ffe0ee"][i % 4] })); b.root.add(c.mesh); return { c, i }; });
@@ -187,7 +191,7 @@ const hallway = (later = false) => {
   const pp = pottedPlant(1.3, "#ff6a3a"); pp.position.set(-1.8, 0, -10.8); root.add(pp); const pp2 = pottedPlant(1.3, "#3a8aff"); pp2.position.set(1.8, 0, -10.8); root.add(pp2);
   // background students with their own little thoughts
   const extras = [[-1.3, -5.2, 0.6], [1.2, -6.4, -2.4], [-0.9, -8.6, 2.6], later ? [-1.4, -7.2, 1.4] : [1.4, -3.6, -1.8]].map(([x, z, ry], i) => {
-    const p = makePerson(KIDS[(i * 2 + 1) % KIDS.length]); p.root.position.set(x, 0, z); p.root.rotation.y = ry; root.add(p.root);
+    const p = person(KIDS[(i * 2 + 1) % KIDS.length]); p.root.position.set(x, 0, z); p.root.rotation.y = ry; root.add(p.root);
     const th = thought(0.45); th.draw(`e${i}`, (g) => drawThought(g, ["PIZZA?", "SO TIRED", "TEST??", "LOL"][i])); th.mesh.position.set(x + 0.1, 1.95, z); root.add(th.mesh);
     return { p, th, i };
   });
@@ -207,9 +211,9 @@ const walkTo = (r: Rig, T: number, a: [number, number], b: [number, number], t0:
 // n03 + n04 + n05: the crush says hi and thinks "HE'S CHOPPED"; the other girl walks by thinking "HE'S ACTUALLY SO CUTE"; you walk off, the word follows you
 export const hallDay1Set = (T0: number, HI: number, BUT: number, OTHER_AT: number, N05: number, T1: number): Set2 => {
   const h = hallway(false);
-  const you = makePerson(YOU); h.root.add(you.root);
-  const crush = makePerson(CRUSH); crush.root.position.set(-1.45, 0, 0); crush.root.rotation.y = Math.PI / 2 - 0.3; h.root.add(crush.root);
-  const other = makePerson(OTHER); h.root.add(other.root);
+  const you = person(YOU); h.root.add(you.root);
+  const crush = person(CRUSH); crush.root.position.set(-1.45, 0, 0); crush.root.rotation.y = Math.PI / 2 - 0.3; h.root.add(crush.root);
+  const other = person(OTHER); h.root.add(other.root);
   const books = rbox(0.24, 0.08, 0.3, toon("#ff3a4a"), 0.02); other.hand.add(books); books.position.set(0, -0.05, 0.06);
   const hi = speech(0.6, "HI!"); hi.mesh.position.set(-1.2, 1.75, 0.05); h.root.add(hi.mesh);
   const chop = thought(0.85); chop.draw("c", (g) => drawThought(g, "HE'S\nCHOPPED", { text: RED })); chop.mesh.position.set(-1.5, 1.93, -0.06); h.root.add(chop.mesh);
@@ -264,7 +268,7 @@ export const workoutSet = (T0: number, B: number, C: number, T1: number): Set2 =
   const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.2, 6), toon("#c8ccd6")); chain.position.set(-3.0, 2.4, -0.9); A.add(chain);
   const nd = poster(0.75, "NO DAYS OFF", "#16121a", "#ffcf3a", "bolt"); nd.mesh.position.set(-0.9, 2.1, -1.7); A.add(nd.mesh);
   const cal = new Card(1.0, { dw: 500, dh: 560, ax: 250, ay: 280, res: 0.7 }); cal.mesh.position.set(2.3, 1.9, -1.7); A.add(cal.mesh);
-  const you = makePerson(YOU_GYM); you.root.position.set(0.2, 0, 0); A.add(you.root);
+  const you = person(YOU_GYM); you.root.position.set(0.2, 0, 0); A.add(you.root);
   const dumb = new THREE.Group(); const dbar = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.22, 8), toon("#c8ccd6")); dbar.rotation.z = Math.PI / 2; dumb.add(dbar); for (const sx of [-1, 1]) { const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 12), toon("#16121a")); pl.rotation.z = Math.PI / 2; pl.position.x = sx * 0.1; dumb.add(pl); } you.hand.add(dumb);
   const sweat = Array.from({ length: 5 }, (_, i) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), glow("#9ad8ff", 1.2)); s.scale.y = 1.5; A.add(s); return { s, i }; });
   // B: the park at sunrise
@@ -276,7 +280,7 @@ export const workoutSet = (T0: number, B: number, C: number, T1: number): Set2 =
   const bn = bench(); bn.position.set(-1.6, 0, -1); bn.rotation.y = Math.PI / 2; Bg.add(bn);
   city(Bg, -26, 40, 18, 0); clouds(Bg, -30, 8, 30, 6);
   const sun = new THREE.Mesh(new THREE.CircleGeometry(2.2, 40), glow("#ffd08a", 1.4)); sun.position.set(3, 4, -40); Bg.add(sun);
-  const runner = makePerson(YOU_GYM); Bg.add(runner.root);
+  const runner = person(YOU_GYM); Bg.add(runner.root);
   const dust = motes(Bg, 30, [4, 2, 6], [0, 1, 0], "#fff2c0");
   root.add(new THREE.HemisphereLight("#fff0d8", "#8a6a4a", 1.1));
   const d = new THREE.DirectionalLight("#ffd8a8", 2.6); d.position.set(3, 4, 6); root.add(d);
@@ -305,9 +309,9 @@ export const workoutSet = (T0: number, B: number, C: number, T1: number): Set2 =
 // ---------------------------------------------------------------- n07..n10 a year later: you walk in; she freezes; the other girl, same thought; you choose
 export const hallYearSet = (T0: number, FREEZE: number, N08: number, N09: number, N10: number, T1: number): Set2 => {
   const h = hallway(true);
-  const you = makePerson(YOU_FIT); h.root.add(you.root);
-  const crush = makePerson(CRUSH); crush.root.position.set(-1.45, 0, -1.0); crush.root.rotation.y = Math.PI / 2; h.root.add(crush.root);
-  const other = makePerson(OTHER); other.root.position.set(1.45, 0, -2.6); other.root.rotation.y = -Math.PI / 2; h.root.add(other.root);
+  const you = person(YOU_FIT); h.root.add(you.root);
+  const crush = person(CRUSH); crush.root.position.set(-1.45, 0, -1.0); crush.root.rotation.y = Math.PI / 2; h.root.add(crush.root);
+  const other = person(OTHER); other.root.position.set(1.45, 0, -2.6); other.root.rotation.y = -Math.PI / 2; h.root.add(other.root);
   const books = rbox(0.24, 0.08, 0.3, toon("#ff3a4a"), 0.02); other.hand.add(books); books.position.set(0, -0.05, 0.06);
   const wait = thought(1.05); wait.draw("w", (g) => drawThought(g, "WAIT...\nWHO IS THAT?", { text: "#2a6ad8" })); wait.mesh.position.set(-1.65, 1.95, -1.15); h.root.add(wait.mesh);
   const cute = thought(0.85); cute.draw("q", (g) => drawThought(g, "HE'S ACTUALLY\nSO CUTE", { fill: "#ffe0ee", ink: "#c8306a", text: "#c8306a" })); cute.mesh.position.set(1.3, 1.92, -2.7); h.root.add(cute.mesh);
